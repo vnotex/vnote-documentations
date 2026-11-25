@@ -35,7 +35,7 @@ Show or hide available docks through **View → Windows List**. Use **Settings �
 
 ## Stickers
 
-The Home tab itself is built from **stickers** — small panels you arrange on a grid. A new configuration starts with **Greeting**, **Calendar**, **Activity** and **History**. Use **Add Sticker** to add more and **Reset Dashboard** to restore the default layout; a sticker's header has a **Remove** button.
+The Home tab itself is built from **stickers** — small panels you arrange on a grid. A new configuration starts with **Greeting**, **Calendar**, **Activity**, **History** and **TODOs**. Use **Add Sticker** to add more and **Reset Dashboard** to restore the default layout; a sticker's header has a **Remove** button. Upgrading preserves existing layouts: add **TODOs** with **Add Sticker** rather than resetting a board you have customized.
 
 The board is **locked** by default, so a stray drag cannot disturb it. Choose **Unlock Dashboard** to rearrange:
 
@@ -48,6 +48,18 @@ Lock the board again when you are done. Moving and resizing happen on the board 
 ### Greetings and usage tips
 
 The **Greeting** sticker normally shows a time-of-day greeting. During the first five minutes of each hour, it shows a usage tip instead. Separately, VNote can show a daily **VNote Tip** notification at startup: choose **OK** to dismiss it or **Never show again** to disable future daily tips. Tips follow the interface-language preference, rather than the regional date/number format.
+
+### TODOs sticker { #todos-sticker }
+
+The **TODOs** sticker manages tasks in a real `.todo` file, shared with the [TODO Planner](../productivity/todo-planner.md), not the executable [Tasks](../productivity/tasks.md) system. Its icon-only **Settings** action lets you choose an existing TODO file; VNote remembers this backing file in session settings. If the configured TODO file is missing, VNote can create it in a writable location without overwriting existing contents. If it reports a missing notebook, read-only location or unsaved draft, follow that message rather than replacing the file.
+
+- Select a real list, **My Day**, **Important** or **Planned** from the view selector.
+- Type in **Add Task** and press `Enter`. When needed, a dialog asks for the destination list; adding from **Planned** also asks for a due date.
+- Select a date in the **Calendar** sticker to show tasks due on that date. Choose another list or smart view to leave this due-date view; this does not change tasks' dates or My Day membership.
+- Use each row's circular completion control, importance star and My Day sun directly. Expand or collapse **Completed** to review finished tasks.
+- Double-click a task, or select it and press `Enter`, to open it in the planner. Merely selecting a row or toggling its controls keeps you on the dashboard. The icon-only **Edit** action opens the backing file for fuller editing.
+
+These controls are available when the dashboard is locked for normal use. See [planning views](../productivity/todo-planner.md#planning-views) for the distinction between My Day and a due date. Sources: [4.15.0](https://github.com/vnotex/vnote/releases/tag/v4.15.0), [4.15.1](https://github.com/vnotex/vnote/releases/tag/v4.15.1), and the [4.15.2 sticker implementation](https://github.com/vnotex/vnote/blob/v4.15.2/src/widgets/dashboard/todosticker.cpp).
 
 ## Notifications
 

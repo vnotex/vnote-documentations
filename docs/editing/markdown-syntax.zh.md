@@ -119,7 +119,7 @@ Here is another sentence within the quote.
 
 - `>` 标记后面需要至少一个空格。
 - 多行连续的引用可以只在第一行添加标记。
-- 在块引用中按 `Enter` 会自动延续引用，替你插入 `>` 标记；嵌套引用与惰性延续的引用同样适用。在空的引用行上按 `Enter` 即可退出引用。
+- 在块引用中按 `Enter` 会自动延续引用，替你插入 `>` 标记；嵌套引用与惰性延续的引用同样适用。VNote 在**连续两个空引用行之后**退出引用，而不是遇到第一个空行就退出（[4.15.0](https://github.com/vnotex/vnote/releases/tag/v4.15.0)）。
 
 ## 代码块
 
@@ -141,7 +141,7 @@ def hello():
 - `lang` 可选；如果不指定，VNote 不会尝试高亮代码。支持的语言列表参见 [Prism](https://prismjs.com/#supported-languages)。
 - 总是在一个代码块前面添加一个空行是一个不错的实践。
 
-在**阅读模式**中，右键点击代码块，在**导出（Export）**下方选择**折叠（Collapse）**或**展开（Expand）**来控制显示。这与编辑模式中的源码折叠相互独立，不会改写代码。从网页导入代码时，[解析为 Markdown 并粘贴](editor-basics.md#rich-text-and-html-paste)会保留受支持的 HTML 代码块、缩进、语言提示和内嵌围栏。
+在**阅读模式**中，右键点击代码块，在**导出（Export）**下方选择**折叠（Collapse）**或**展开（Expand）**来控制显示。选中文本时，这两个操作会隐藏；取消文本选择后即可使用。这与编辑模式中的源码折叠相互独立，不会改写代码。从网页导入代码时，[解析为 Markdown 并粘贴](editor-basics.md#rich-text-and-html-paste)会保留受支持的 HTML 代码块、缩进、语言提示和内嵌围栏。
 
 ## 行内代码
 

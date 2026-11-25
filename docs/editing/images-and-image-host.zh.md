@@ -11,7 +11,7 @@
 
 普通笔记默认选择**图片文件**；加密 Markdown 中 **Base64** 排在前面并默认选中。Base64 只是编码，不是加密：只有保存进[加密笔记正文](../managing-notes/encrypted-notes.md)后，嵌入的数据才受保护。独立图片文件及上传到图床的图片不受笔记加密保护。
 
-**设置 → 编辑器 → 默认图片格式（Default image format）**控制剪贴板图片保存为文件时的格式：**JPEG**（默认）将透明区域合成到白色背景上；**PNG** 保留透明度。原始文件和 URL 保留其格式，Base64 插入仍为无损方式。
+**设置 → 编辑器 → 默认图片格式（Default image format）**控制剪贴板图片保存为文件时的格式。从 4.15.2 起，新配置及格式设置缺失或无效时默认使用 **PNG**，无损保存并保留透明度。已保存的 **JPEG** 偏好会保留，JPEG 编码改用**质量 100**，透明区域仍合成到白色背景上；质量 100 不代表 JPEG 变为无损格式。原始文件和 URL 保留其格式，Base64 插入仍为无损方式。参见 [4.15.2 版本说明](https://github.com/vnotex/vnote/releases/tag/v4.15.2)及[该版本的图片编码实现](https://github.com/vnotex/vnote/blob/v4.15.2/src/widgets/dialogs/imageinsertdialog.cpp)。
 
 你也可以从文件插入图片，或将图片拖放进编辑器。由于图片存放在笔记本内，当你复制或[同步](../managing-notes/notebook-sync.md)笔记本时，它们会随之一起迁移。
 

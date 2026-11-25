@@ -2,6 +2,8 @@
 
 VNote 内置了一套简单的**任务**系统，其设计参照 [VSCode Tasks](https://code.visualstudio.com/docs/editor/tasks)，让你能在 VNote 内运行第三方程序和脚本。用它来编译当前笔记、运行本地服务器、用其他编辑器打开文件、驱动 git，或任何你能编写脚本完成的事。
 
+若要在 `.todo` 笔记中管理个人待办列表、每日计划和检查清单，请使用独立的 [TODO 规划器](todo-planner.md)。本页介绍以 JSON 定义、用于执行程序的任务，而非规划器中的待办事项。
+
 !!! warning "将 shell 代码与数据分开"
     VNote 4.12 中，shell 任务的 `command`、`options.shell.executable` 和 `options.shell.args` 必须是任务作者写定的静态文本，不能包含 VNote 变量。文件名、选中文本和提示输入的结果应放在独立的 `args` 项中，而不是插入 shell 代码。变量值不再递归展开。只需运行程序并传参时，优先使用 `type: process`，且只运行可信的任务定义。
 

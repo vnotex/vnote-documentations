@@ -16,8 +16,13 @@ VNote 的大部分行为都可以调整，既可以通过**设置**标签页，�
 - **系统启动时启动 VNote（Start VNote on system startup）**仅在 Windows 上提供。启用后，当前 VNote 可执行文件会在你登录 Windows 账户时自动启动。如果无法更新当前用户的启动项，保存设置时会报告错误。
 - **允许 Ctrl+Alt 快捷键（Allow Ctrl+Alt shortcuts）**默认开启。如果某些键盘布局的 `AltGr` 键发生冲突，可以关闭此项并重启 VNote。它会停用包含 `Ctrl+Alt` 的已配置快捷键（包括全局热键），但不会删除你的自定义绑定。
 
+## 共享输入模式 { #shared-input-mode }
+
+通过**设置 → 编辑器 → 输入模式（Input Mode）→ 输入模式（Input mode）**选择 **Normal**、**Vi** 或 **VSCode**（默认）。同一页面还提供 **Vi 输入模式（Vi Input Mode）→ Ctrl+C/X 复制/剪切（Ctrl+C/X to copy/cut）**。从 4.15.1 起，输入模式设置统一到此处，不再位于文本编辑器设置中；文本与 Markdown 编辑器的已有选择会保留。参见 [Vi 模式](../editing/vi-mode.md)、[该版本的设置页面](https://github.com/vnotex/vnote/blob/v4.15.2/src/widgets/dialogs/settings/inputmodepage.cpp)及[偏好迁移实现](https://github.com/vnotex/vnote/blob/v4.15.2/src/core/configmgr2.cpp)。
+
 ## 标签页与预览 { #tabs-and-previews }
 
+- **设置 → 笔记管理 → 默认打开模式（Default open mode）**可选择**编辑（Edit）**（默认）或**阅读（Read）**。从低于 4.15.1 的版本升级时，之前的打开模式会一次性重置为编辑；之后保存的阅读偏好仍会得到保留。参见[打开模式与升级行为](../editing/editor-basics.md#edit-mode-and-read-mode)。
 - **设置 → 笔记管理 → 总是在新标签页中打开笔记（Always open notes in new tabs）**控制普通笔记的打开方式。关闭后会复用当前标签页；激活笔记时按住 `Ctrl` 可请求新标签页。替换前仍会询问如何处理未保存的修改。参见[编辑器基础](../editing/editor-basics.md#tabs-splits-and-navigation)。
 - **设置 → 编辑器 → 在浮层中预览链接（Preview links in an overlay）**会在源笔记上方打开受支持的本地文件链接。对于 Markdown 链接，目标必须可解析到已打开的笔记本；笔记本外的文件可能改由系统应用打开。链接右键菜单的**打开链接（Open Link）**可绕过浮层，并始终在新标签页中打开，不受普通新标签页偏好影响。参见[链接预览](../editing/editor-basics.md#link-previews)。
 - **设置 → Markdown 编辑器 → 阅读 → 卸载不活跃网页视图的等待时间（Unload inactive web view after）**会在标签页隐藏指定分钟数后释放 Markdown 网页视图，默认 **5** 分钟。范围为 **0–1440 min**，**0** 显示为**从不（Never）**。返回标签页时会从当前 Markdown 重建预览，不丢失未保存的文本或撤销历史。
@@ -25,6 +30,8 @@ VNote 的大部分行为都可以调整，既可以通过**设置**标签页，�
 ## Markdown 编辑体验 { #markdown-editing-experience }
 
 Markdown 视图的工具栏菜单提供**标记隐藏（Markers Concealment）**预设：**无（None）**、**温和（Passive）**、**适中（Moderate）**和**强烈（Aggressive）**，替代旧版分别控制标记与长链接隐藏的开关。VNote 4.14.4 还提供三种编辑体验，从较早版本升级时会再次显示选择提示；在确认新选择之前，已保存的预设保持不变。各模式的区别及后续调整方式参见[标记隐藏](../editing/editor-basics.md#markers-concealment)。
+
+从 4.15.0 起，**设置 → Markdown 编辑器 → 阅读 → 自动章节编号（Auto Section Number）**在新配置或设置缺失时默认关闭，已保存的偏好不变。编辑模式的编号仍默认关闭，大纲默认值及每个窗口的**允许自动章节编号（Allow Auto Section Number）**仍为开启。各项独立控制的说明参见[标题编号](../editing/editor-basics.md#heading-numbering)。
 
 ## Markdown 安全与数学公式 { #markdown-safety-and-math }
 

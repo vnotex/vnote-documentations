@@ -16,6 +16,8 @@ The **Native** theme follows system text colors for content, including mind maps
 
 In VNote 4.14.4, bundled themes other than **Native** use smaller tree indentation and horizontal spacing while preserving row height. Returning to Native restores the trees' original spacing. Tasks, search results, Settings, and United Entry now use expansion/collapse animations consistent with Notebooks, Tags, and Outline.
 
+Since 4.15.0, explorer-tree count badges stay at the visible right edge, web scrollbar colors and thumb widths match native widgets, and editor status chips use the active theme colors. In 4.15.2, **Pure** again shows tree branch connector lines alongside its expand/collapse arrows.
+
 ### Notebook item colors { #notebook-item-colors }
 
 To color a note or folder in notebook navigation, use its context menu **Mark → Text** or **Mark → Background**. These menus replace the old Mark dialog and each offer 12 color swatches. **Auto** clears only the selected text or background override; it does not reset the other color. These are notebook-item colors, not formatting for topics on a mind-map canvas.
@@ -102,7 +104,7 @@ vnotex--NotebookNodeExplorer QTreeView { font-size: 14pt; }
 
 ## Customizing icons
 
-Put icon files in a theme's `icons` folder to override VNote's icons. For the full list of icon file names, see the [icons in the VNote source](https://github.com/vnotex/vnote/tree/v4.14.4/src/data/core/icons).
+Put icon files in a theme's `icons` folder to override VNote's icons. For the full list of icon file names, see the [icons in the VNote 4.15.2 source](https://github.com/vnotex/vnote/tree/v4.15.2/src/data/core/icons). Node explorers now use distinct built-in [file-type icons](../managing-notes/file-types.md), based on upstream Tabler artwork.
 
 A typical theme directory:
 

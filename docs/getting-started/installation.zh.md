@@ -9,7 +9,7 @@ VNote 提供 **Linux**、**Windows** 和 **macOS** 版本。它免费且开源�
 - [GitHub Releases](https://github.com/vnotex/vnote/releases)
 - [Gitee Releases](https://gitee.com/vnotex/vnote/releases)
 
-日常使用推荐最新稳定版 [**v4.14.4**](https://github.com/vnotex/vnote/releases/tag/v4.14.4)。如果你想在正式发布前体验最新功能，可以尝试 `master` 分支的最新持续构建，但需要承担一定的稳定性风险。
+日常使用推荐最新稳定版 [**v4.15.2**](https://github.com/vnotex/vnote/releases/tag/v4.15.2)。如果你想在正式发布前体验最新功能，可以尝试 `master` 分支的最新持续构建，但需要承担一定的稳定性风险。
 
 ## 系统要求 { #requirements }
 
@@ -17,18 +17,18 @@ VNote 基于 Qt 6 构建，提供以下平台的安装包：
 
 | 安装包 | 说明 |
 |--------|------|
-| **Windows x64** | v4.14.4 安装包使用 Qt 6.10.3。请使用受支持的 Windows 10 或 Windows 11 版本；运行时要求见下文。 |
+| **Windows x64** | v4.15.2 安装包使用 Qt 6.10.3。请使用受支持的 Windows 10 或 Windows 11 版本；运行时要求见下文。 |
 | **Linux x64** | AppImage 基于 Ubuntu 22.04 构建；兼容性取决于发行版及其系统库。 |
 | **macOS** | 面向 Intel 与 Apple Silicon 的通用（universal）版本。常规安装包需要 macOS 13 或更高版本。 |
 | **macOS 12（`-macos12`）** | 独立的通用安装包，目标系统为 macOS 12.1 或更高版本。 |
 
-除非需要 macOS 12 专用版本，否则请选择对应平台的常规安装包。[v4.14.4 发布页面](https://github.com/vnotex/vnote/releases/tag/v4.14.4)提供上述两种 macOS 安装包；该版本的 [macOS](https://github.com/vnotex/vnote/blob/v4.14.4/.github/workflows/ci-macos.yml) 和 [Linux](https://github.com/vnotex/vnote/blob/v4.14.4/.github/workflows/ci-linux.yml) 构建配置指定了上表所述目标。
+除非需要 macOS 12 专用版本，否则请选择对应平台的常规安装包。[v4.15.2 发布页面](https://github.com/vnotex/vnote/releases/tag/v4.15.2)提供上述两种 macOS 安装包；该版本的 [macOS](https://github.com/vnotex/vnote/blob/v4.15.2/.github/workflows/ci-macos.yml) 和 [Linux](https://github.com/vnotex/vnote/blob/v4.15.2/.github/workflows/ci-linux.yml) 构建配置指定了上表所述目标。
 
-VNote 4.11 及后续版本不再支持 Windows 7 和较旧的 Windows 10 版本。[Windows 构建配置](https://github.com/vnotex/vnote/blob/v4.14.4/.github/workflows/ci-win.yml)使用 Qt 6.10.3；[Qt 6.10 支持的平台](https://doc.qt.io/qt-6.10/supported-platforms.html#windows)列出的 x64 系统为 Windows 10 1809 或更高版本，以及 Windows 11。这是 Qt 的支持基线，而不是经过单独测试的 VNote 最低要求：[VNote 4.11 发布说明](https://github.com/vnotex/vnote/releases/tag/v4.11.0)未指定准确的 Windows 10 版本。目前不再提供 Windows 7/8 安装包。
+VNote 4.11 及后续版本不再支持 Windows 7 和较旧的 Windows 10 版本。[Windows 构建配置](https://github.com/vnotex/vnote/blob/v4.15.2/.github/workflows/ci-win.yml)使用 Qt 6.10.3；[Qt 6.10 支持的平台](https://doc.qt.io/qt-6.10/supported-platforms.html#windows)列出的 x64 系统为 Windows 10 1809 或更高版本，以及 Windows 11。这是 Qt 的支持基线，而不是经过单独测试的 VNote 最低要求：[VNote 4.11 发布说明](https://github.com/vnotex/vnote/releases/tag/v4.11.0)未指定准确的 Windows 10 版本。目前不再提供 Windows 7/8 安装包。
 
 ## Windows
 
-1. 从稳定版发布页面下载 `VNote-4.14.4-win64.zip`。`.delta.zip` 和清单、签名文件供更新器使用，不是独立安装包。
+1. 从稳定版发布页面下载 `VNote-4.15.2-win64.zip`。`.delta.zip` 和清单、签名文件供更新器使用，不是独立安装包。
 2. 解压压缩包，然后运行 `VNote.exe`。正常使用时安装目录无需可写，因此可以放在 `C:\Program Files`；但受保护的安装目录需要手动更新。
 
 如果你使用 [Scoop](https://scoop.sh/)，VNote 已收录在 `extras` bucket 中：
@@ -67,9 +67,9 @@ VNote 以 **AppImage** 形式提供，基于 Ubuntu 22.04 构建：
 
 ## 检查更新
 
-普通的更新检查只查询是否有新版本，不会下载或安装。你始终可以从发布页面手动更新。在 Windows 上，启动时的更新通知还提供一个独立的、需要主动点击的**立即更新（Update Now）**操作。
+普通的更新检查只查询是否有新版本，不会下载或安装。你始终可以从发布页面手动更新。在 Windows 上，手动检查对话框和启动时的更新通知均可提供独立的、需要主动点击的**立即更新（Update Now）**操作。
 
-**手动检查**：在主窗口选择**设置 → 检查更新**。如果存在新版本，对话框会提供**打开发布页面**、**跳过此版本**和**稍后**三个选项；否则它只会告诉你 VNote 已是最新版本。
+**手动检查**：在主窗口选择**设置 → 检查更新**。如果存在新版本，对话框会提供**打开发布页面**、**跳过此版本**和**稍后**等选项；符合条件的 Windows 安装还会提供**立即更新**。版本说明与所选更新源对应；如果 VNote 已是最新版本，则显示内置版本说明。
 
 **自动检查**：**设置 → 常规 → 启动时检查更新**会在 VNote 启动时执行同样的检查，每 24 小时最多一次，并且只在确实有更新时才提示——此时会出现一条带**查看发布**操作的通知。新配置默认启用该选项。
 
@@ -77,11 +77,13 @@ VNote 以 **AppImage** 形式提供，基于 Ubuntu 22.04 构建：
 
 ### 主动执行 Windows 更新 { #explicit-windows-updates }
 
-在 Windows 启动更新通知中点击**立即更新（Update Now）**，即可启动外部更新器。符合条件时，它会在 VNote 保持运行期间下载经过签名认证的增量包，重建并验证完整目标文件，然后才请求 VNote 保存并关闭；否则使用签名完整安装包。只有关闭请求获准后，才会安装并重新启动；取消关闭或保存提示也会取消这次交接。
+在 Windows 手动检查更新对话框或启动更新通知中点击**立即更新（Update Now）**，即可启动外部更新器。符合条件时，它会在 VNote 保持运行期间下载经过签名认证的增量包，重建并验证完整目标文件，然后才请求 VNote 保存并关闭；否则使用签名完整安装包。只有关闭请求获准后，才会安装并重新启动；取消关闭或保存提示也会取消这次交接。
 
-只有增量包不可用、已安装文件无法提供所需复用数据等安全情形才允许回退到完整安装包。签名、完整性、不安全路径及其他安全校验失败会终止更新，而不是绕过验证；取消操作和一般网络错误也不会触发静默回退。参见 [v4.14.4 更新器](https://github.com/vnotex/vnote/blob/v4.14.4/scripts/update-vnote.ps1)。
+只有增量包不可用、已安装文件无法提供所需复用数据等安全情形才允许回退到完整安装包。签名、完整性、不安全路径及其他安全校验失败会终止更新，而不是绕过验证；取消操作和一般网络错误也不会触发静默回退。参见 [v4.15.2 更新器](https://github.com/vnotex/vnote/blob/v4.15.2/scripts/update-vnote.ps1)。
 
 更新器会保留便携式 `config` 数据及不属于应用安装包的文件，并保留旧安装的恢复备份。对于受保护或不可写的安装目录，它会提示通过**查看发布（Check Release）**手动更新，而不会请求提权。macOS 和 Linux 仍需手动更新。
+
+自 [4.15.0](https://github.com/vnotex/vnote/releases/tag/v4.15.0) 起，**更新器控制台**会在启动新版 VNote 后询问是否删除旧安装备份。请保持该控制台窗口打开，在 VNote 中检查笔记与配置，再返回控制台。**默认保留备份**：按 `Enter` 或输入 `N` 即可保留；只有输入 `y` 或 `yes` 才确认删除，并永久移除回退副本，包括该备份中的便携配置及其他文件。关闭控制台也会保留备份；VNote 内不会在之后再次提示清理。
 
 !!! warning "保留仍可能需要的恢复数据"
     不要仅凭 `.vnote-old` 或 `.vnote-update` 等更新相关名称就删除文件夹。请保留更新器报告的恢复备份，尤其是在更新中断或失败后，并遵循其恢复说明。如果安装成功但无法重新启动，请从安装目录手动运行 `VNote.exe`。

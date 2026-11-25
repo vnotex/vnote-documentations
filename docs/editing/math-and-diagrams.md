@@ -23,6 +23,8 @@ For [encrypted notes](../managing-notes/encrypted-notes.md), authorized read and
 
 Copy rich HTML containing KaTeX or MathML formulas, then use **Parse to Markdown and Paste** (`Ctrl+G, Ctrl+P`) in the Markdown editor's context menu. VNote prefers TeX annotations; if the browser or clipboard strips them, it recovers supported MathML into editable formula source. It preserves inline versus display math and labeled underbraces without inserting duplicate rendered text. The 4.14.x improvements also cover named functions, limits, upright identifiers, supported spacing, formulas ending in TeX commands, and identifier font variants.
 
+Since 4.15.0, this recovery also supports MathML formulas with **simultaneous lower and upper bounds** ([release notes](https://github.com/vnotex/vnote/releases/tag/v4.15.0)).
+
 This is not arbitrary image-to-formula recognition or a guarantee that every MathML construct converts. Check the resulting source and preview, and use a LaTeX renderer (KaTeX/MathJax) for recovered TeX: choosing Typst does not translate it. See [HTML paste](editor-basics.md#rich-text-and-html-paste), the [4.14.0](https://github.com/vnotex/vnote/releases/tag/v4.14.0), [4.14.2](https://github.com/vnotex/vnote/releases/tag/v4.14.2), and [4.14.4 release notes](https://github.com/vnotex/vnote/releases/tag/v4.14.4).
 
 ### Typst math

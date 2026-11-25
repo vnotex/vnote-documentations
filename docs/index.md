@@ -10,26 +10,29 @@ VNote is a free, open-source note-taking app that makes writing, organizing, and
 
 ![The VNote main window](assets/screenshots/main.webp){ .screenshot }
 
-!!! info "Documentation for VNote 4.14.4"
-    Updated for the latest stable release, [VNote 4.14.4](https://github.com/vnotex/vnote/releases/tag/v4.14.4), and recent stable versions since 4.12.0. Before upgrading, check the [platform requirements](getting-started/installation.md#requirements), [notebook task trust](productivity/tasks.md), and [encrypted-note format changes](managing-notes/encrypted-notes.md). Continuous builds may differ from this guide.
+!!! info "Documentation for VNote 4.15.2"
+    Updated for the latest stable release, [VNote 4.15.2](https://github.com/vnotex/vnote/releases/tag/v4.15.2), and recent stable versions since 4.12.0. When upgrading, check the [opening-mode reset](editing/editor-basics.md#edit-mode-and-read-mode) and [clipboard image defaults](editing/images-and-image-host.md), as well as [platform requirements](getting-started/installation.md#requirements), [notebook task trust](productivity/tasks.md), and [encrypted-note format changes](managing-notes/encrypted-notes.md). Continuous builds may differ from this guide.
 
 ## Recent releases
 
 | Stable release | Highlights and guides |
 | --- | --- |
+| [4.15.2](https://github.com/vnotex/vnote/releases/tag/v4.15.2) · 2026-11-26 | [TODO Planner](productivity/todo-planner.md) midnight handling, detail toggling and remembered sorting; bare-URL [Open Link and Copy Link](editing/editor-basics.md#link-previews); lossless [PNG clipboard images](editing/images-and-image-host.md) for new, missing or invalid settings, while saved JPEG choices stay JPEG at quality 100; file-type icons and Pure theme tree connectors. |
+| [4.15.1](https://github.com/vnotex/vnote/releases/tag/v4.15.1) · 2026-11-23 | [Edit is the default opening mode](editing/editor-basics.md#edit-mode-and-read-mode): upgrading from below 4.15.1 resets the old preference once; later saved Read choices remain respected. Shared [Input Mode settings](customization/settings.md), built-in [search](search/search-panel.md), and direct My Day controls in the planner and [dashboard](getting-started/dashboard.md). |
+| [4.15.0](https://github.com/vnotex/vnote/releases/tag/v4.15.0) · 2026-11-19 | Native Markdown-backed [TODO Planner](productivity/todo-planner.md) with lists, groups, My Day, due dates and archiving; a [TODOs dashboard sticker](getting-started/dashboard.md); Markdown [read numbering off by default](editing/editor-basics.md#heading-numbering); manual-check [Windows Update Now](getting-started/installation.md#explicit-windows-updates) and confirmed backup cleanup. |
 | [4.14.4](https://github.com/vnotex/vnote/releases/tag/v4.14.4) · 2026-11-12 | Four [Markers Concealment presets](editing/editor-basics.md#markers-concealment), three Markdown editing experiences, `Ctrl+G, F` for [outline mind maps](editing/mind-maps.md#outline-mind-maps), and direct [Quick Note](productivity/quick-note.md) creation when only one scheme is available. |
 | [4.14.2](https://github.com/vnotex/vnote/releases/tag/v4.14.2) · 2026-11-10 | Local trust for [notebook tasks](productivity/tasks.md), Windows [Read/Edit context menus](managing-notes/file-types.md), authenticated [delta updates](getting-started/installation.md#explicit-windows-updates), and [Attach to Main Window](editing/editor-basics.md#detached-windows). |
 | [4.14.1](https://github.com/vnotex/vnote/releases/tag/v4.14.1) · 2026-11-08 | Edit Markdown and safely mapped Typst headings through [outline mind maps](editing/mind-maps.md#outline-mind-maps), with source-linked saving and Undo/Redo. |
 | [4.14.0](https://github.com/vnotex/vnote/releases/tag/v4.14.0) · 2026-11-05 | Opt-in, notebook-scoped [HTTP API](productivity/http-api.md), formula-preserving [HTML-to-Markdown paste](editing/editor-basics.md#rich-text-and-html-paste), and [United Entry](search/united-entry.md) filename search with explicit `>` commands. |
 | [4.13.0](https://github.com/vnotex/vnote/releases/tag/v4.13.0) · 2026-11-02 | Source-bound outline and node-note previews, native [Typst HTML/PDF export](editing/typst.md#pdf-output-and-printing), [source-aware exports](productivity/export.md), and shared [export styling](customization/themes-and-styles.md#applying-export-styles). |
 
-The 4.14.3 release was aborted; its changes are included in 4.14.4. The guides describe the final 4.14.4 behavior, not superseded intermediate settings. Screenshot captions identify older captures where applicable.
+The 4.14.3 release was aborted; its changes are included in 4.14.4. The guides describe 4.15.2 behavior, preserving historical upgrade notes where relevant. Screenshot captions identify older captures where applicable.
 
 ## What is VNote?
 
 Whether you're keeping a personal journal, building a knowledge base, taking study notes, writing documentation, or organizing ideas, VNote gives you a comfortable place to keep your work together.
 
-VNote is especially well suited to **Markdown**, combining a powerful editor with practical note-management features. But it goes beyond Markdown: you can also work with **mind maps**, **Typst documents**, **plain text files**, and more, all within the same app.
+VNote is especially well suited to **Markdown**, combining a powerful editor with practical note-management features. But it goes beyond Markdown: you can also work with **mind maps**, **Typst documents**, **plain text files**, and a [**TODO planner**](productivity/todo-planner.md), all within the same app.
 
 ## Why VNote
 
@@ -121,7 +124,7 @@ Start with a few Markdown notes, build a personal knowledge base, sketch an idea
 
     ---
 
-    Automate work with tasks and export your notes to other formats.
+    Plan your day with the TODO planner, automate work with executable tasks, and export your notes to other formats.
 
     [:octicons-arrow-right-24: Productivity](productivity/index.md)
 

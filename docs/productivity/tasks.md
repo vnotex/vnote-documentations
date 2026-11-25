@@ -2,6 +2,8 @@
 
 VNote includes a simple **task** system, modeled on [VSCode Tasks](https://code.visualstudio.com/docs/editor/tasks), that lets you run third-party programs and scripts from within VNote. Use it to compile the current note, run a local server, open a file in another editor, drive git, or anything else you can script.
 
+For personal to-do lists, daily planning and checklists in `.todo` notes, use the separate [TODO Planner](todo-planner.md). This page describes executable tasks defined in JSON, not planner items.
+
 !!! warning "Keep shell code separate from data"
     In VNote 4.12, a shell task's `command`, `options.shell.executable`, and `options.shell.args` must be static task-authored text, without VNote variables. Put filenames, selected text, and prompt results in separate `args` entries instead of interpolating them into shell source. Values are no longer recursively expanded. Prefer `type: process` when you only need to run a program with arguments, and only run task definitions you trust.
 

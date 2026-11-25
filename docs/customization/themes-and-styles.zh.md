@@ -16,6 +16,8 @@
 
 VNote 4.14.4 中，除 **Native** 外的内置主题使用更小的树形缩进和水平间距，同时保留行高。切回 Native 会恢复树形视图原有的间距。任务、搜索结果、设置和统一入口也采用了与笔记本、标签及大纲一致的展开/折叠动画。
 
+自 4.15.0 起，节点浏览器树形视图中的计数徽章固定在可见区域的右边缘，网页滚动条的颜色和滑块宽度与原生控件一致，编辑器状态标签也使用当前主题颜色。4.15.2 中，**Pure** 重新显示树分支连接线，同时保留展开/折叠箭头。
+
 ### 笔记本项目颜色 { #notebook-item-colors }
 
 要为笔记本导航中的笔记或文件夹着色，请使用其右键菜单中的**标记 → 文字色（Mark → Text）**或**标记 → 背景色（Mark → Background）**。这些菜单替代旧版的标记对话框，各提供 12 种色块。**自动（Auto）**仅清除所选的文字色或背景色覆盖，不重置另一种颜色。这里设置的是笔记本项目颜色，而非思维导图画布中主题的格式。
@@ -102,7 +104,7 @@ vnotex--NotebookNodeExplorer QTreeView { font-size: 14pt; }
 
 ## 自定义图标
 
-把图标文件放进主题的 `icons` 文件夹即可覆盖 VNote 的图标。图标文件名的完整列表参见 [VNote 源码中的 icons](https://github.com/vnotex/vnote/tree/v4.14.4/src/data/core/icons)。
+把图标文件放进主题的 `icons` 文件夹即可覆盖 VNote 的图标。图标文件名的完整列表参见 [VNote 4.15.2 源码中的 icons](https://github.com/vnotex/vnote/tree/v4.15.2/src/data/core/icons)。节点浏览器现使用基于上游 Tabler 图标的不同内置[文件类型图标](../managing-notes/file-types.md)。
 
 一个典型的主题目录：
 

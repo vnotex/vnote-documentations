@@ -4,7 +4,7 @@ VNote's editor is where you spend most of your time, so it is built to make Mark
 
 Tabs, splits, and note navigation are shared across editors. The Markdown modes and previews described below have a separate counterpart in [native Typst notes](typst.md); Cross Copy and Parse to Markdown are Markdown-specific helpers.
 
-## Edit mode and read mode
+## Edit mode and read mode { #edit-mode-and-read-mode }
 
 A Markdown note opens in one of two modes:
 
@@ -12,6 +12,8 @@ A Markdown note opens in one of two modes:
 - **Read mode** renders the note to its final, formatted form for comfortable reading and sharing.
 
 Toggle between the two from the editor toolbar or with the mode shortcut. Read mode is also what export is based on — see [Export](../productivity/export.md).
+
+**Settings → Note Management → Default open mode** selects **Edit** or **Read**. Edit is the default from 4.15.1. **Upgrading from any version below 4.15.1 resets the previous opening-mode preference to Edit once**, including a previously saved Read choice. Afterwards, you can select and save Read again; later starts and upgrades respect that saved preference. See the [tagged setting](https://github.com/vnotex/vnote/blob/v4.15.2/src/widgets/dialogs/settings/notemanagementpage.cpp) and [one-time migration](https://github.com/vnotex/vnote/blob/v4.15.2/src/core/mainconfig.cpp).
 
 The examples below use the [demo notebook](../getting-started/quick-start.md#try-the-demo-notebook) in VNote 4.9.1 on Windows, with the English interface.
 
@@ -34,6 +36,8 @@ In the Markdown editor's top-right three-dot **Menu → Markers Concealment**, c
 
 The **Choose Markdown Editing Experience** dialog offers three choices: **Conceal Markdown markers** selects **Aggressive**; **Both the left and the right look correct** selects **Moderate**; **Show Markdown markers** selects **Passive**, not **None**. The chooser appears again when upgrading from a version below 4.14.4, but your saved preset remains unchanged until you accept a choice. You can change it later in the toolbar menu. See the [4.14.4 release notes](https://github.com/vnotex/vnote/releases/tag/v4.14.4) and [tagged chooser and preset implementation](https://github.com/vnotex/vnote/blob/v4.14.4/src/widgets/markdownviewwindow2.cpp).
 
+Empty Markdown elements remain visible even with concealment enabled, so their markers do not disappear before you have entered content ([4.15.1](https://github.com/vnotex/vnote/releases/tag/v4.15.1)).
+
 ## Live preview
 
 While in edit mode, VNote can preview rich elements without sending you to read mode:
@@ -49,6 +53,8 @@ The **interactive table preview** is enabled by default: a Markdown table is pre
 
 Two options under **Settings → Markdown Editor** control how that write-back looks and how previews affect the source. **Align table source** formats directly edited tables and changes made through the preview as column-aligned pipe tables; it never reformats existing tables until you edit them. **Auto fold previewed blocks** folds a block's source when its in-place preview appears; it requires text folding, and turning it off does not unfold blocks already folded.
 
+When inserting a new line after a collapsed block, the line goes after the **entire block**, including in Vi and VSCode input modes, rather than into hidden source. VNote 4.15.2 also fixes cursor jumps when folded content reaches the document tail. See the [4.15.0](https://github.com/vnotex/vnote/releases/tag/v4.15.0) and [4.15.2 release notes](https://github.com/vnotex/vnote/releases/tag/v4.15.2).
+
 Large notes render previews incrementally. Off-screen tables keep their layout space and are built only when needed, visible graph previews take priority, and read-mode diagrams appear progressively. Table cell syntax highlighting is capped at 5000 cells in extreme documents; the remaining cells and table content still render.
 
 ## The outline
@@ -59,16 +65,18 @@ Drag a heading in the outline to move its whole section, including subsections; 
 
 Use the view toolbar's **Mind Map** action (`Ctrl+G, F`) to open a source-bound outline preview, not a standalone mind-map file. For heading navigation, supported Markdown/Typst topic edits, source-linked saving and Undo, and the need to reopen after independent source changes, see [Outline mind maps](mind-maps.md#outline-mind-maps).
 
-## Heading numbering
+## Heading numbering { #heading-numbering }
 
 There are two distinct numbering options under **Markdown Editor**:
 
-- **Read → Auto Section Number** is on by default. It displays numbers for headings in documents that are not already numbered, without rewriting the source; the outline also supports automatic numbering.
+- **Read → Auto Section Number** is off by default for new or missing settings since 4.15.0; saved preferences are preserved. When enabled, it displays numbers for headings in documents that are not already numbered without rewriting the source. The Outline panel's automatic numbering remains on by default.
 - **Edit → Auto Section Number** is off by default. Enabling it writes and maintains numbers in **ATX headings** (`# Heading`), replacing existing numeric prefixes where necessary. It does not number Setext headings (underlined with `===` or `---`). Empty headings do not participate in source-numbering counters.
 
 Both modes and the outline share **Settings → Editor → Section Number Pattern** and **Detect Heading 1 for Section Number**. The latter is on by default: a sole leading level-1 heading is treated as the document title and excluded; turn it off to number from the first heading.
 
 The note view's three-dot **Menu** includes **Allow Auto Section Number**, on by default for each window. Turn it off to temporarily disable automatic numbering in that window's read mode, edit mode, and outline without changing saved global settings. Turning it off restores only source prefixes changed by automatic numbering during the current editor session, not every manually written number; source changes still need saving. If restoration cannot run, make the note current and editable, then turn the option on and off to retry.
+
+These defaults are separate: see the tagged [Markdown defaults](https://github.com/vnotex/vnote/blob/v4.15.2/src/core/markdowneditorconfig.h), [Outline default](https://github.com/vnotex/vnote/blob/v4.15.2/src/core/widgetconfig.h), and [per-window allowance](https://github.com/vnotex/vnote/blob/v4.15.2/src/widgets/outlineprovider.h).
 
 ## Presentation mode
 
@@ -96,7 +104,7 @@ A note can change on disk — a sync, another editor, a script. VNote detects th
 
 ## Tabs, splits, and navigation
 
-- **Tabs** — notes open as tabs in the content area, so you can keep several open and switch between them.
+- **Tabs** — notes open as tabs in the content area, so you can keep several open and switch between them. When the tab strip overflows, the mouse wheel scrolls the tabs without switching the active document.
 - **Splits** — divide the content area into side-by-side views to compare two notes, or to reference one while editing another.
 - **Jump around** — use the outline, [Search](../search/index.md), [United Entry](../search/united-entry.md), and [History](../managing-notes/quick-access-history.md) to move quickly, especially in large notebooks.
 
@@ -113,6 +121,8 @@ Use **Save All** in a tab’s context menu to save all modified notes. **Outline
 In the Markdown editor, **Ctrl+click** follows a link; an ordinary click only positions the cursor. With **Settings → Editor → Preview links in an overlay** enabled, supported local file links whose targets resolve to an **open notebook** open over the current note rather than taking you away from it. A Markdown link to a file outside open notebooks can instead open through the system application, subject to the local-file warning; a standalone sibling file is not automatically a VNote preview. The overlay uses the file's normal built-in editor or viewer: Markdown, text, Typst, and mind maps can be edited when writable, while PDF and image files remain read-only. External web pages are not embedded as editable notes; file associations and protected-note authorization still apply. Protected Markdown links can open only indexed notebook notes.
 
 Use **Open Link** in the link's context menu to bypass preview: links opened inside VNote always use a new tab, regardless of **Always open notes in new tabs**. Markdown, Typst, and mind maps share this context-menu behavior; external targets still use the system application. Click the source-note backdrop outside the overlay, or **Close Preview**, to dismiss it; unsaved edits still receive normal close confirmation.
+
+In Markdown **edit mode**, bare URLs also offer **Open Link** and **Copy Link** in the context menu. These actions use the parsed link destination, not an arbitrary text selection; URL-like text inside code is excluded ([4.15.2](https://github.com/vnotex/vnote/releases/tag/v4.15.2)).
 
 The overlay's **Open in Tab** button moves its preview tabs into the source note's workspace (including a detached source workspace). It keeps the existing editors, drafts, and Undo history rather than reopening the files. If a duplicate tab must be replaced, VNote honors **Save**, **Discard**, and **Cancel**; cancellation does not silently discard the preview.
 
@@ -133,6 +143,10 @@ Beyond plain copy and paste, the Markdown editor has several helpers for moving 
 HTML-to-Markdown paste preserves preformatted and class-hinted code blocks, including indentation, language hints, and embedded fences, without copying code-block controls or swallowing surrounding prose (4.13). Formula paste prefers annotated TeX in KaTeX/MathML HTML, falls back to supported MathML when annotations are missing, and preserves inline/display placement without duplicate rendered text (4.14.x). Later fixes improve named functions, limits, upright identifiers, spacing, trailing TeX commands, and identifier font variants. See [Math & Diagrams](math-and-diagrams.md#pasting-formulas) for the formula workflow.
 
 ![The Insert From Clipboard popup, offering Insert As Link or Insert As Text](../assets/screenshots/link-insert.webp){ .screenshot loading=lazy }
+
+## Embedded Markdown editing { #embedded-markdown-editing }
+
+Editable embedded Markdown fields, including [TODO task notes](../productivity/todo-planner.md), have a shared formatting toolbar and configurable editing shortcuts. Use it for headings, emphasis, highlighting, lists and checklists, code, quotes, links, and tables without opening a separate Markdown document. The toolbar is hidden in read-only fields; formatting shortcuts are disabled there. See [Keyboard Shortcuts](../customization/keyboard-shortcuts.md) and the [tagged embedded editor](https://github.com/vnotex/vnote/blob/v4.15.2/src/widgets/editors/simplemarkdowneditor.cpp).
 
 ## Everyday editing
 

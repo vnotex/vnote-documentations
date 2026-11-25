@@ -23,6 +23,8 @@ $$
 
 复制含有 KaTeX 或 MathML 公式的富 HTML 内容，然后使用 Markdown 编辑器右键菜单中的**解析为 Markdown 并粘贴（Parse to Markdown and Paste）**（`Ctrl+G, Ctrl+P`）。VNote 优先使用 TeX 注解；若浏览器或剪贴板移除了注解，则从受支持的 MathML 恢复可编辑的公式源码。它会保留行内/独立公式及带标签的下花括号，不重复插入渲染文本。4.14.x 的改进还涵盖命名函数、极限、正体标识符、受支持的间距、以 TeX 命令结尾的公式及标识符字体变体。
 
+从 4.15.0 起，恢复还支持**同时包含上下限**的 MathML 公式（[版本说明](https://github.com/vnotex/vnote/releases/tag/v4.15.0)）。
+
 这不是任意图片的公式识别功能，也不保证所有 MathML 结构都能转换。请检查生成的源码和预览，并为恢复的 TeX 使用 LaTeX 渲染器（KaTeX/MathJax）：选择 Typst 不会自动翻译它。参见 [HTML 粘贴](editor-basics.md#rich-text-and-html-paste)及 [4.14.0](https://github.com/vnotex/vnote/releases/tag/v4.14.0)、[4.14.2](https://github.com/vnotex/vnote/releases/tag/v4.14.2)、[4.14.4 版本说明](https://github.com/vnotex/vnote/releases/tag/v4.14.4)。
 
 ### Typst 数学公式 { #typst-math }

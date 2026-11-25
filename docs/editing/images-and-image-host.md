@@ -11,7 +11,7 @@ Paste a screenshot or copied image into the editor, or use **Insert Image**. The
 
 **Image file** is the ordinary default; **Base64** is placed first and selected by default for encrypted Markdown. Base64 is encoding, not encryption: embedded bytes are protected only when saved inside an [encrypted note body](../managing-notes/encrypted-notes.md). Separate image files and image-host uploads are not protected by note encryption.
 
-**Settings → Editor → Default image format** controls clipboard images saved as files: **JPEG** (default) composites transparency onto white; **PNG** preserves transparency. Original files and URLs retain their formats, and Base64 insertion remains lossless.
+**Settings → Editor → Default image format** controls clipboard images saved as files. Since 4.15.2, **PNG** is the default for new profiles and missing or invalid format settings: it is lossless and preserves transparency. A saved **JPEG** preference is retained, with JPEG now encoded at **quality 100** and transparency composited onto white; quality 100 does not make JPEG lossless. Original files and URLs retain their formats, and Base64 insertion remains lossless. See the [4.15.2 release notes](https://github.com/vnotex/vnote/releases/tag/v4.15.2) and [tagged image encoder](https://github.com/vnotex/vnote/blob/v4.15.2/src/widgets/dialogs/imageinsertdialog.cpp).
 
 You can also insert an image from a file, or drag and drop one into the editor. Because images live inside the notebook, they travel with it when you copy or [sync](../managing-notes/notebook-sync.md) the notebook.
 

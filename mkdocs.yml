@@ -115,6 +115,7 @@ plugins:
             Productivity: 效率
             Quick Note: 快速笔记
             Tasks: 任务
+            TODO Planner: TODO 规划器
             HTTP API: HTTP 接口
             Export: 导出
             Customization: 自定义
@@ -167,6 +168,7 @@ nav:
       - productivity/index.md
       - Quick Note: productivity/quick-note.md
       - Tasks: productivity/tasks.md
+      - TODO Planner: productivity/todo-planner.md
       - HTTP API: productivity/http-api.md
       - Export: productivity/export.md
   - Customization:

@@ -4,7 +4,7 @@
 
 标签页、分屏和笔记导航在各编辑器间共用。下文介绍 Markdown 的模式与预览；[原生 Typst 笔记](typst.md)有对应的独立功能。交叉复制和解析为 Markdown 是 Markdown 专用的辅助功能。
 
-## 编辑模式与阅读模式
+## 编辑模式与阅读模式 { #edit-mode-and-read-mode }
 
 Markdown 笔记以两种模式之一打开：
 
@@ -12,6 +12,8 @@ Markdown 笔记以两种模式之一打开：
 - **阅读模式**将笔记渲染为最终的排版形式，便于舒适地阅读与分享。
 
 从编辑器工具栏或用模式快捷键在两者间切换。导出也基于阅读模式——参见[导出](../productivity/export.md)。
+
+**设置 → 笔记管理 → 默认打开模式（Default open mode）**可选择**编辑（Edit）**或**阅读（Read）**。从 4.15.1 起默认使用编辑模式。**从任何低于 4.15.1 的版本升级时，之前的打开模式偏好会一次性重置为编辑**，包括此前已保存的阅读选择。之后可以重新选择并保存阅读模式；后续启动与升级会尊重该偏好。参见[该版本的设置项](https://github.com/vnotex/vnote/blob/v4.15.2/src/widgets/dialogs/settings/notemanagementpage.cpp)及[一次性迁移实现](https://github.com/vnotex/vnote/blob/v4.15.2/src/core/mainconfig.cpp)。
 
 以下截图来自 Windows 上的 VNote 4.9.1，使用英文界面和[示例笔记本](../getting-started/quick-start.md#try-the-demo-notebook)中的中文笔记。
 
@@ -34,6 +36,8 @@ Markdown 笔记以两种模式之一打开：
 
 **选择 Markdown 编辑体验（Choose Markdown Editing Experience）**对话框提供三种选择：**隐藏 Markdown 标记（Conceal Markdown markers）**对应**强烈**；**左右两种方式看起来都不错（Both the left and the right look correct）**对应**适中**；**显示 Markdown 标记（Show Markdown markers）**对应**温和**，而不是**无**。从低于 4.14.4 的版本升级时会再次显示选择框，但在确认选择前保留已保存的预设。以后可以随时通过工具栏菜单更改。参见 [4.14.4 版本说明](https://github.com/vnotex/vnote/releases/tag/v4.14.4)及[该版本的选择框与预设实现](https://github.com/vnotex/vnote/blob/v4.14.4/src/widgets/markdownviewwindow2.cpp)。
 
+即使启用了标记隐藏，空的 Markdown 元素也会保持可见，避免在输入内容之前标记就消失（[4.15.1](https://github.com/vnotex/vnote/releases/tag/v4.15.1)）。
+
 ## 实时预览 { #live-preview }
 
 在编辑模式下，VNote 无需切到阅读模式即可预览富元素：
@@ -49,6 +53,8 @@ Markdown 笔记以两种模式之一打开：
 
 **设置 → Markdown 编辑器**下有两个选项用于控制写回后的格式以及预览对源码的影响。**对齐表格源码（Align table source）**会把直接编辑的表格和通过预览改动的表格格式化为按列对齐的管道表格；已有表格只有在你编辑后才会重新格式化。**自动折叠已预览的块（Auto fold previewed blocks）**会在原位预览出现时折叠该块的源码；它要求启用文本折叠，关闭此选项也不会展开已经折叠的块。
 
+在折叠块之后插入新行时，新行位于**整个块之后**，而不是隐藏的源码内部；Vi 与 VSCode 输入模式同样适用。VNote 4.15.2 还修复了折叠内容延伸到文档末尾时的光标跳动问题。参见 [4.15.0](https://github.com/vnotex/vnote/releases/tag/v4.15.0) 及 [4.15.2 版本说明](https://github.com/vnotex/vnote/releases/tag/v4.15.2)。
+
 大型笔记会渐进式渲染预览。屏幕外的表格会保留布局空间，仅在需要时构建；可见的图表预览会优先处理，阅读模式中的图表也会逐步显示。对于极端文档，表格单元格的语法高亮最多应用于 5000 个单元格；其余单元格和表格内容仍会正常渲染。
 
 ## 大纲
@@ -63,12 +69,14 @@ Markdown 笔记以两种模式之一打开：
 
 自动编号分为两种，设置位于 **Markdown 编辑器**中：
 
-- **阅读 → 自动章节编号（Auto Section Number）**默认开启，为尚未编号的文档显示标题编号，不改动源码；大纲也支持自动编号。
+- **阅读 → 自动章节编号（Auto Section Number）**从 4.15.0 起在新配置或设置缺失时默认关闭，已保存的偏好不变。启用后会为尚未编号的文档显示标题编号，不改动源码。大纲面板的自动编号仍默认开启。
 - **编辑 → 自动章节编号（Auto Section Number）**默认关闭。开启后会在 **ATX 标题**（`# Heading`）源码中写入并维护编号，可能替换已有的数字前缀。它不会为 Setext 标题（用 `===` 或 `---` 作下划线）编号。空标题不参与源码编号计数。
 
 两者与大纲共用 **设置 → 编辑器 → 章节编号模式（Section Number Pattern）**及**为章节编号检测一级标题（Detect Heading 1 for Section Number）**。后者默认开启：若文档开头只有一个一级标题，就把它视为标题而不编号；关闭后从第一个标题开始编号。
 
 当前笔记视图的三点**菜单（Menu）**提供默认开启的**允许自动章节编号（Allow Auto Section Number）**，用于临时关闭该窗口的阅读、编辑及大纲自动编号，不改动已保存的全局设置。关闭时，仅还原当前编辑会话中由自动编号改动的源码前缀，不会清除所有手写编号；这些源码变动仍需保存。若提示无法还原，请让该笔记成为当前可编辑视图，再开启并关闭此选项重试。
+
+这些默认值相互独立：参见该版本的 [Markdown 默认值](https://github.com/vnotex/vnote/blob/v4.15.2/src/core/markdowneditorconfig.h)、[大纲默认值](https://github.com/vnotex/vnote/blob/v4.15.2/src/core/widgetconfig.h)及[窗口级许可](https://github.com/vnotex/vnote/blob/v4.15.2/src/widgets/outlineprovider.h)。
 
 ## 演示模式 { #presentation-mode }
 
@@ -96,7 +104,7 @@ VNote 启动时停留在[仪表盘](../getting-started/dashboard.md)主页标签
 
 ## 标签页、分屏与导航 { #tabs-splits-and-navigation }
 
-- **标签页**——笔记以标签页形式在内容区打开，你可以同时保留多篇并在它们之间切换。
+- **标签页**——笔记以标签页形式在内容区打开，你可以同时保留多篇并在它们之间切换。标签栏超出可见范围时，鼠标滚轮会滚动标签页，而不切换当前文档。
 - **分屏**——把内容区分成并排的多个视图，用于对比两篇笔记，或在编辑一篇时参考另一篇。
 - **快速跳转**——借助大纲、[搜索](../search/index.md)、[统一入口](../search/united-entry.md)和[历史](../managing-notes/quick-access-history.md)快速移动，在大型笔记本中尤为有用。
 
@@ -113,6 +121,8 @@ VNote 启动时停留在[仪表盘](../getting-started/dashboard.md)主页标签
 在 Markdown 编辑器中，**Ctrl+单击**会跳转链接；普通单击只移动光标。启用**设置 → 编辑器 → 在浮层中预览链接（Preview links in an overlay）**后，目标可解析到**已打开笔记本**的受支持本地文件链接会在当前笔记上方打开，不必离开源笔记。Markdown 链接若指向已打开笔记本之外的文件，则可能在本地文件警告确认后交给系统应用打开；独立文件旁的同级文件不会自动成为 VNote 预览。浮层使用该文件通常对应的内置编辑器或查看器：可写的 Markdown、文本、Typst 和思维导图可以编辑，PDF 与图片仍然只读。外部网页不会作为可编辑笔记嵌入；文件关联和受保护笔记的授权规则仍然适用。受保护 Markdown 中的链接仅能打开已索引的笔记本笔记。
 
 链接右键菜单中的**打开链接（Open Link）**会绕过预览：在 VNote 内打开的链接始终使用新标签页，不受**总是在新标签页中打开笔记**设置影响。Markdown、Typst 和思维导图共用这一右键菜单行为；外部目标仍由系统应用打开。点击浮层外的源笔记背景，或使用**关闭预览（Close Preview）**，即可关闭浮层；未保存的编辑仍会触发正常的关闭确认。
+
+在 Markdown **编辑模式**中，裸 URL 也会在右键菜单中提供**打开链接（Open Link）**与**复制链接（Copy Link）**。这些操作使用解析后的链接目标，而不是任意选中的文本；代码内形似 URL 的文本不在此列（[4.15.2](https://github.com/vnotex/vnote/releases/tag/v4.15.2)）。
 
 浮层中的**在标签页中打开（Open in Tab）**按钮会把预览标签页移入源笔记所在的工作区（也支持分离的源工作区）。它保留现有编辑器、草稿和撤销历史，而非重新打开文件。如需替换重复标签页，VNote 会遵循**保存（Save）**、**丢弃（Discard）**和**取消（Cancel）**的选择；取消不会默默丢弃预览。
 
@@ -133,6 +143,10 @@ Markdown、Typst 和思维导图的各个链接打开路径共用已记住的警
 HTML 转 Markdown 粘贴会保留预格式化及带类名提示的代码块，包括缩进、语言提示和内嵌围栏，不复制代码块控件，也不吞掉周围正文（4.13）。公式粘贴优先使用 KaTeX/MathML HTML 中注解的 TeX，缺少注解时从受支持的 MathML 恢复公式，并保留行内/独立显示方式，不重复插入渲染文本（4.14.x）。后续修复进一步完善了命名函数、极限、正体标识符、间距、末尾 TeX 命令及标识符字体变体的恢复。公式粘贴方法参见[数学与图表](math-and-diagrams.md#pasting-formulas)。
 
 ![「从剪切板插入」弹窗，可选择插入为链接或插入为文本](../assets/screenshots/link-insert.webp){ .screenshot loading=lazy }
+
+## 嵌入式 Markdown 编辑 { #embedded-markdown-editing }
+
+可编辑的嵌入式 Markdown 输入区域（包括 [TODO 任务备注](../productivity/todo-planner.md)）提供共享格式工具栏和可配置的编辑快捷键。无需另开 Markdown 文档，即可插入标题、强调、高亮、列表与检查列表、代码、引用、链接和表格。只读区域会隐藏工具栏并停用格式快捷键。参见[键盘快捷键](../customization/keyboard-shortcuts.md)及[该版本的嵌入式编辑器](https://github.com/vnotex/vnote/blob/v4.15.2/src/widgets/editors/simplemarkdowneditor.cpp)。
 
 ## 日常编辑
 

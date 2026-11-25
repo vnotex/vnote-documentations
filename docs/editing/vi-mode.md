@@ -4,7 +4,7 @@ VNote grew out of a Vim-inspired workflow, and it offers a built-in **Vi mode** 
 
 ## Enabling Vi mode
 
-Vi is one of the editor's three **input modes**, chosen under **Settings → Text Editor → Input mode**: **VSCode** (the default), **Normal**, and **Vi**. Select **Vi** and the editor starts in **normal mode**, and the usual modal editing applies across your notes.
+Vi is one of the editor's three **input modes**, chosen under **Settings → Editor → Input Mode → Input mode**: **VSCode** (the default), **Normal**, and **Vi**. Select **Vi** and the editor starts in **normal mode**, and the usual modal editing applies across your notes. This shared settings page replaces the old Text Editor location from 4.15.1 while preserving existing choices; see [Shared input mode](../customization/settings.md#shared-input-mode).
 
 ## The modes
 

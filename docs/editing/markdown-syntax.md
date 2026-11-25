@@ -119,7 +119,7 @@ Here is another sentence within the quote.
 
 - A space is needed after the marker `>`.
 - For consecutive quoted lines you can add `>` only on the first line.
-- Pressing `Enter` inside a block quote continues it automatically, inserting the `>` marker for you. Nested and lazily continued quotes are handled too. Press `Enter` on an empty quoted line to leave the quote.
+- Pressing `Enter` inside a block quote continues it automatically, inserting the `>` marker for you. Nested and lazily continued quotes are handled too. VNote exits after **two consecutive empty quoted lines**, not the first empty line ([4.15.0](https://github.com/vnotex/vnote/releases/tag/v4.15.0)).
 
 ## Fenced code blocks
 
@@ -141,7 +141,7 @@ def hello():
 - `lang` is optional; if not specified, VNote won't highlight the code. For the supported languages, see [Prism](https://prismjs.com/#supported-languages).
 - It is good practice to add one empty line before the whole fenced code block.
 
-In **read mode**, right-click a code block and choose **Collapse** or **Expand** below **Export** to control its display. This is separate from edit-mode source folding and does not rewrite the code. When importing code from a web page, [Parse to Markdown and Paste](editor-basics.md#rich-text-and-html-paste) preserves supported HTML code blocks, indentation, language hints, and embedded fences.
+In **read mode**, right-click a code block and choose **Collapse** or **Expand** below **Export** to control its display. These actions are hidden while text is selected; clear the selection to use them. This is separate from edit-mode source folding and does not rewrite the code. When importing code from a web page, [Parse to Markdown and Paste](editor-basics.md#rich-text-and-html-paste) preserves supported HTML code blocks, indentation, language hints, and embedded fences.
 
 ## Inline code
 

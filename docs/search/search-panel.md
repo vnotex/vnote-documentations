@@ -27,7 +27,7 @@ Look in:
 
 Combining these lets you go from a broad "find this phrase anywhere" to a narrow "find this name in this folder."
 
-With the file pattern left empty, content search includes file types marked searchable: **Markdown**, **Text** (including supported source/configuration suffixes), and **Mind Map** by default; **PDF** and **Others** are excluded. An explicit file pattern overrides this type filter (`*` or `*.*` requests all types), but does not turn binary formats into searchable rendered text. See [File Types](../managing-notes/file-types.md).
+With the file pattern left empty, content search includes file types marked searchable: **Markdown**, **Text** (including supported source/configuration suffixes), **Mind Map**, **Typst**, and **TODO** by default; **PDF**, **Image**, and **Others** are excluded. An explicit file pattern overrides this type filter (`*` or `*.*` requests all types), but does not turn binary formats into searchable rendered text. See [File Types](../managing-notes/file-types.md), the [registry pinned by VNote 4.15.2](https://github.com/vnotex/vxcore/blob/ac75f0bec056e4d0e967cbcd4685ed0445dcf87a/src/core/filetype_config.cpp), and [image-type handling](https://github.com/vnotex/vnote/blob/v4.15.2/src/core/services/filetypecoreservice.cpp).
 
 Content search skips [encrypted note bodies](../managing-notes/encrypted-notes.md), even when a protected view is unlocked, and reports how many protected notes were excluded. File patterns do not bypass this protection. Names, folders, and tags remain searchable.
 
@@ -35,13 +35,15 @@ Content search skips [encrypted note bodies](../managing-notes/encrypted-notes.m
 
 The panel exposes options to refine a query: case sensitivity, regular expressions, and a wildcard file pattern. Use them to tighten results when a plain keyword returns too much.
 
+Since 4.15.1, search uses the **built-in engine** instead of ripgrep; no external ripgrep installation or backend selection is required. This also applies to [United Entry](united-entry.md), which shares the search service. See the [4.15.1 release notes](https://github.com/vnotex/vnote/releases/tag/v4.15.1).
+
 ## Working with results
 
 Results list the matching notes (and the matching lines for content searches). Select a result to open the note at the match. From there, the [outline](../editing/editor-basics.md) and in-note find help you pinpoint the exact spot.
 
 ## Replacing across notes
 
-1. Run a **Content** search and review the matching lines in the **Location List**. Replacement requires a successfully completed, non-truncated result set from the **Simple** search backend. Regex searches are supported too: “Simple” names the backend, not a ban on regex. If results are truncated, narrow the search or increase the result limit and search again.
+1. Run a **Content** search and review the matching lines in the **Location List**. Replacement requires a successfully completed, non-truncated result set; regex searches are supported too. If results are truncated, narrow the search or increase the result limit and search again.
 2. Enter **Replace with** text, then choose **Replace Selected** for the selected results or **Replace All** for all reviewed matches. Selecting a file result includes its matches. Replacement text is always **literal**, including in Regex mode: capture references and escape sequences are not expanded. Leave it empty to delete the matches.
 3. Review the match/file counts in the confirmation and choose **Replace**. Changing search options invalidates replacement results; run a fresh search before replacing.
 

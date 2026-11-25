@@ -9,7 +9,7 @@ Standalone packages for every platform are published on the project's release pa
 - [GitHub Releases](https://github.com/vnotex/vnote/releases)
 - [Gitee Releases](https://gitee.com/vnotex/vnote/releases)
 
-We recommend the latest stable release, [**v4.14.4**](https://github.com/vnotex/vnote/releases/tag/v4.14.4), for everyday use. If you want the newest features before they are released, you can try the latest continuous build from the `master` branch, at the cost of some stability.
+We recommend the latest stable release, [**v4.15.2**](https://github.com/vnotex/vnote/releases/tag/v4.15.2), for everyday use. If you want the newest features before they are released, you can try the latest continuous build from the `master` branch, at the cost of some stability.
 
 ## Requirements
 
@@ -17,18 +17,18 @@ VNote is built with Qt 6 and published for these platforms:
 
 | Package | Notes |
 |---------|-------|
-| **Windows x64** | The v4.14.4 package uses Qt 6.10.3. Use a supported Windows 10 or Windows 11 release; see the runtime requirements below. |
+| **Windows x64** | The v4.15.2 package uses Qt 6.10.3. Use a supported Windows 10 or Windows 11 release; see the runtime requirements below. |
 | **Linux x64** | AppImage built on Ubuntu 22.04; compatibility depends on the distribution and its system libraries. |
 | **macOS** | Universal build for Intel and Apple Silicon. The regular package requires macOS 13 or newer. |
 | **macOS 12 (`-macos12`)** | Separate universal package targeting macOS 12.1 or newer. |
 
-Pick the regular package for your platform unless you need the macOS 12 variant. The [v4.14.4 release](https://github.com/vnotex/vnote/releases/tag/v4.14.4) provides both macOS variants; its tagged [macOS](https://github.com/vnotex/vnote/blob/v4.14.4/.github/workflows/ci-macos.yml) and [Linux](https://github.com/vnotex/vnote/blob/v4.14.4/.github/workflows/ci-linux.yml) build configurations specify the targets above.
+Pick the regular package for your platform unless you need the macOS 12 variant. The [v4.15.2 release](https://github.com/vnotex/vnote/releases/tag/v4.15.2) provides both macOS variants; its tagged [macOS](https://github.com/vnotex/vnote/blob/v4.15.2/.github/workflows/ci-macos.yml) and [Linux](https://github.com/vnotex/vnote/blob/v4.15.2/.github/workflows/ci-linux.yml) build configurations specify the targets above.
 
-VNote 4.11 and later no longer support Windows 7 or older Windows 10 releases. The [Windows build configuration](https://github.com/vnotex/vnote/blob/v4.14.4/.github/workflows/ci-win.yml) uses Qt 6.10.3; [Qt 6.10's supported platforms](https://doc.qt.io/qt-6.10/supported-platforms.html#windows) list Windows 10 version 1809 or later and Windows 11 for x64. This is Qt's baseline, not a separately tested VNote minimum: the [VNote 4.11 release notes](https://github.com/vnotex/vnote/releases/tag/v4.11.0) do not name an exact Windows 10 version. There is no current Windows 7/8 package.
+VNote 4.11 and later no longer support Windows 7 or older Windows 10 releases. The [Windows build configuration](https://github.com/vnotex/vnote/blob/v4.15.2/.github/workflows/ci-win.yml) uses Qt 6.10.3; [Qt 6.10's supported platforms](https://doc.qt.io/qt-6.10/supported-platforms.html#windows) list Windows 10 version 1809 or later and Windows 11 for x64. This is Qt's baseline, not a separately tested VNote minimum: the [VNote 4.11 release notes](https://github.com/vnotex/vnote/releases/tag/v4.11.0) do not name an exact Windows 10 version. There is no current Windows 7/8 package.
 
 ## Windows
 
-1. Download `VNote-4.14.4-win64.zip` from the stable release page. The `.delta.zip` and manifest/signature files are updater assets, not standalone installations.
+1. Download `VNote-4.15.2-win64.zip` from the stable release page. The `.delta.zip` and manifest/signature files are updater assets, not standalone installations.
 2. Extract the archive and run `VNote.exe`. The installation folder does not need to be writable for normal use, so `C:\Program Files` is fine; updating a protected installation requires a manual update.
 
 If you use [Scoop](https://scoop.sh/), VNote is available in the `extras` bucket:
@@ -67,9 +67,9 @@ Community-maintained packages exist for some distributions (for example, VNote i
 
 ## Checking for updates
 
-Ordinary update checks only look for a newer release; they do not download or install it. You can always update manually from the release page. On Windows, a separate, explicit **Update Now** action is also available in the startup update notification.
+Ordinary update checks only look for a newer release; they do not download or install it. You can always update manually from the release page. On Windows, a separate, explicit **Update Now** action can be offered in both the manual-check dialog and the startup update notification.
 
-**Manually**: choose **Settings → Check for Updates** in the main window. If a newer release exists, a dialog offers **Open Release Page**, **Skip This Version** and **Later**. Otherwise it simply reports that VNote is up to date.
+**Manually**: choose **Settings → Check for Updates** in the main window. If a newer release exists, the dialog offers **Open Release Page**, **Skip This Version** and **Later**, plus **Update Now** for eligible Windows installations. Release notes follow the selected update source; when VNote is already up to date, the dialog shows bundled release notes.
 
 **Automatically**: **Settings → General → Check for updates on start** performs the same check when VNote starts, at most once every 24 hours, and only says something when an update actually exists — a notification appears with a **Check Release** action. The option is enabled by default for new configurations.
 
@@ -77,11 +77,13 @@ Ordinary update checks only look for a newer release; they do not download or in
 
 ### Explicit Windows updates
 
-On Windows, choose **Update Now** in the startup update notification to launch the external updater. When eligible, it downloads an authenticated delta and reconstructs and verifies the complete target payload while VNote stays open, before asking VNote to save and close. Otherwise it uses the signed full package. Installation and reopening proceed only after shutdown is accepted; cancelling a close/save prompt cancels that handoff.
+On Windows, choose **Update Now** in the manual-check dialog or startup update notification to launch the external updater. When eligible, it downloads an authenticated delta and reconstructs and verifies the complete target payload while VNote stays open, before asking VNote to save and close. Otherwise it uses the signed full package. Installation and reopening proceed only after shutdown is accepted; cancelling a close/save prompt cancels that handoff.
 
-Full-package fallback is limited to safe cases, such as an unavailable delta or installed files that cannot supply the required reusable bytes. Signature, integrity, unsafe-path, and other security failures stop the attempt instead of bypassing validation; cancellation and general network failures are not a reason to silently fall back. See the [v4.14.4 updater](https://github.com/vnotex/vnote/blob/v4.14.4/scripts/update-vnote.ps1).
+Full-package fallback is limited to safe cases, such as an unavailable delta or installed files that cannot supply the required reusable bytes. Signature, integrity, unsafe-path, and other security failures stop the attempt instead of bypassing validation; cancellation and general network failures are not a reason to silently fall back. See the [v4.15.2 updater](https://github.com/vnotex/vnote/blob/v4.15.2/scripts/update-vnote.ps1).
 
 The updater preserves portable `config` data and files not owned by the application package, and retains a recovery backup of the previous installation. Protected or non-writable installations receive manual-update guidance through **Check Release** rather than an elevation prompt. macOS and Linux updates remain manual.
+
+Since [4.15.0](https://github.com/vnotex/vnote/releases/tag/v4.15.0), the **updater console** asks whether to delete the old installation backup after starting the new VNote. Keep that console window open, test your notes and configuration in VNote, then return to the console. **Keeping the backup is the default**: press `Enter` or answer `N` to retain it; only `y` or `yes` confirms deletion, permanently removing the rollback copy, including any portable configuration and other files in that backup. Closing the console also keeps the backup; there is no later in-app cleanup prompt.
 
 !!! warning "Keep recovery data until it is no longer needed"
     Do not blindly delete folders with updater-related names such as `.vnote-old` or `.vnote-update`. Keep the recovery backup reported by the updater, especially after an interrupted or failed update, and follow its recovery instructions. If installation succeeds but reopening fails, open `VNote.exe` manually from the installation folder.

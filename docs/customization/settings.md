@@ -16,8 +16,13 @@ Under **Settings → General**, you can control startup, naming, and shortcut po
 - **Start VNote on system startup** is available on Windows. Enable it to launch the current VNote executable automatically when you sign in to your Windows account. Saving the setting reports an error if the per-user startup entry cannot be updated.
 - **Allow Ctrl+Alt shortcuts** is on by default. Disable it to avoid conflicts with `AltGr` on some keyboard layouts, then restart VNote. It suppresses configured shortcuts containing `Ctrl+Alt`, including global hotkeys, without deleting your custom bindings.
 
+## Shared input mode { #shared-input-mode }
+
+Choose **Settings → Editor → Input Mode → Input mode** to select **Normal**, **Vi**, or **VSCode** (the default). This shared page also contains **Vi Input Mode → Ctrl+C/X to copy/cut**. Since 4.15.1, input-mode settings are consolidated here rather than under Text Editor; existing selections are preserved across text and Markdown editors. See [Vi Mode](../editing/vi-mode.md), the [tagged settings page](https://github.com/vnotex/vnote/blob/v4.15.2/src/widgets/dialogs/settings/inputmodepage.cpp), and [preference migration](https://github.com/vnotex/vnote/blob/v4.15.2/src/core/configmgr2.cpp).
+
 ## Tabs and previews
 
+- **Settings → Note Management → Default open mode** chooses **Edit** (the default) or **Read**. Upgrading from below 4.15.1 resets the previous opening mode to Edit once; Read preferences saved afterwards are honored. See [opening modes and the upgrade behavior](../editing/editor-basics.md#edit-mode-and-read-mode).
 - **Settings → Note Management → Always open notes in new tabs** controls ordinary note opening. Disable it to reuse the current tab; hold `Ctrl` while activating a note to request a new tab. Replacement still asks about unsaved changes. See [Editor Basics](../editing/editor-basics.md#tabs-splits-and-navigation).
 - **Settings → Editor → Preview links in an overlay** opens supported local file links over the source note. For Markdown links, the target must resolve to an open notebook; outside-notebook files may open through the system application instead. The link context menu's **Open Link** bypasses the overlay and opens in a new tab regardless of the ordinary new-tab preference. See [link previews](../editing/editor-basics.md#link-previews).
 - **Settings → Markdown Editor → Read → Unload inactive web view after** releases a hidden tab's Markdown web view after the configured number of minutes (default **5**). The range is **0–1440 min**; **0** is displayed as **Never**. Returning rebuilds the preview from the current Markdown without losing unsaved text or Undo history.
@@ -25,6 +30,8 @@ Under **Settings → General**, you can control startup, naming, and shortcut po
 ## Markdown editing experience
 
 The Markdown view's toolbar menu offers **Markers Concealment** presets: **None**, **Passive**, **Moderate**, and **Aggressive**. They replace the older separate marker/long-link concealment toggles. VNote 4.14.4 also offers three editing experiences and shows the chooser again when upgrading from earlier versions; your saved preset remains unchanged until you accept a choice. See [Markers Concealment](../editing/editor-basics.md#markers-concealment) for the differences and how to change the experience later.
+
+**Settings → Markdown Editor → Read → Auto Section Number** is off by default for new or missing settings since 4.15.0; saved preferences are preserved. Edit-mode numbering remains off by default, while the Outline default and each window's **Allow Auto Section Number** remain on. See [Heading numbering](../editing/editor-basics.md#heading-numbering) for these separate controls.
 
 ## Markdown safety and math
 

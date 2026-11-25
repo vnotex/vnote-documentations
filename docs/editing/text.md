@@ -28,9 +28,9 @@ Along the bottom of the editor:
 
 ## Editor settings
 
-Most of the text editor's behavior is configured under **Settings → Text Editor**: line numbers (absolute, relative, or off), text folding, word wrap mode, tab expansion and width, whitespace highlighting, line spacing, zoom, spell check, and the **input mode**.
+Most of the text editor's behavior is configured under **Settings → Text Editor**: line numbers (absolute, relative, or off), text folding, word wrap mode, tab expansion and width, whitespace highlighting, line spacing, zoom, and spell check.
 
-The **input mode** picks how keys are interpreted:
+The shared **Settings → Editor → Input Mode → Input mode** setting picks how keys are interpreted. Existing choices are preserved when upgrading to the consolidated settings introduced in 4.15.1; see [Shared input mode](../customization/settings.md#shared-input-mode):
 
 - **VSCode** — the default. Familiar modeless editing with VSCode-style key bindings, including `Ctrl+Shift+[` and `Ctrl+Shift+]` to fold and unfold at the cursor.
 - **Normal** — plain, minimal editing with no extra key bindings.
