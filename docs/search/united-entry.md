@@ -114,6 +114,17 @@ When upgrading from a version below **4.14.1**, VNote adds missing default alias
 - `>t java` / `>T java` — find notes tagged `java` in the current notebook / all notebooks.
 - `>b task` — find `task` among the currently open buffers.
 - `>find -b tag -s all_notebook java` — find notes tagged `java` across all notebooks.
+- `>find -b path -s all_notebook architecture` — find files across all notebooks whose relative path (parent folders and filename) contains `architecture`.
+
+### Searching by folder name
+
+United Entry's `>find` returns files only (not folder entries themselves), so `--object name` checks only the filename. To locate notes by a parent folder's name, use `--object path` (`-b path`), which matches against each file's relative path in the notebook (including parent folder names and the filename itself):
+
+- `>find -b path architecture/` — find files in the current notebook inside a folder whose name ends with `architecture` (the trailing `/` avoids matching filenames that only contain `architecture`).
+- `>find -b path -s all_notebook projects/2026/` — match files across all notebooks whose relative path contains `projects/2026/` (substring match, so paths such as `subprojects/2026/note.md` also match).
+- `>find -b path *projects*2026/*` — match against the full relative path using `*` (zero or more characters) or `?` (single character) wildcards, for example matching both `projects/q1-2026/note.md` and `projects2026/note.md`.
+
+If you use folder-path search frequently, add a custom alias such as `"name": "p"` with `"value": "find --scope all_notebook --object path"` under `core.unitedEntry.alias` (see [Adding your own aliases](#adding-your-own-aliases), and remember to keep the default aliases you want in the array). Because United Entry matches files only, empty folders do not appear in results; to search for folder entries directly, use the [Search Panel](search-panel.md) in **Name** mode.
 
 ## Locating a result
 

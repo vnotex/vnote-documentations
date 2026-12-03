@@ -49,7 +49,7 @@
 - `-c, --case-sensitive`——精确区分大小写。
 - `-r, --regular-expression`——在内容搜索中把关键词视为正则表达式（OR/AND 写法参见[多词搜索](multi-word-search.md)）。
 
-## 添加你自己的别名
+## 添加你自己的别名 {#adding-your-own-aliases}
 
 默认别名只覆盖了 `>find` 能做的一小部分。你可以在配置文件的 `core.unitedEntry.alias` 之下定义自己的单字母（或短）别名（参见[设置](../customization/settings.md)）。请使用未占用的名称，避免覆盖 `t` 等内置别名。每个别名包含 `name`、帮助列表中的 `description` 和存放命令展开内容的 `value`。**JSON 的 `name` 和 `value` 均不要包含 `>`**：VNote 会在解析展开内容时自行添加它。实际输入 `>q example`，但配置应保存为 `"name": "q"` 和 `"value": "find --scope all_notebook --object name"`；参见[该版本的别名解析器](https://github.com/vnotex/vnote/blob/v4.14.4/src/unitedentry/unitedentryalias.cpp)：
 
@@ -114,6 +114,17 @@
 - `>t java` / `>T java`——在当前笔记本 / 所有笔记本中查找带 `java` 标签的笔记。
 - `>b task`——在当前打开的缓冲区中查找 `task`。
 - `>find -b tag -s all_notebook java`——在所有笔记本中查找带 `java` 标签的笔记。
+- `>find -b path -s all_notebook architecture`——在所有笔记本中查找相对路径（包含父文件夹与文件名）含有 `architecture` 的文件。
+
+### 按文件夹名称搜索
+
+统一入口的 `>find` 仅返回文件（不直接返回文件夹条目本身），因此 `--object name` 只检查文件名。要按父文件夹的名称定位笔记，请使用 `--object path`（`-b path`），它会匹配每个文件在笔记本中的相对路径（包含各级父文件夹名和文件名本身）：
+
+- `>find -b path architecture/`——在当前笔记本中查找位于以 `architecture` 结尾的文件夹内的文件（末尾的 `/` 可避免仅因文件名包含 `architecture` 而被匹配）。
+- `>find -b path -s all_notebook projects/2026/`——在所有笔记本中匹配相对路径包含 `projects/2026/` 的文件（子串匹配，因此类似 `subprojects/2026/note.md` 的路径也会匹配）。
+- `>find -b path *projects*2026/*`——使用 `*`（零个或多个字符）或 `?`（单个字符）通配符对完整相对路径进行匹配，例如同时匹配 `projects/q1-2026/note.md` 和 `projects2026/note.md`。
+
+如果你经常按文件夹路径搜索，可以在 `core.unitedEntry.alias` 中添加自定义别名，例如 `"name": "p"`、`"value": "find --scope all_notebook --object path"`（参见[添加你自己的别名](#adding-your-own-aliases)，并记得在数组中保留你仍需使用的默认别名）。由于统一入口仅匹配文件，空文件夹不会出现在结果中；如需直接搜索文件夹条目本身，请使用[搜索面板](search-panel.md)的**名称（Name）**模式。
 
 ## 定位结果
 
