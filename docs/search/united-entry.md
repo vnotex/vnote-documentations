@@ -47,11 +47,14 @@ You can also call `>find` directly with options for full control:
 - `-b, --object` — `name`, `content`, `tag`, or `path`.
 - `-p, --pattern` — a wildcard file pattern to restrict the search.
 - `-c, --case-sensitive` — match case exactly.
-- `-r, --regular-expression` — treat the keyword as a regular expression.
+- `-r, --regular-expression` — treat the keyword as a regular expression in content search (see [Multi-Word Search](multi-word-search.md) for OR/AND patterns).
 
 ## Adding your own aliases
 
 The default aliases cover only a slice of what `>find` can do. You can define your own single-letter (or short) aliases in the configuration file under `core.unitedEntry.alias` (see [Settings](../customization/settings.md)). Choose unused names rather than overriding built-ins such as `t`. Each alias has a `name`, a `description` shown in help, and a `value` containing the command expansion. **Do not include `>` in the JSON `name` or `value`**: VNote adds it internally when parsing the expansion. You type `>q example`, but store `"name": "q"` and `"value": "find --scope all_notebook --object name"`, as in the [tagged alias parser](https://github.com/vnotex/vnote/blob/v4.14.4/src/unitedentry/unitedentryalias.cpp):
+
+!!! warning "Custom `alias` lists replace the default list"
+    `core.unitedEntry.alias` is a JSON array, so defining it in `vnotex.json` replaces the built-in default aliases wholesale. Keep any default aliases you still want in the array — see [United Entry Aliases (v3 to v4)](united-entry-aliases.md) for complete alias-array snippets to merge into `"core"`.
 
 ```json
 "core": {
@@ -94,8 +97,8 @@ The default aliases cover only a slice of what `>find` can do. You can define yo
 
 Mix and match any `--scope` with any `--object` (`name`, `content`, `tag`, `path`) to build the shortcuts you use most. Restart VNote for new aliases to take effect.
 
-!!! note "Migrating aliases from older VNote"
-    Older VNote versions used a top-level `united_entry.alias` key and a `--target file|folder|notebook` option. In the current version, aliases live under `core.unitedEntry.alias` and `>find` no longer takes `--target` — use `--scope` and `--object` instead.
+!!! note "Migrating aliases from VNote v3"
+    VNote v3 stored aliases under `core.united_entry.alias` and used a `--target file|folder|notebook` option. In v4, aliases live under `core.unitedEntry.alias` and `>find` no longer takes `--target` — use `--scope` and `--object` instead. See [United Entry Aliases (v3 to v4)](united-entry-aliases.md) for a full v3-to-v4 comparison and how to add the missing aliases.
 
 When upgrading from a version below **4.14.1**, VNote adds missing default aliases to a **nonempty** saved list, preserving custom definitions. An explicitly empty list stays empty. This migration is documented in the [4.14.2 release notes](https://github.com/vnotex/vnote/releases/tag/v4.14.2).
 

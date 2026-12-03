@@ -47,11 +47,14 @@
 - `-b, --object`——`name`、`content`、`tag` 或 `path`。
 - `-p, --pattern`——用于限定搜索范围的通配符文件模式。
 - `-c, --case-sensitive`——精确区分大小写。
-- `-r, --regular-expression`——把关键词视为正则表达式。
+- `-r, --regular-expression`——在内容搜索中把关键词视为正则表达式（OR/AND 写法参见[多词搜索](multi-word-search.md)）。
 
 ## 添加你自己的别名
 
 默认别名只覆盖了 `>find` 能做的一小部分。你可以在配置文件的 `core.unitedEntry.alias` 之下定义自己的单字母（或短）别名（参见[设置](../customization/settings.md)）。请使用未占用的名称，避免覆盖 `t` 等内置别名。每个别名包含 `name`、帮助列表中的 `description` 和存放命令展开内容的 `value`。**JSON 的 `name` 和 `value` 均不要包含 `>`**：VNote 会在解析展开内容时自行添加它。实际输入 `>q example`，但配置应保存为 `"name": "q"` 和 `"value": "find --scope all_notebook --object name"`；参见[该版本的别名解析器](https://github.com/vnotex/vnote/blob/v4.14.4/src/unitedentry/unitedentryalias.cpp)：
+
+!!! warning "自定义 `alias` 列表会整体替换默认列表"
+    `core.unitedEntry.alias` 是 JSON 数组，在 `vnotex.json` 中定义它会整体替换内置默认别名。请把你仍需保留的默认别名一并写入数组——可合并到 `"core"` 的完整别名数组片段见[统一入口别名（v3 到 v4）](united-entry-aliases.md)。
 
 ```json
 "core": {
@@ -94,8 +97,8 @@
 
 把任意 `--scope` 与任意 `--object`（`name`、`content`、`tag`、`path`）自由组合，即可搭建你最常用的快捷方式。新别名需重启 VNote 后生效。
 
-!!! note "从旧版 VNote 迁移别名"
-    旧版 VNote 使用顶层的 `united_entry.alias` 键，以及 `--target file|folder|notebook` 选项。在当前版本中，别名位于 `core.unitedEntry.alias` 之下，且 `>find` 不再接受 `--target`——改用 `--scope` 和 `--object`。
+!!! note "从 VNote v3 迁移别名"
+    VNote v3 将别名保存在 `core.united_entry.alias` 下，并使用 `--target file|folder|notebook` 选项。在 v4 中，别名位于 `core.unitedEntry.alias` 之下，且 `>find` 不再接受 `--target`——改用 `--scope` 和 `--object`。完整的 v3 到 v4 对照表与缺失别名添加方式见[统一入口别名（v3 到 v4）](united-entry-aliases.md)。
 
 从低于 **4.14.1** 的版本升级时，VNote 会为**非空**的已保存列表补充缺失的默认别名，同时保留自定义定义。主动清空的列表仍保持为空。此迁移规则见 [4.14.2 发布说明](https://github.com/vnotex/vnote/releases/tag/v4.14.2)。
 

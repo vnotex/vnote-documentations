@@ -33,7 +33,7 @@ Content search skips [encrypted note bodies](../managing-notes/encrypted-notes.m
 
 ## Search options
 
-The panel exposes options to refine a query: case sensitivity, regular expressions, and a wildcard file pattern. Use them to tighten results when a plain keyword returns too much.
+The panel exposes options to refine a query: case sensitivity, regular expressions, and a wildcard file pattern. Use them to tighten results when a plain keyword returns too much. For searching multiple words with OR or AND logic via regular expressions, see [Multi-Word Search](multi-word-search.md).
 
 Since 4.15.1, search uses the **built-in engine** instead of ripgrep; no external ripgrep installation or backend selection is required. This also applies to [United Entry](united-entry.md), which shares the search service. See the [4.15.1 release notes](https://github.com/vnotex/vnote/releases/tag/v4.15.1).
 

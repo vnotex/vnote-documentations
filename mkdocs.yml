@@ -112,6 +112,8 @@ plugins:
             Search: 搜索
             Search Panel: 搜索面板
             United Entry: 统一入口
+            United Entry Aliases (v3 to v4): 统一入口别名（v3 到 v4）
+            Multi-Word Search: 多词搜索
             Productivity: 效率
             Quick Note: 快速笔记
             Tasks: 任务
@@ -164,6 +166,8 @@ nav:
       - search/index.md
       - Search Panel: search/search-panel.md
       - United Entry: search/united-entry.md
+      - United Entry Aliases (v3 to v4): search/united-entry-aliases.md
+      - Multi-Word Search: search/multi-word-search.md
   - Productivity:
       - productivity/index.md
       - Quick Note: productivity/quick-note.md
