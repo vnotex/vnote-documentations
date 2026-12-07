@@ -92,15 +92,31 @@ Markdown 编辑器有一个对应的 `markdown-editor-styles` 块。
 
 ### 界面字体
 
-要更改界面字体（菜单、树），用 Qt 样式表规则编辑 `interface.qss`。[Qt 文档](https://doc.qt.io/qt-5/stylesheet-examples.html)提供了许多示例。
+界面控件默认继承系统字体，除非在 `interface.qss` 中覆盖（内置主题未设置全局 `font-size`）。要更改界面字体（菜单、树、文件列表），请在 `interface.qss` 中添加 Qt 样式表规则。[Qt 文档](https://doc.qt.io/qt-5/stylesheet-examples.html)提供了许多示例。
 
 ```css
+/* 主窗口与通用界面控件 */
 QWidget { font-size: 12pt; }
 
+/* 所有树视图与列表视图 */
 QTreeView, QListView { font-size: 12pt; }
 
-vnotex--NotebookNodeExplorer QTreeView { font-size: 14pt; }
+/* 笔记本节点浏览器树视图（合并模式，以及双栏模式的文件夹面板） */
+vnotex--NotebookNodeView { font-size: 14pt; }
+
+/* 双栏模式下的文件列表 */
+vnotex--FileListView { font-size: 12pt; }
+
+/* 同时作用于节点浏览器内的两个面板 */
+vnotex--NotebookExplorer2 QTreeView,
+vnotex--NotebookExplorer2 QListView { font-size: 12pt; }
 ```
+
+节点浏览器字号说明：
+
+- 在 `vnotex--NotebookNodeView` 中，文件夹的子项计数徽章会自动缩放为视图字号的 85%。
+- 在 `vnotex--FileListView`（双栏模式）中，条目主标题使用视图字体的粗体，预览副标题自动比主标题小 `1pt`，标签徽章小 `2pt`。副标题与标签无法通过 QSS 单独设置字号。
+- 为 `vnotex--FileListView` 设置 `font-size` 时请使用 `pt` 而非 `px`。使用像素字号会跳过 `-1pt` / `-2pt` 的递减计算，导致预览副标题和标签与主标题以相同字号渲染。
 
 ## 自定义图标
 

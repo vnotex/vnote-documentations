@@ -92,15 +92,31 @@ There is a parallel `markdown-editor-styles` block for the Markdown editor.
 
 ### Interface fonts
 
-To change interface fonts (menus, trees), edit `interface.qss` with Qt Style Sheet rules. The [Qt docs](https://doc.qt.io/qt-5/stylesheet-examples.html) have many examples.
+Interface widgets inherit the system default font unless overridden in `interface.qss` (the bundled themes do not set a global `font-size`). To change interface fonts (menus, trees, file lists), add Qt Style Sheet rules to `interface.qss`. The [Qt docs](https://doc.qt.io/qt-5/stylesheet-examples.html) have many examples.
 
 ```css
+/* Main window and general interface widgets */
 QWidget { font-size: 12pt; }
 
+/* All tree and list views */
 QTreeView, QListView { font-size: 12pt; }
 
-vnotex--NotebookNodeExplorer QTreeView { font-size: 14pt; }
+/* Notebook explorer tree (Combined mode, and the folder pane in Two-Columns mode) */
+vnotex--NotebookNodeView { font-size: 14pt; }
+
+/* File list in Two-Columns mode */
+vnotex--FileListView { font-size: 12pt; }
+
+/* Both panes inside the notebook explorer */
+vnotex--NotebookExplorer2 QTreeView,
+vnotex--NotebookExplorer2 QListView { font-size: 12pt; }
 ```
+
+Notes on explorer font sizing:
+
+- In `vnotex--NotebookNodeView`, folder child-count badges automatically scale to 85% of the view's font size.
+- In `vnotex--FileListView` (Two-Columns mode), each item's title uses the view's font in bold, while the preview subtitle is derived at `1pt` smaller and tag badges at `2pt` smaller. Neither the subtitle nor the tags can be sized independently in QSS.
+- Use `pt` (not `px`) when setting `font-size` on `vnotex--FileListView`. Pixel-sized fonts bypass the `-1pt` / `-2pt` step-down, causing the preview subtitle and tag badges to render at the same size as the title.
 
 ## Customizing icons
 
