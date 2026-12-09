@@ -9,7 +9,7 @@ Standalone packages for every platform are published on the project's release pa
 - [GitHub Releases](https://github.com/vnotex/vnote/releases)
 - [Gitee Releases](https://gitee.com/vnotex/vnote/releases)
 
-We recommend the latest stable release, [**v4.15.2**](https://github.com/vnotex/vnote/releases/tag/v4.15.2), for everyday use. If you want the newest features before they are released, you can try the latest continuous build from the `master` branch, at the cost of some stability.
+We recommend the latest stable release, [**v4.17.1**](https://github.com/vnotex/vnote/releases/tag/v4.17.1), for everyday use. If you want the newest features before they are released, you can try the latest continuous build from the `master` branch, at the cost of some stability.
 
 ## Requirements
 
@@ -17,18 +17,19 @@ VNote is built with Qt 6 and published for these platforms:
 
 | Package | Notes |
 |---------|-------|
-| **Windows x64** | The v4.15.2 package uses Qt 6.10.3. Use a supported Windows 10 or Windows 11 release; see the runtime requirements below. |
+| **Windows x64** | The v4.17.1 package uses Qt 6.10.3. Use a supported Windows 10 or Windows 11 release; see the runtime requirements below. |
 | **Linux x64** | AppImage built on Ubuntu 22.04; compatibility depends on the distribution and its system libraries. |
+| **Linux ARM64** | Native AppImage built on Ubuntu 24.04 (since 4.16.0); requires glibc 2.39 or newer. |
 | **macOS** | Universal build for Intel and Apple Silicon. The regular package requires macOS 13 or newer. |
 | **macOS 12 (`-macos12`)** | Separate universal package targeting macOS 12.1 or newer. |
 
-Pick the regular package for your platform unless you need the macOS 12 variant. The [v4.15.2 release](https://github.com/vnotex/vnote/releases/tag/v4.15.2) provides both macOS variants; its tagged [macOS](https://github.com/vnotex/vnote/blob/v4.15.2/.github/workflows/ci-macos.yml) and [Linux](https://github.com/vnotex/vnote/blob/v4.15.2/.github/workflows/ci-linux.yml) build configurations specify the targets above.
+Pick the regular package for your platform and architecture unless you need the macOS 12 variant. The [v4.17.1 release](https://github.com/vnotex/vnote/releases/tag/v4.17.1) provides both macOS variants and both Linux architectures; its tagged [macOS](https://github.com/vnotex/vnote/blob/v4.17.1/.github/workflows/ci-macos.yml) and [Linux](https://github.com/vnotex/vnote/blob/v4.17.1/.github/workflows/ci-linux.yml) build configurations specify the targets above.
 
-VNote 4.11 and later no longer support Windows 7 or older Windows 10 releases. The [Windows build configuration](https://github.com/vnotex/vnote/blob/v4.15.2/.github/workflows/ci-win.yml) uses Qt 6.10.3; [Qt 6.10's supported platforms](https://doc.qt.io/qt-6.10/supported-platforms.html#windows) list Windows 10 version 1809 or later and Windows 11 for x64. This is Qt's baseline, not a separately tested VNote minimum: the [VNote 4.11 release notes](https://github.com/vnotex/vnote/releases/tag/v4.11.0) do not name an exact Windows 10 version. There is no current Windows 7/8 package.
+VNote 4.11 and later no longer support Windows 7 or older Windows 10 releases. The [Windows build configuration](https://github.com/vnotex/vnote/blob/v4.17.1/.github/workflows/ci-win.yml) uses Qt 6.10.3; [Qt 6.10's supported platforms](https://doc.qt.io/qt-6.10/supported-platforms.html#windows) list Windows 10 version 1809 or later and Windows 11 for x64. This is Qt's baseline, not a separately tested VNote minimum: the [VNote 4.11 release notes](https://github.com/vnotex/vnote/releases/tag/v4.11.0) do not name an exact Windows 10 version. Since [4.17.1](https://github.com/vnotex/vnote/releases/tag/v4.17.1), the Windows package no longer bundles Windows inbox ICU stub DLLs (`icuuc.dll`, `icuin.dll`, `icu.dll`), allowing Windows 10 releases earlier than 1903 (such as LTSC 2019) to start cleanly. There is no current Windows 7/8 package.
 
 ## Windows
 
-1. Download `VNote-4.15.2-win64.zip` from the stable release page. The `.delta.zip` and manifest/signature files are updater assets, not standalone installations.
+1. Download `VNote-4.17.1-win64.zip` from the stable release page. The `.delta.zip` and manifest/signature files are updater assets, not standalone installations.
 2. Extract the archive and run `VNote.exe`. The installation folder does not need to be writable for normal use, so `C:\Program Files` is fine; updating a protected installation requires a manual update.
 
 If you use [Scoop](https://scoop.sh/), VNote is available in the `extras` bucket:
@@ -55,11 +56,13 @@ brew install --cask vnote
 
 VNote registers a system **Service**: select text in any application and choose **Services → Create Note in VNote** to capture it as a note. macOS may need one launch of VNote — and occasionally a log out and back in — before the entry appears in the menu.
 
+Since [4.17.0](https://github.com/vnotex/vnote/releases/tag/v4.17.0), VNote also opens files passed from macOS Finder and `open -a`.
+
 ## Linux
 
-VNote is provided as an **AppImage**, built on Ubuntu 22.04:
+VNote is provided as an **AppImage** for both **x64** (built on Ubuntu 22.04) and **ARM64** (built on Ubuntu 24.04):
 
-1. Download the `.AppImage` file.
+1. Download the `.AppImage` file matching your architecture (`linux-x64` or `linux-arm64`).
 2. Make it executable: `chmod +x VNote-*.AppImage`.
 3. Run it: `./VNote-*.AppImage`.
 
@@ -79,7 +82,7 @@ Ordinary update checks only look for a newer release; they do not download or in
 
 On Windows, choose **Update Now** in the manual-check dialog or startup update notification to launch the external updater. When eligible, it downloads an authenticated delta and reconstructs and verifies the complete target payload while VNote stays open, before asking VNote to save and close. Otherwise it uses the signed full package. Installation and reopening proceed only after shutdown is accepted; cancelling a close/save prompt cancels that handoff.
 
-Full-package fallback is limited to safe cases, such as an unavailable delta or installed files that cannot supply the required reusable bytes. Signature, integrity, unsafe-path, and other security failures stop the attempt instead of bypassing validation; cancellation and general network failures are not a reason to silently fall back. See the [v4.15.2 updater](https://github.com/vnotex/vnote/blob/v4.15.2/scripts/update-vnote.ps1).
+Full-package fallback is limited to safe cases, such as an unavailable delta or installed files that cannot supply the required reusable bytes. Signature, integrity, unsafe-path, and other security failures stop the attempt instead of bypassing validation; cancellation and general network failures are not a reason to silently fall back. See the [v4.17.1 updater](https://github.com/vnotex/vnote/blob/v4.17.1/scripts/update-vnote.ps1).
 
 The updater preserves portable `config` data and files not owned by the application package, and retains a recovery backup of the previous installation. Protected or non-writable installations receive manual-update guidance through **Check Release** rather than an elevation prompt. macOS and Linux updates remain manual.
 

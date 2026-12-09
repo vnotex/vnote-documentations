@@ -16,7 +16,7 @@
 
 VNote 4.14.4 中，除 **Native** 外的内置主题使用更小的树形缩进和水平间距，同时保留行高。切回 Native 会恢复树形视图原有的间距。任务、搜索结果、设置和统一入口也采用了与笔记本、标签及大纲一致的展开/折叠动画。
 
-自 4.15.0 起，节点浏览器树形视图中的计数徽章固定在可见区域的右边缘，网页滚动条的颜色和滑块宽度与原生控件一致，编辑器状态标签也使用当前主题颜色。4.15.2 中，**Pure** 重新显示树分支连接线，同时保留展开/折叠箭头。
+自 4.15.0 起，节点浏览器树形视图中的计数徽章固定在可见区域的右边缘，网页滚动条的颜色和滑块宽度与原生控件一致，编辑器状态标签也使用当前主题颜色。4.15.2 中，**Pure** 重新显示树分支连接线，同时保留展开/折叠箭头。[4.17.0](https://github.com/vnotex/vnote/releases/tag/v4.17.0) 进一步优化了实时预览任务复选框与 **Pure** 主题，在 macOS 上优先使用系统原生界面字体、Menlo 代码字体和 PingFang SC 中文字体，并通过 `--vx-code-block-bg` 恢复了阅读模式代码块背景色。
 
 ### 笔记本项目颜色 { #notebook-item-colors }
 
@@ -46,7 +46,7 @@ VNote 4.14.4 中，除 **Native** 外的内置主题使用更小的树形缩进�
 - `interface.qss`——一份 [Qt 样式表](http://doc.qt.io/qt-5/stylesheet-reference.html)，为每个控件设置样式；它使用 `palette.json` 中的颜色。
 - `text-editor.theme`——文本编辑器（以及 Markdown 编辑器）的主题。
 - `web.css`——Markdown**阅读模式**的样式表。
-- `highlight.css`——阅读模式代码块的语法高亮（VNote 在阅读模式下使用 [Prism](https://prismjs.com/)）。
+- 自 4.16.0 起，阅读模式和独立导出中的代码块语法高亮改用基于主题的原生 **KSyntax** 配色，取代了旧版的 Prism `highlight.css`。
 - `icons/`——可选的自定义图标文件夹。
 
 ## 自定义字体
@@ -71,7 +71,7 @@ code {
 }
 ```
 
-带语法高亮的代码块在 `highlight.css` 中设置样式（`code[class*="language-"]` / `pre[class*="language-"]` 规则）。
+阅读模式代码块的背景色可在 `web.css` 中通过 `--vx-code-block-bg` 调整，语法配色则直接来自主题的原生 KSyntax 调色板，不再使用单独的 Prism `highlight.css`。
 
 ### 文本与 Markdown 编辑器
 
@@ -120,14 +120,13 @@ vnotex--NotebookExplorer2 QListView { font-size: 12pt; }
 
 ## 自定义图标
 
-把图标文件放进主题的 `icons` 文件夹即可覆盖 VNote 的图标。图标文件名的完整列表参见 [VNote 4.15.2 源码中的 icons](https://github.com/vnotex/vnote/tree/v4.15.2/src/data/core/icons)。节点浏览器现使用基于上游 Tabler 图标的不同内置[文件类型图标](../managing-notes/file-types.md)。
+把图标文件放进主题的 `icons` 文件夹即可覆盖 VNote 的图标。图标文件名的完整列表参见 [VNote 4.17.1 源码中的 icons](https://github.com/vnotex/vnote/tree/v4.17.1/src/data/core/icons)。节点浏览器现使用基于上游 Tabler 图标的不同内置[文件类型图标](../managing-notes/file-types.md)。
 
 一个典型的主题目录：
 
 ```
 .
 ├── cover.png          （可选）
-├── highlight.css
 ├── icons
 │   ├── ***.svg
 │   └── ***.svg
@@ -147,6 +146,6 @@ vnotex--NotebookExplorer2 QListView { font-size: 12pt; }
 
 Markdown 阅读模式的渲染与语法样式也驱动[导出](../productivity/export.md)；可在导出对话框中选择其他样式，或使用**跟随主题（Follow Theme）**选用当前主题的样式。可用控件取决于源类型：原生 Typst 和思维导图输出不使用 Markdown 渲染样式控件。
 
-自 [VNote 4.13](https://github.com/vnotex/vnote/releases/tag/v4.13.0) 起，**用户配置**文件夹下提供独立、共享的 `web/css/export.css`，它不属于某个主题目录。在导出对话框的 HTML 选项中，**应用自定义样式（Apply custom styles）**启用该文件，**编辑（Edit）**打开它。**导出前请保存样式表**；VNote 读取的是已保存的文件。升级时会保留已有的用户样式。
+自 [VNote 4.13](https://github.com/vnotex/vnote/releases/tag/v4.13.0) 起，**用户配置**文件夹下提供独立、共享的 `web/css/export.css`，它不属于某个主题目录。在导出对话框中，**应用自定义样式（Apply custom styles）**复选框和**编辑（Edit）**按钮作为共享控件直接显示在 **HTML**、基于 HTML 的 **PDF** 以及启用了 **HTML 输入**的**自定义**导出中（4.16.0）。**导出前请保存样式表**；VNote 读取的是已保存的文件。升级时会保留已有的用户样式。
 
-该样式表用于导出的 HTML，以及 PDF 或自定义转换的 HTML 输入。它**不**影响原生 Typst PDF、源文件副本，或接收原始源文件的自定义命令。原生 Typst PDF 的页面布局和字体排版应在 Typst 源码中指定。**应用自定义样式**的选择由这些基于 HTML 的流程共享；如有需要，先在 HTML 选项中设置，再切换目标。
+该样式表用于导出的 HTML，以及 PDF 或自定义转换的 HTML 输入。它**不**影响原生 Typst PDF、源文件副本，或接收原始源文件的自定义命令，对应的控件在这些目标中会自动隐藏。原生 Typst PDF 的页面布局和字体排版应在 Typst 源码中指定。

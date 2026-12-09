@@ -4,9 +4,11 @@ The **Search** dock widget is VNote's full search interface. Where [United Entry
 
 ## Opening search
 
-Open the **Search** dock widget from the navigation bar or its shortcut. Type your query, choose the scope and target, and run the search; matches are listed in the **Location List** below the content area, and selecting one opens the note.
+Open the **Search** dock widget from the navigation bar or its shortcut. Type your query, choose the scope and target, and run the search. Since [4.17.0](https://github.com/vnotex/vnote/releases/tag/v4.17.0), matches appear **inline** in a result tree directly below the search form in the sidebar rather than auto-opening the bottom **Location List** dock; replacement and filter options collapse into a scrollable section while keyword, mode, and scope stay visible. Use the **Location List** button when you prefer the wide bottom view (both views share the same results and selection). Select any match to open the note.
 
-![The Search dock widget with results in the Location List](../assets/screenshots/search.webp){ .screenshot loading=lazy }
+![The Search dock widget with the optional wide Location List view](../assets/screenshots/search.webp){ .screenshot loading=lazy }
+
+Historical capture from VNote 4.9.1 showing the wide **Location List** layout; since VNote 4.17.0, results default to appearing inline inside the Search sidebar.
 
 ## What you can search
 
@@ -43,7 +45,7 @@ Results list the matching notes (and the matching lines for content searches). S
 
 ## Replacing across notes
 
-1. Run a **Content** search and review the matching lines in the **Location List**. Replacement requires a successfully completed, non-truncated result set; regex searches are supported too. If results are truncated, narrow the search or increase the result limit and search again.
+1. Run a **Content** search and review the matching lines in the inline results tree (or open the optional wide **Location List** view). Replacement requires a successfully completed, non-truncated result set; regex searches are supported too. If results are truncated, narrow the search or increase the result limit and search again.
 2. Enter **Replace with** text, then choose **Replace Selected** for the selected results or **Replace All** for all reviewed matches. Selecting a file result includes its matches. Replacement text is always **literal**, including in Regex mode: capture references and escape sequences are not expanded. Leave it empty to delete the matches.
 3. Review the match/file counts in the confirmation and choose **Replace**. Changing search options invalidates replacement results; run a fresh search before replacing.
 

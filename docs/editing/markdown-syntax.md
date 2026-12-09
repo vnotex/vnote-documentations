@@ -138,7 +138,7 @@ def hello():
 ~~~
 ```
 
-- `lang` is optional; if not specified, VNote won't highlight the code. For the supported languages, see [Prism](https://prismjs.com/#supported-languages).
+- `lang` is optional; if not specified, VNote won't highlight the code. Since 4.16.0, read mode and standalone exports use VNote's built-in **KSyntax** highlighting (shared with the editor) instead of Prism.
 - It is good practice to add one empty line before the whole fenced code block.
 
 In **read mode**, right-click a code block and choose **Collapse** or **Expand** below **Export** to control its display. These actions are hidden while text is selected; clear the selection to use them. This is separate from edit-mode source folding and does not rewrite the code. When importing code from a web page, [Parse to Markdown and Paste](editor-basics.md#rich-text-and-html-paste) preserves supported HTML code blocks, indentation, language hints, and embedded fences.

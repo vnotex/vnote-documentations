@@ -97,7 +97,7 @@ WebDAV 保留恢复日志，坚果云支持继续被中断的操作。如果 VNo
 例如 **Dropbox**、**OneDrive**、**Nextcloud** 和 **Google Drive**。Nextcloud 桌面客户端的文件夹同步是 VNote 内置 WebDAV 的另一种选择；同一个工作笔记本请选择一种同步机制，避免两者同时操作。
 
 !!! tip "编辑前让同步先完成"
-    切换机器时，先让同步客户端完成下载，再开始编辑。如果产生冲突副本，请保留它们，直到比对并恢复所需内容。不要手动合并加密文件或密钥元数据；请遵循[加密笔记恢复指引](encrypted-notes.md#backup-and-recovery)。
+    切换机器时，先让同步客户端完成下载，再开始编辑。如果产生冲突副本，请保留它们，直到比对并恢复所需内容。不要手动合并加密文件或密钥元数据；请遵循[加密笔记恢复指引](encrypted-notes.md#backup-and-recovery)。自 [4.17.0](https://github.com/vnotex/vnote/releases/tag/v4.17.0) 起，VNote 会妥善处理外部同步导致的 `vx.json` 删除，避免误提示或意外覆盖。
 
 ## 哪些内容会被同步
 

@@ -10,13 +10,16 @@ VNote 是一款免费、开源的笔记应用，致力于让记录、整理和�
 
 ![VNote 主窗口](assets/screenshots/main.webp){ .screenshot }
 
-!!! info "适用于 VNote 4.15.2 的文档"
-    文档已更新至最新稳定版 [VNote 4.15.2](https://github.com/vnotex/vnote/releases/tag/v4.15.2)，并涵盖 4.12.0 之后的近期稳定版本。升级时，请查看[默认打开模式重置](editing/editor-basics.md#edit-mode-and-read-mode)与[剪贴板图片默认格式](editing/images-and-image-host.md)，以及[平台要求](getting-started/installation.md#requirements)、[笔记本任务信任](productivity/tasks.md)和[加密笔记格式变化](managing-notes/encrypted-notes.md)。持续构建的行为可能与本指南不同。
+!!! info "适用于 VNote 4.17.1 的文档"
+    文档已更新至最新稳定版 [VNote 4.17.1](https://github.com/vnotex/vnote/releases/tag/v4.17.1)，并涵盖 4.13.0 之后的近期稳定版本。升级时，请查看[平台要求](getting-started/installation.md#requirements)、[默认打开模式重置](editing/editor-basics.md#edit-mode-and-read-mode)、[剪贴板图片默认格式](editing/images-and-image-host.md)、[笔记本任务信任](productivity/tasks.md)和[加密笔记格式变化](managing-notes/encrypted-notes.md)。持续构建的行为可能与本指南不同。
 
 ## 近期版本 { #recent-releases }
 
 | 稳定版本 | 主要变化与使用指南 |
 | --- | --- |
+| [4.17.1](https://github.com/vnotex/vnote/releases/tag/v4.17.1) · 2026-12-10 | 折叠预览块标题行收起并以 `···` 显示，选中内部文本输入格式标记时自动去除外层行内标记并保留表格单元格选区，修复围栏代码块高亮越界和资源管理器嵌套文件夹重载问题，并改善 Windows 10 1903 以下版本的打包兼容性。 |
+| [4.17.0](https://github.com/vnotex/vnote/releases/tag/v4.17.0) · 2026-12-09 | 智能[插入链接](editing/editor-basics.md#insert-link)对话框（`@`、`!`、`Tab` 自动补全与直接创建笔记），将基于元数据的[关系图](editing/editor-basics.md#links-graph)扩展至 Markdown、思维导图、Typst 和 TODO 笔记，[TODO 规划器](productivity/todo-planner.md)新增报告视图、复制/导出与精简工具栏，[搜索面板行内结果](search/search-panel.md)、快速访问代码片段变量、日历**今天**按钮以及 macOS 访达 / `open -a` 支持。 |
+| [4.16.1](https://github.com/vnotex/vnote/releases/tag/v4.16.1) · 2026-12-04 | 更快的 Markdown 视图打开速度（按需延迟加载库与热视图池）、解耦笔记链接同步与自动保存重试上限、以原生 KSyntax 高亮取代 Prism、可交互的[关系图](editing/editor-basics.md#links-graph)预览、共享[导出自定义样式](productivity/export.md#custom-export-styles)以及原生 Linux ARM64 AppImage（基于 [v4.16.0](https://github.com/vnotex/vnote/releases/tag/v4.16.0) 标签）。 |
 | [4.15.2](https://github.com/vnotex/vnote/releases/tag/v4.15.2) · 2026-11-26 | [TODO 规划器](productivity/todo-planner.md)修复跨午夜状态、支持切换详情并记住排序方式；为裸 URL 提供[打开链接和复制链接](editing/editor-basics.md#link-previews)；新配置及设置缺失或无效时，剪贴板图片默认使用[无损 PNG](editing/images-and-image-host.md)，已有 JPEG 选择仍使用 JPEG，质量提高到 100；添加文件类型图标并恢复 Pure 主题树形连接线。 |
 | [4.15.1](https://github.com/vnotex/vnote/releases/tag/v4.15.1) · 2026-11-23 | [默认以编辑模式打开](editing/editor-basics.md#edit-mode-and-read-mode)：从低于 4.15.1 的版本升级时重置旧偏好一次，之后保存的阅读模式选择仍被保留。统一[输入模式设置](customization/settings.md)、使用内置[搜索](search/search-panel.md)，并可在规划器和[仪表盘](getting-started/dashboard.md)中直接切换“我的一天”归属。 |
 | [4.15.0](https://github.com/vnotex/vnote/releases/tag/v4.15.0) · 2026-11-19 | 基于 Markdown 的原生 [TODO 规划器](productivity/todo-planner.md)，支持列表、分组、我的一天、截止日期及归档；新增[仪表盘 TODOs 贴纸](getting-started/dashboard.md)；Markdown [阅读模式编号默认关闭](editing/editor-basics.md#heading-numbering)；手动检查更新可触发 [Windows 立即更新](getting-started/installation.md#explicit-windows-updates)，并在确认后清理更新备份。 |
@@ -26,7 +29,7 @@ VNote 是一款免费、开源的笔记应用，致力于让记录、整理和�
 | [4.14.0](https://github.com/vnotex/vnote/releases/tag/v4.14.0) · 2026-11-05 | 按笔记本授权、需主动启用的 [HTTP API](productivity/http-api.md)、保留公式的 [HTML 转 Markdown 粘贴](editing/editor-basics.md#rich-text-and-html-paste)，以及[统一入口](search/united-entry.md)的文件名搜索与显式 `>` 命令。 |
 | [4.13.0](https://github.com/vnotex/vnote/releases/tag/v4.13.0) · 2026-11-02 | 与源文档绑定的大纲及节点备注预览、原生 [Typst HTML/PDF 导出](editing/typst.md#pdf-output-and-printing)、[按源类型导出](productivity/export.md)，以及共享[导出样式](customization/themes-and-styles.md#applying-export-styles)。 |
 
-4.14.3 已取消发布，其改动包含在 4.14.4 中。指南描述的是 4.15.2 的行为，并保留相关历史升级说明；较早版本的截图会在说明中标明。
+4.14.3 已取消发布（其改动包含在 4.14.4 中），4.16.0 由 4.16.1 替代。指南描述的是 4.17.1 的行为，并保留相关历史升级说明；较早版本的截图会在说明中标明。
 
 ## 什么是 VNote？
 

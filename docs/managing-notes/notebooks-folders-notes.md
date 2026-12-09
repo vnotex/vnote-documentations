@@ -53,7 +53,7 @@ Because the index is separate from the file system, VNote can tell the two apart
 
 From an external item's context menu:
 
-- **Import to Index** — adopt it into the notebook. Adopting a folder adds the folder itself; its contents then appear as external items inside it, ready to be adopted in turn.
+- **Import to Index** — adopt the selected external item (or multiple selected external items in one action since 4.16.0) into the notebook. Adopting a folder adds the folder itself; its contents then appear as external items inside it, ready to be adopted in turn.
 - **Ignore** — add its name to the notebook's ignore list so that it is no longer listed.
 
 Two entries in the Notebooks panel's title-bar menu control the behaviour:
@@ -69,7 +69,7 @@ Notebooks you have created or opened appear in the notebook selector on the left
 
 ## Folders
 
-Right-click a notebook or an existing folder in the Notebooks panel to create a **New Folder**. Because nesting is unlimited, you can model anything from a flat list of notes to a deep, structured knowledge base. Folders can be renamed, moved, and deleted from the same context menu.
+Right-click a notebook or an existing folder in the Notebooks panel to create a **New Folder**. Because nesting is unlimited, you can model anything from a flat list of notes to a deep, structured knowledge base. Folders can be renamed, moved, and deleted from the same context menu. Since [4.17.0](https://github.com/vnotex/vnote/releases/tag/v4.17.0), single-click activation also applies to folder nodes, and explorer tree expansion state is preserved across reloads (including nested folders in [4.17.1](https://github.com/vnotex/vnote/releases/tag/v4.17.1)).
 
 **Share Folder** creates a portable copy of a folder, metadata included, that another notebook can import without losing note ids, dates or tags — see [Importing & Migrating](importing-migrating.md#share-a-folder).
 

@@ -86,7 +86,7 @@ On non-Windows platforms, change the path separator from `;` to `:`.
 
 ## Custom export styles { #custom-export-styles }
 
-Use **Apply custom styles** and its **Edit** button in the HTML options to edit the shared `web/css/export.css` under your user configuration folder. Save that file before exporting. This user-preserved stylesheet applies to HTML and the HTML inputs used by PDF/Custom conversions, not native Typst PDF or custom commands using original source files. It is separate from each theme's rendering and syntax styles. See [Themes & Styles](../customization/themes-and-styles.md#applying-export-styles).
+Use the shared **Apply custom styles** checkbox and **Edit** button (shown for **HTML**, HTML-backed **PDF**, and **Custom** with **HTML input** enabled, and hidden for native Typst PDF and raw source exports since 4.16.0) to edit the shared `web/css/export.css` under your user configuration folder. Save that file before exporting. This user-preserved stylesheet applies to HTML and the HTML inputs used by PDF/Custom conversions, not native Typst PDF or custom commands using original source files. It is separate from each theme's rendering and syntax styles. See [Themes & Styles](../customization/themes-and-styles.md#applying-export-styles).
 
 ## Tips
 

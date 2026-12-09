@@ -55,11 +55,11 @@ VNote 的窗口分为三部分：两侧的停靠部件、中间的内容区，�
 
 - 在视图选择器中选择实际列表、**我的一天（My Day）**、**重要（Important）**或**计划（Planned）**。
 - 在**添加任务（Add Task）**中输入内容并按 `Enter`。必要时会弹出对话框，要求选择目标列表；从**计划**添加时还需选择截止日期。
-- 在**日历**便签中选择日期，即可显示当天到期的任务。选择其他列表或智能视图即可退出按截止日期筛选的视图；此操作不会修改任务日期或“我的一天”归属。
+- 在**日历**便签中选择日期，即可显示当天到期的任务；自 [4.17.0](https://github.com/vnotex/vnote/releases/tag/v4.17.0) 起，日历便签导航栏新增了**今天（Today）**按钮，可快速跳回当天日期。选择其他列表或智能视图即可退出按截止日期筛选的视图；此操作不会修改任务日期或“我的一天”归属。
 - 直接使用任务行上的圆形完成控件、重要性星标和“我的一天”太阳图标。展开或折叠**已完成（Completed）**区域以查看已完成的任务。
 - 双击任务，或选中后按 `Enter`，即可在规划器中打开它。仅选择任务行或切换行内控件时仍停留在仪表盘。仅含图标的**编辑（Edit）**操作可打开关联文件，进行更完整的编辑。
 
-这些控件在仪表盘锁定、供正常使用时可用。“我的一天”与截止日期的区别参见[规划视图](../productivity/todo-planner.md#planning-views)。来源：[4.15.0](https://github.com/vnotex/vnote/releases/tag/v4.15.0)、[4.15.1](https://github.com/vnotex/vnote/releases/tag/v4.15.1) 及 [4.15.2 便签实现](https://github.com/vnotex/vnote/blob/v4.15.2/src/widgets/dashboard/todosticker.cpp)。
+这些控件在仪表盘锁定、供正常使用时可用。“我的一天”与截止日期的区别参见[规划视图](../productivity/todo-planner.md#planning-views)。来源：[4.15.0](https://github.com/vnotex/vnote/releases/tag/v4.15.0)、[4.15.1](https://github.com/vnotex/vnote/releases/tag/v4.15.1) 及 [4.17.1 便签实现](https://github.com/vnotex/vnote/blob/v4.17.1/src/widgets/dashboard/todosticker.cpp)。
 
 ## 通知
 

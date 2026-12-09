@@ -97,7 +97,7 @@ The general pattern is:
 Examples include **Dropbox**, **OneDrive**, **Nextcloud**, and **Google Drive**. Nextcloud's desktop folder sync is an alternative to VNote's built-in WebDAV method; choose one synchronization mechanism for the same working notebook rather than letting two compete.
 
 !!! tip "Let sync settle before editing"
-    When you switch machines, let the sync client finish downloading before you start editing. If it produces conflicting copies, preserve them until you have compared and recovered the needed content. Do not hand-merge encrypted files or key metadata; follow the [encrypted-note recovery guidance](encrypted-notes.md#backup-and-recovery).
+    When you switch machines, let the sync client finish downloading before you start editing. If it produces conflicting copies, preserve them until you have compared and recovered the needed content. Do not hand-merge encrypted files or key metadata; follow the [encrypted-note recovery guidance](encrypted-notes.md#backup-and-recovery). Since [4.17.0](https://github.com/vnotex/vnote/releases/tag/v4.17.0), VNote handles externally synced `vx.json` removals without false prompts or accidental overwrites.
 
 ## What gets synced
 

@@ -86,7 +86,7 @@ HTML 使用所选主题的配色，包括表格边框等主题颜色。**添加�
 
 ## 自定义导出样式 { #custom-export-styles }
 
-在 HTML 选项中使用**应用自定义样式（Apply custom styles）**及其**编辑（Edit）**按钮，可编辑用户配置文件夹下共享的 `web/css/export.css`。导出前请先保存该文件。此样式表在升级时保留，用于 HTML 以及 PDF/自定义转换的 HTML 输入，不影响原生 Typst PDF 或使用原始源文件的自定义命令。它独立于每个主题的渲染与语法样式。参见[主题与样式](../customization/themes-and-styles.md#applying-export-styles)。
+使用共享的**应用自定义样式（Apply custom styles）**复选框和**编辑（Edit）**按钮（自 4.16.0 起在 **HTML**、基于 HTML 的 **PDF** 以及启用了 **HTML 输入**的**自定义**导出中直接显示，在原生 Typst PDF 和原始源文件导出中自动隐藏），可编辑用户配置文件夹下共享的 `web/css/export.css`。导出前请先保存该文件。此样式表在升级时保留，用于 HTML 以及 PDF/自定义转换的 HTML 输入，不影响原生 Typst PDF 或使用原始源文件的自定义命令。它独立于每个主题的渲染与语法样式。参见[主题与样式](../customization/themes-and-styles.md#applying-export-styles)。
 
 ## 小贴士 { #tips }
 

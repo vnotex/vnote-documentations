@@ -55,11 +55,11 @@ The **TODOs** sticker manages tasks in a real `.todo` file, shared with the [TOD
 
 - Select a real list, **My Day**, **Important** or **Planned** from the view selector.
 - Type in **Add Task** and press `Enter`. When needed, a dialog asks for the destination list; adding from **Planned** also asks for a due date.
-- Select a date in the **Calendar** sticker to show tasks due on that date. Choose another list or smart view to leave this due-date view; this does not change tasks' dates or My Day membership.
+- Select a date in the **Calendar** sticker to show tasks due on that date; since [4.17.0](https://github.com/vnotex/vnote/releases/tag/v4.17.0), the Calendar navigation bar also includes a **Today** button to jump back to the current date. Choose another list or smart view to leave this due-date view; this does not change tasks' dates or My Day membership.
 - Use each row's circular completion control, importance star and My Day sun directly. Expand or collapse **Completed** to review finished tasks.
 - Double-click a task, or select it and press `Enter`, to open it in the planner. Merely selecting a row or toggling its controls keeps you on the dashboard. The icon-only **Edit** action opens the backing file for fuller editing.
 
-These controls are available when the dashboard is locked for normal use. See [planning views](../productivity/todo-planner.md#planning-views) for the distinction between My Day and a due date. Sources: [4.15.0](https://github.com/vnotex/vnote/releases/tag/v4.15.0), [4.15.1](https://github.com/vnotex/vnote/releases/tag/v4.15.1), and the [4.15.2 sticker implementation](https://github.com/vnotex/vnote/blob/v4.15.2/src/widgets/dashboard/todosticker.cpp).
+These controls are available when the dashboard is locked for normal use. See [planning views](../productivity/todo-planner.md#planning-views) for the distinction between My Day and a due date. Sources: [4.15.0](https://github.com/vnotex/vnote/releases/tag/v4.15.0), [4.15.1](https://github.com/vnotex/vnote/releases/tag/v4.15.1), and the [4.17.1 sticker implementation](https://github.com/vnotex/vnote/blob/v4.17.1/src/widgets/dashboard/todosticker.cpp).
 
 ## Notifications
 

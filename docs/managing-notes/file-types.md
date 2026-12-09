@@ -31,7 +31,7 @@ On Windows, the same page also manages per-user **Read in VNote** and **Edit in 
 
 ### Encrypted-note exception
 
-Bundled notebooks can protect the bodies of Markdown, text, and mind-map notes. Native Typst and TODO notes require unencrypted files; the [4.15.2 creation rules](https://github.com/vnotex/vnote/blob/v4.15.2/src/controllers/newnotecontroller.cpp) allow encryption only for Markdown, text and mind maps. Protected notes are not ordinary plaintext files for external programs: VNote unlocks them and uses their protected note type to choose the editor. Do not rename an encrypted file's extension to convert it or expect an external editor to read it. See [Encrypted Notes](encrypted-notes.md) for supported operations and protection limits.
+Bundled notebooks can protect the bodies of Markdown, text, and mind-map notes. Native Typst and TODO notes require unencrypted files; the [4.17.1 creation rules](https://github.com/vnotex/vnote/blob/v4.17.1/src/controllers/newnotecontroller.cpp) allow encryption only for Markdown, text and mind maps. Protected notes are not ordinary plaintext files for external programs: VNote unlocks them and uses their protected note type to choose the editor. Do not rename an encrypted file's extension to convert it or expect an external editor to read it. See [Encrypted Notes](encrypted-notes.md) for supported operations and protection limits.
 
 ## Creating notes
 

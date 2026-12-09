@@ -36,7 +36,7 @@ Markdown 笔记以两种模式之一打开：
 
 **选择 Markdown 编辑体验（Choose Markdown Editing Experience）**对话框提供三种选择：**隐藏 Markdown 标记（Conceal Markdown markers）**对应**强烈**；**左右两种方式看起来都不错（Both the left and the right look correct）**对应**适中**；**显示 Markdown 标记（Show Markdown markers）**对应**温和**，而不是**无**。从低于 4.14.4 的版本升级时会再次显示选择框，但在确认选择前保留已保存的预设。以后可以随时通过工具栏菜单更改。参见 [4.14.4 版本说明](https://github.com/vnotex/vnote/releases/tag/v4.14.4)及[该版本的选择框与预设实现](https://github.com/vnotex/vnote/blob/v4.14.4/src/widgets/markdownviewwindow2.cpp)。
 
-即使启用了标记隐藏，空的 Markdown 元素也会保持可见，避免在输入内容之前标记就消失（[4.15.1](https://github.com/vnotex/vnote/releases/tag/v4.15.1)）。
+即使启用了标记隐藏，空的 Markdown 元素也会保持可见，避免在输入内容之前标记就消失（[4.15.1](https://github.com/vnotex/vnote/releases/tag/v4.15.1)）。自 [4.17.1](https://github.com/vnotex/vnote/releases/tag/v4.17.1) 起，在选中内部文本时输入格式标记会自动去除外层成对的行内标记（如 `**bold**`），并在表格预览中保留单元格选区。
 
 ## 实时预览 { #live-preview }
 
@@ -49,11 +49,11 @@ Markdown 笔记以两种模式之一打开：
 
 ![Markdown 导览的源码位于左侧，右侧实时预览显示同一篇笔记的渲染效果](../assets/screenshots/demo-preview.webp){ .screenshot loading=lazy }
 
-**交互式表格预览**默认启用：Markdown 表格会以可直接编辑的表格形式预览，单元格带语法高亮，可从其**表格**菜单进行行、列与对齐操作，在最后一个单元格按 `Enter` 还会追加一行。所有编辑都会写回 Markdown 源码。
+**交互式表格预览**默认启用：Markdown 表格会以可直接编辑的表格形式预览，单元格带语法高亮，可从其**表格**菜单进行行、列、对齐及**删除表格（Delete Table）**操作，支持带表格边框的**复制为 HTML（Copy as HTML）**（[4.17.0](https://github.com/vnotex/vnote/releases/tag/v4.17.0)），在最后一个单元格按 `Enter` 还会追加一行。所有编辑都会写回 Markdown 源码。
 
 **设置 → Markdown 编辑器**下有两个选项用于控制写回后的格式以及预览对源码的影响。**对齐表格源码（Align table source）**会把直接编辑的表格和通过预览改动的表格格式化为按列对齐的管道表格；已有表格只有在你编辑后才会重新格式化。**自动折叠已预览的块（Auto fold previewed blocks）**会在原位预览出现时折叠该块的源码；它要求启用文本折叠，关闭此选项也不会展开已经折叠的块。
 
-在折叠块之后插入新行时，新行位于**整个块之后**，而不是隐藏的源码内部；Vi 与 VSCode 输入模式同样适用。VNote 4.15.2 还修复了折叠内容延伸到文档末尾时的光标跳动问题。参见 [4.15.0](https://github.com/vnotex/vnote/releases/tag/v4.15.0) 及 [4.15.2 版本说明](https://github.com/vnotex/vnote/releases/tag/v4.15.2)。
+在折叠块之后插入新行时，新行位于**整个块之后**，而不是隐藏的源码内部；Vi 与 VSCode 输入模式同样适用。VNote 4.15.2 还修复了折叠内容延伸到文档末尾时的光标跳动问题，[4.17.1](https://github.com/vnotex/vnote/releases/tag/v4.17.1) 进一步在折叠布局中收起已折叠预览块的标题行并以三个中点（`···`）显示。参见 [4.15.0](https://github.com/vnotex/vnote/releases/tag/v4.15.0)、[4.15.2](https://github.com/vnotex/vnote/releases/tag/v4.15.2) 及 [4.17.1 版本说明](https://github.com/vnotex/vnote/releases/tag/v4.17.1)。
 
 大型笔记会渐进式渲染预览。屏幕外的表格会保留布局空间，仅在需要时构建；可见的图表预览会优先处理，阅读模式中的图表也会逐步显示。对于极端文档，表格单元格的语法高亮最多应用于 5000 个单元格；其余单元格和表格内容仍会正常渲染。
 
@@ -132,6 +132,23 @@ Windows 上的 VNote 4.12，英文界面，使用合成示例笔记。上方示�
 
 Markdown、Typst 和思维导图的各个链接打开路径共用已记住的警告选择。本地文件警告与自定义协议/外部链接警告各自提供**不再询问（Never Ask）**，并分别保存偏好：关闭一种不会关闭另一种。这些选择不会绕过受保护笔记的解锁、授权、锁定或其他受保护内容的安全限制。参见[设置](../customization/settings.md#markdown-safety-and-math)。
 
+## 插入链接 { #insert-link }
+
+自 [4.17.0](https://github.com/vnotex/vnote/releases/tag/v4.17.0) 起，**插入链接（Insert Link）**对话框默认聚焦 **Url** 输入框（位于**文本（Text）**上方），支持行内候选搜索以及文件/文件夹组合浏览：
+
+- 在 **Url** 中输入关键词可搜索当前笔记本的笔记和文件夹，输入 `@` 可切换到其他已打开的笔记本搜索。
+- 输入 `!` 可搜索当前笔记的附件；若无匹配项，输入新文件名即可创建并链接新附件。
+- 输入尚不存在的笔记路径时，确认后会自动创建该笔记及缺失的父文件夹。
+- 在候选列表中按 `Tab` 可原地自动补全；补全文件夹时会自动列出其子项。在手动修改链接**文本**之前，文本会随自动补全的 URL 变化保持同步。
+
+## 关系图与笔记链接 { #links-graph }
+
+VNote 基于笔记本元数据跟踪笔记链接，并为当前笔记提供可交互、只读的**关系图（Links Graph）**预览（4.16.0/4.16.1 引入，并在 [4.17.0](https://github.com/vnotex/vnote/releases/tag/v4.17.0) 中从 **Markdown** 扩展至**思维导图**、**Typst** 和 **TODO** 笔记）：
+
+- 从视图工具栏打开**关系图（Links Graph）**可查看当前笔记的入链与出链。点击节点可逐跳展开相邻笔记，选中链接箭头可按需加载源码片段并跳转到精确的引用位置。
+- 当关系图中存在无法解析的目标时，不可用目标横幅提供**详情（Details）**和**关闭（Close）**按钮（[4.17.0](https://github.com/vnotex/vnote/releases/tag/v4.17.0)）。
+- 为保持编辑与自动保存流畅，常规保存与自动保存已与笔记链接快照解耦（[4.16.1](https://github.com/vnotex/vnote/releases/tag/v4.16.1)）：笔记链接会在缓冲区关闭、替换以及打开**关系图**时同步。笔记链接修复审核会忽略仅格式变更的修订，链接数据库出错时会提示重建数据库。
+
 ## 复制与粘贴 { #rich-text-and-html-paste }
 
 除了普通的复制和粘贴，Markdown 编辑器还提供若干用于在 VNote 内外搬运内容的辅助功能：
@@ -146,7 +163,7 @@ HTML 转 Markdown 粘贴会保留预格式化及带类名提示的代码块，�
 
 ## 嵌入式 Markdown 编辑 { #embedded-markdown-editing }
 
-可编辑的嵌入式 Markdown 输入区域（包括 [TODO 任务备注](../productivity/todo-planner.md)）提供共享格式工具栏和可配置的编辑快捷键。无需另开 Markdown 文档，即可插入标题、强调、高亮、列表与检查列表、代码、引用、链接和表格。只读区域会隐藏工具栏并停用格式快捷键。参见[键盘快捷键](../customization/keyboard-shortcuts.md)及[该版本的嵌入式编辑器](https://github.com/vnotex/vnote/blob/v4.15.2/src/widgets/editors/simplemarkdowneditor.cpp)。
+可编辑的嵌入式 Markdown 输入区域（包括 [TODO 任务备注](../productivity/todo-planner.md)）提供共享格式工具栏、可配置的编辑快捷键，以及**打开链接（Open Link）**与**复制链接（Copy Link）**右键处理（[4.17.0](https://github.com/vnotex/vnote/releases/tag/v4.17.0)）。无需另开 Markdown 文档，即可插入标题、强调、高亮、列表与检查列表、代码、引用、链接和表格。只读区域会隐藏工具栏并停用格式快捷键。参见[键盘快捷键](../customization/keyboard-shortcuts.md)及[该版本的嵌入式编辑器](https://github.com/vnotex/vnote/blob/v4.17.1/src/widgets/editors/simplemarkdowneditor.cpp)。
 
 ## 日常编辑
 

@@ -33,7 +33,7 @@ The native editor includes node formatting, links, images, Find, an outline, and
 
 ### Images, links, icons, and tags
 
-Insert images or hyperlinks through the toolbar, node context menu, clipboard, or drag-and-drop. Adding a link preserves the existing topic text, and inserting a batch is one undoable operation. Node context menus also provide icon and tag inputs and **Copy Link** for a node URL.
+Insert images or hyperlinks through the toolbar, node context menu, the **Insert Link** button on the node properties URL row ([4.17.0](https://github.com/vnotex/vnote/releases/tag/v4.17.0)), clipboard, or drag-and-drop; insert link/image tooltips also show shortcut hints. Adding a link preserves the existing topic text, and inserting a batch is one undoable operation. Node context menus also provide icon and tag inputs and **Copy Link** for a node URL. Since [4.17.0](https://github.com/vnotex/vnote/releases/tag/v4.17.0), mind-map note links participate in metadata-backed tracking and [Links Graph](editor-basics.md#links-graph) previews alongside Markdown, Typst, and TODO notes.
 
 Right-click a node image to view it in a zoomable overlay, copy the image or its source address, or resize it with Undo support. See [Images & Image Host](images-and-image-host.md#viewing-images).
 
@@ -45,7 +45,7 @@ By default, node properties appear in the **Tools** dock, whose title and conten
 
 ### Node notes
 
-Open a node's note preview to edit its content as plain text. The preview remains bound to that node, uses normal autosave, and cannot be promoted to an independent tab. Closing it restores focus to the source map. Read-only sources remain read-only.
+Open a node's note preview to edit its content as plain text; since [4.17.0](https://github.com/vnotex/vnote/releases/tag/v4.17.0), node notes are also displayed directly inside node widgets without spurious scrollbars. The preview remains bound to that node, uses normal autosave, and cannot be promoted to an independent tab. Closing it restores focus to the source map. Read-only sources remain read-only.
 
 ### Zoom and presentation
 

@@ -138,7 +138,7 @@ def hello():
 ~~~
 ```
 
-- `lang` 可选；如果不指定，VNote 不会尝试高亮代码。支持的语言列表参见 [Prism](https://prismjs.com/#supported-languages)。
+- `lang` 可选；如果不指定，VNote 不会尝试高亮代码。自 4.16.0 起，阅读模式和独立导出改用与编辑器共享的内置 **KSyntax** 语法高亮，取代了旧版的 Prism。
 - 总是在一个代码块前面添加一个空行是一个不错的实践。
 
 在**阅读模式**中，右键点击代码块，在**导出（Export）**下方选择**折叠（Collapse）**或**展开（Expand）**来控制显示。选中文本时，这两个操作会隐藏；取消文本选择后即可使用。这与编辑模式中的源码折叠相互独立，不会改写代码。从网页导入代码时，[解析为 Markdown 并粘贴](editor-basics.md#rich-text-and-html-paste)会保留受支持的 HTML 代码块、缩进、语言提示和内嵌围栏。

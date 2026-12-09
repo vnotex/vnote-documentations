@@ -16,7 +16,7 @@ The **Native** theme follows system text colors for content, including mind maps
 
 In VNote 4.14.4, bundled themes other than **Native** use smaller tree indentation and horizontal spacing while preserving row height. Returning to Native restores the trees' original spacing. Tasks, search results, Settings, and United Entry now use expansion/collapse animations consistent with Notebooks, Tags, and Outline.
 
-Since 4.15.0, explorer-tree count badges stay at the visible right edge, web scrollbar colors and thumb widths match native widgets, and editor status chips use the active theme colors. In 4.15.2, **Pure** again shows tree branch connector lines alongside its expand/collapse arrows.
+Since 4.15.0, explorer-tree count badges stay at the visible right edge, web scrollbar colors and thumb widths match native widgets, and editor status chips use the active theme colors. In 4.15.2, **Pure** again shows tree branch connector lines alongside its expand/collapse arrows. In [4.17.0](https://github.com/vnotex/vnote/releases/tag/v4.17.0), live-preview task checkboxes and the **Pure** theme were polished, macOS uses platform-native UI fonts alongside Menlo for code and PingFang SC for CJK text, and read-mode code-block backgrounds are themed via `--vx-code-block-bg`.
 
 ### Notebook item colors { #notebook-item-colors }
 
@@ -46,7 +46,7 @@ Key files of a theme:
 - `interface.qss` — a [Qt Style Sheet](http://doc.qt.io/qt-5/stylesheet-reference.html) that styles every widget; it uses the colors from `palette.json`.
 - `text-editor.theme` — the theme of the text editor (and Markdown editor).
 - `web.css` — the style sheet for Markdown **read mode**.
-- `highlight.css` — read-mode code-block syntax highlighting (VNote uses [Prism](https://prismjs.com/) in read mode).
+- Code-block syntax highlighting in read mode and standalone exports uses native **KSyntax** tokens derived from the theme since 4.16.0 (replacing the legacy Prism `highlight.css` asset).
 - `icons/` — optional folder of custom icons.
 
 ## Customizing fonts
@@ -71,7 +71,7 @@ code {
 }
 ```
 
-Syntax-highlighted code blocks are styled in `highlight.css` (the `code[class*="language-"]` / `pre[class*="language-"]` rules).
+Read-mode code-block background color can be themed via `--vx-code-block-bg` in `web.css`, while syntax token colors come from the theme's native KSyntax palette rather than a separate Prism `highlight.css` file.
 
 ### Text and Markdown editor
 
@@ -120,14 +120,13 @@ Notes on explorer font sizing:
 
 ## Customizing icons
 
-Put icon files in a theme's `icons` folder to override VNote's icons. For the full list of icon file names, see the [icons in the VNote 4.15.2 source](https://github.com/vnotex/vnote/tree/v4.15.2/src/data/core/icons). Node explorers now use distinct built-in [file-type icons](../managing-notes/file-types.md), based on upstream Tabler artwork.
+Put icon files in a theme's `icons` folder to override VNote's icons. For the full list of icon file names, see the [icons in the VNote 4.17.1 source](https://github.com/vnotex/vnote/tree/v4.17.1/src/data/core/icons). Node explorers now use distinct built-in [file-type icons](../managing-notes/file-types.md), based on upstream Tabler artwork.
 
 A typical theme directory:
 
 ```
 .
 ├── cover.png          (optional)
-├── highlight.css
 ├── icons
 │   ├── ***.svg
 │   └── ***.svg
@@ -147,6 +146,6 @@ Some commonly replaced icons:
 
 Markdown read-mode rendering and syntax styles also drive [export](../productivity/export.md); select different styles in the export dialog or use **Follow Theme** to choose the active theme's styles. Available controls depend on the source type: native Typst and mind-map output do not use the Markdown rendering-style controls.
 
-Since [VNote 4.13](https://github.com/vnotex/vnote/releases/tag/v4.13.0), a separate shared `web/css/export.css` lives under your **user configuration** folder, not inside an individual theme. In the export dialog's HTML options, **Apply custom styles** enables it and **Edit** opens the file. **Save the stylesheet before exporting**; VNote reads the saved file. Existing user styles are preserved across upgrades.
+Since [VNote 4.13](https://github.com/vnotex/vnote/releases/tag/v4.13.0), a separate shared `web/css/export.css` lives under your **user configuration** folder, not inside an individual theme. In the export dialog, a shared **Apply custom styles** checkbox and **Edit** button appear directly for **HTML**, HTML-backed **PDF**, and **Custom** with **HTML input** enabled (4.16.0). **Save the stylesheet before exporting**; VNote reads the saved file. Existing user styles are preserved across upgrades.
 
-This stylesheet applies to exported HTML and HTML inputs used for PDF or Custom conversion. It does **not** style native Typst PDF, source copies, or custom commands that receive original source files. Specify native Typst PDF page layout and typography in the Typst source instead. The **Apply custom styles** choice is shared across these HTML-based routes; select it in HTML options before switching targets if needed.
+This stylesheet applies to exported HTML and HTML inputs used for PDF or Custom conversion. It does **not** style native Typst PDF, source copies, or custom commands that receive original source files, and the controls are hidden for those targets. Specify native Typst PDF page layout and typography in the Typst source instead.

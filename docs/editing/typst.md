@@ -65,7 +65,7 @@ Native Typst PDF does not use the dialog's web rendering/syntax styles, HTML-bas
 
 ## Insert images, links, and files
 
-Use the toolbar's **Insert Image** and **Insert Link**, or paste/drop resources into the source editor. The offered choices depend on the content: **Insert As Image**, **Insert As Relative Image Link**, **Insert As Link**, **Insert As Relative Link**, **Attach And Insert Link**, **Insert As Text**, and **Insert File Content**. File-content insertion requires a local plain-text file; attachment insertion is offered only when the note can store attachments. **Paste as Plain Text** avoids resource insertion choices.
+Use the toolbar's **Insert Image** and [smart **Insert Link**](editor-basics.md#insert-link), or paste/drop resources into the source editor. The offered choices depend on the content: **Insert As Image**, **Insert As Relative Image Link**, **Insert As Link**, **Insert As Relative Link**, **Attach And Insert Link**, **Insert As Text**, and **Insert File Content**. File-content insertion requires a local plain-text file; attachment insertion is offered only when the note can store attachments. **Paste as Plain Text** avoids resource insertion choices. Since [4.17.0](https://github.com/vnotex/vnote/releases/tag/v4.17.0), Typst note links also participate in metadata-backed tracking and [Links Graph](editor-basics.md#links-graph) previews.
 
 Image context actions in source, in-place previews, and the PDF can view or copy an image, copy its address when available, and resize it when its source can be safely edited. Image overlays support zoom and pan; see [Images & Image Host](images-and-image-host.md).
 

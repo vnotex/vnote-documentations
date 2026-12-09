@@ -31,7 +31,7 @@ TODO 笔记提供基于 Markdown 的任务规划界面，自动保存独立于�
 
 ### 加密笔记的例外
 
-捆绑笔记本可保护 Markdown、文本和思维导图笔记的正文。原生 Typst 和 TODO 笔记要求使用未加密文件；[4.15.2 创建规则](https://github.com/vnotex/vnote/blob/v4.15.2/src/controllers/newnotecontroller.cpp)仅允许加密 Markdown、文本和思维导图。受保护的笔记不是供外部程序直接处理的普通明文文件：VNote 会先解锁，再根据受保护笔记的类型选择编辑器。不要通过重命名加密文件的扩展名来转换类型，也不要期待外部编辑器能读取其正文。支持的操作与保护范围参见[加密笔记](encrypted-notes.md)。
+捆绑笔记本可保护 Markdown、文本和思维导图笔记的正文。原生 Typst 和 TODO 笔记要求使用未加密文件；[4.17.1 创建规则](https://github.com/vnotex/vnote/blob/v4.17.1/src/controllers/newnotecontroller.cpp)仅允许加密 Markdown、文本和思维导图。受保护的笔记不是供外部程序直接处理的普通明文文件：VNote 会先解锁，再根据受保护笔记的类型选择编辑器。不要通过重命名加密文件的扩展名来转换类型，也不要期待外部编辑器能读取其正文。支持的操作与保护范围参见[加密笔记](encrypted-notes.md)。
 
 ## 新建笔记
 

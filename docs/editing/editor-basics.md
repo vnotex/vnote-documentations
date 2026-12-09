@@ -36,7 +36,7 @@ In the Markdown editor's top-right three-dot **Menu → Markers Concealment**, c
 
 The **Choose Markdown Editing Experience** dialog offers three choices: **Conceal Markdown markers** selects **Aggressive**; **Both the left and the right look correct** selects **Moderate**; **Show Markdown markers** selects **Passive**, not **None**. The chooser appears again when upgrading from a version below 4.14.4, but your saved preset remains unchanged until you accept a choice. You can change it later in the toolbar menu. See the [4.14.4 release notes](https://github.com/vnotex/vnote/releases/tag/v4.14.4) and [tagged chooser and preset implementation](https://github.com/vnotex/vnote/blob/v4.14.4/src/widgets/markdownviewwindow2.cpp).
 
-Empty Markdown elements remain visible even with concealment enabled, so their markers do not disappear before you have entered content ([4.15.1](https://github.com/vnotex/vnote/releases/tag/v4.15.1)).
+Empty Markdown elements remain visible even with concealment enabled, so their markers do not disappear before you have entered content ([4.15.1](https://github.com/vnotex/vnote/releases/tag/v4.15.1)). Since [4.17.1](https://github.com/vnotex/vnote/releases/tag/v4.17.1), typing a formatting marker over an inner selection unwraps matching surrounding inline markers (such as `**bold**`) while preserving cell selection inside table previews.
 
 ## Live preview
 
@@ -49,11 +49,11 @@ Use whichever fits the note; toggle **Live Preview** in the Markdown editor tool
 
 ![Markdown Tour with source on the left and the same note rendered in Live Preview on the right](../assets/screenshots/demo-preview.webp){ .screenshot loading=lazy }
 
-The **interactive table preview** is enabled by default: a Markdown table is previewed as a real editable sheet with syntax-highlighted cells, row, column and alignment operations from its **Table** menu, and `Enter` in the last cell appending a row. Edits go straight back into the Markdown source.
+The **interactive table preview** is enabled by default: a Markdown table is previewed as a real editable sheet with syntax-highlighted cells, row, column, alignment, and **Delete Table** operations from its **Table** menu, **Copy as HTML** with table borders ([4.17.0](https://github.com/vnotex/vnote/releases/tag/v4.17.0)), and `Enter` in the last cell appending a row. Edits go straight back into the Markdown source.
 
 Two options under **Settings → Markdown Editor** control how that write-back looks and how previews affect the source. **Align table source** formats directly edited tables and changes made through the preview as column-aligned pipe tables; it never reformats existing tables until you edit them. **Auto fold previewed blocks** folds a block's source when its in-place preview appears; it requires text folding, and turning it off does not unfold blocks already folded.
 
-When inserting a new line after a collapsed block, the line goes after the **entire block**, including in Vi and VSCode input modes, rather than into hidden source. VNote 4.15.2 also fixes cursor jumps when folded content reaches the document tail. See the [4.15.0](https://github.com/vnotex/vnote/releases/tag/v4.15.0) and [4.15.2 release notes](https://github.com/vnotex/vnote/releases/tag/v4.15.2).
+When inserting a new line after a collapsed block, the line goes after the **entire block**, including in Vi and VSCode input modes, rather than into hidden source. VNote 4.15.2 also fixes cursor jumps when folded content reaches the document tail, and [4.17.1](https://github.com/vnotex/vnote/releases/tag/v4.17.1) collapses folded previewed block headers in folding layout and renders them as three middle dots (`···`). See the [4.15.0](https://github.com/vnotex/vnote/releases/tag/v4.15.0), [4.15.2](https://github.com/vnotex/vnote/releases/tag/v4.15.2), and [4.17.1 release notes](https://github.com/vnotex/vnote/releases/tag/v4.17.1).
 
 Large notes render previews incrementally. Off-screen tables keep their layout space and are built only when needed, visible graph previews take priority, and read-mode diagrams appear progressively. Table cell syntax highlighting is capped at 5000 cells in extreme documents; the remaining cells and table content still render.
 
@@ -132,6 +132,23 @@ VNote 4.12 on Windows, English interface, with synthetic sample notes. The demo-
 
 Markdown, Typst, and mind maps share remembered warning choices across their link-opening paths. Local-file warnings and custom-protocol/external-link warnings each offer **Never Ask** and retain separate preferences: opting out of one does not disable the other. These choices do not bypass protected-note unlocking, authorization, locking, or other protected-content safeguards. See [Settings](../customization/settings.md#markdown-safety-and-math).
 
+## Insert Link { #insert-link }
+
+Since [4.17.0](https://github.com/vnotex/vnote/releases/tag/v4.17.0), the **Insert Link** dialog focuses the **Url** field by default (placed above **Text**) and supports inline candidate search and combined file/folder browsing:
+
+- Type a keyword in **Url** to search notes and folders in the current notebook, or type `@` to search another open notebook.
+- Type `!` to search the current note's attachments, or enter a new filename when there is no match to create and link a new attachment.
+- Enter a non-existent note path to create the note and any missing parent folders upon confirmation.
+- Press `Tab` on a candidate to auto-complete it in place; completing a folder lists its children. Link **Text** stays synchronized with auto-completed URL changes until you edit it manually.
+
+## Links Graph and note links { #links-graph }
+
+VNote tracks note links in notebook metadata and displays an interactive, read-only **Links Graph** preview for the current note (introduced in 4.16.0/4.16.1 and extended in [4.17.0](https://github.com/vnotex/vnote/releases/tag/v4.17.0) to **Mind Map**, **Typst**, and **TODO** notes alongside **Markdown**):
+
+- Open **Links Graph** from the view toolbar to inspect incoming and outgoing references around the active note. Selecting a node reveals its neighbors one hop at a time, and selecting a link arrow loads source snippets and lets you jump to the exact source occurrence.
+- If a graph contains unresolved targets, the unavailable-targets banner offers **Details** and **Close** actions ([4.17.0](https://github.com/vnotex/vnote/releases/tag/v4.17.0)).
+- To keep editing and autosave responsive, ordinary saves and autosaves are decoupled from note-link snapshotting ([4.16.1](https://github.com/vnotex/vnote/releases/tag/v4.16.1)): note links synchronize when a buffer closes or is replaced and when opening **Links Graph**. Lazy link repair ignores format-only revisions during repair review, and link database errors surface a rebuild-database prompt.
+
 ## Copying and pasting { #rich-text-and-html-paste }
 
 Beyond plain copy and paste, the Markdown editor has several helpers for moving content in and out of VNote:
@@ -146,7 +163,7 @@ HTML-to-Markdown paste preserves preformatted and class-hinted code blocks, incl
 
 ## Embedded Markdown editing { #embedded-markdown-editing }
 
-Editable embedded Markdown fields, including [TODO task notes](../productivity/todo-planner.md), have a shared formatting toolbar and configurable editing shortcuts. Use it for headings, emphasis, highlighting, lists and checklists, code, quotes, links, and tables without opening a separate Markdown document. The toolbar is hidden in read-only fields; formatting shortcuts are disabled there. See [Keyboard Shortcuts](../customization/keyboard-shortcuts.md) and the [tagged embedded editor](https://github.com/vnotex/vnote/blob/v4.15.2/src/widgets/editors/simplemarkdowneditor.cpp).
+Editable embedded Markdown fields, including [TODO task notes](../productivity/todo-planner.md), have a shared formatting toolbar, configurable editing shortcuts, and **Open Link** / **Copy Link** context-menu handling ([4.17.0](https://github.com/vnotex/vnote/releases/tag/v4.17.0)). Use it for headings, emphasis, highlighting, lists and checklists, code, quotes, links, and tables without opening a separate Markdown document. The toolbar is hidden in read-only fields; formatting shortcuts are disabled there. See [Keyboard Shortcuts](../customization/keyboard-shortcuts.md) and the [tagged embedded editor](https://github.com/vnotex/vnote/blob/v4.17.1/src/widgets/editors/simplemarkdowneditor.cpp).
 
 ## Everyday editing
 

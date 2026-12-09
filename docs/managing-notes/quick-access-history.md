@@ -12,6 +12,8 @@ Quick Access is a small, pinned list of notes you want one keystroke away — a 
 
 Because Quick Access holds only what you choose, it stays a short, high-signal list of your current focus.
 
+Since [4.17.0](https://github.com/vnotex/vnote/releases/tag/v4.17.0), Quick Access paths also support [snippet](../editing/snippets.md) variables such as `%yyyy%`, `%MM%`, and `%da%` (for example `/path/to/%yyyy%/%MM%/%da%.md`), so a single pinned entry can open a date-based note such as today's journal.
+
 ## History
 
 History records the notes you open, automatically. When you need to get back to something you were reading an hour ago without remembering where it lives, the **History** dock widget lists your recently opened notes in order. Select any entry to reopen it.

@@ -10,13 +10,16 @@ VNote is a free, open-source note-taking app that makes writing, organizing, and
 
 ![The VNote main window](assets/screenshots/main.webp){ .screenshot }
 
-!!! info "Documentation for VNote 4.15.2"
-    Updated for the latest stable release, [VNote 4.15.2](https://github.com/vnotex/vnote/releases/tag/v4.15.2), and recent stable versions since 4.12.0. When upgrading, check the [opening-mode reset](editing/editor-basics.md#edit-mode-and-read-mode) and [clipboard image defaults](editing/images-and-image-host.md), as well as [platform requirements](getting-started/installation.md#requirements), [notebook task trust](productivity/tasks.md), and [encrypted-note format changes](managing-notes/encrypted-notes.md). Continuous builds may differ from this guide.
+!!! info "Documentation for VNote 4.17.1"
+    Updated for the latest stable release, [VNote 4.17.1](https://github.com/vnotex/vnote/releases/tag/v4.17.1), and recent stable versions since 4.13.0. When upgrading, check [platform requirements](getting-started/installation.md#requirements), the [opening-mode reset](editing/editor-basics.md#edit-mode-and-read-mode), [clipboard image defaults](editing/images-and-image-host.md), [notebook task trust](productivity/tasks.md), and [encrypted-note format changes](managing-notes/encrypted-notes.md). Continuous builds may differ from this guide.
 
 ## Recent releases
 
 | Stable release | Highlights and guides |
 | --- | --- |
+| [4.17.1](https://github.com/vnotex/vnote/releases/tag/v4.17.1) · 2026-12-10 | Folded preview block headers collapse to `···`, typing a marker over an inner selection unwraps surrounding inline formatting while keeping table-cell selection, fenced code highlight bounds fixes, explorer nested-folder reload fix, and Windows 10 pre-1903 packaging compatibility. |
+| [4.17.0](https://github.com/vnotex/vnote/releases/tag/v4.17.0) · 2026-12-09 | Smart [Insert Link](editing/editor-basics.md#insert-link) dialog (`@`, `!`, `Tab` completion, on-the-fly note creation), metadata-backed [Links Graph](editing/editor-basics.md#links-graph) across Markdown, Mind Map, Typst and TODO notes, [TODO Planner](productivity/todo-planner.md) Report view, copy/export and toolbar, [inline search results](search/search-panel.md), Quick Access snippet variables, Calendar **Today** button, and macOS Finder / `open -a` support. |
+| [4.16.1](https://github.com/vnotex/vnote/releases/tag/v4.16.1) · 2026-12-04 | Faster Markdown viewer opening (lazy library loading and warm viewer pool), decoupled note-link syncing and autosave retry cap, native KSyntax highlighting replacing Prism, interactive [Links Graph](editing/editor-basics.md#links-graph) previews, shared [export custom styles](productivity/export.md#custom-export-styles), and native Linux ARM64 AppImages (building on the [v4.16.0](https://github.com/vnotex/vnote/releases/tag/v4.16.0) tag). |
 | [4.15.2](https://github.com/vnotex/vnote/releases/tag/v4.15.2) · 2026-11-26 | [TODO Planner](productivity/todo-planner.md) midnight handling, detail toggling and remembered sorting; bare-URL [Open Link and Copy Link](editing/editor-basics.md#link-previews); lossless [PNG clipboard images](editing/images-and-image-host.md) for new, missing or invalid settings, while saved JPEG choices stay JPEG at quality 100; file-type icons and Pure theme tree connectors. |
 | [4.15.1](https://github.com/vnotex/vnote/releases/tag/v4.15.1) · 2026-11-23 | [Edit is the default opening mode](editing/editor-basics.md#edit-mode-and-read-mode): upgrading from below 4.15.1 resets the old preference once; later saved Read choices remain respected. Shared [Input Mode settings](customization/settings.md), built-in [search](search/search-panel.md), and direct My Day controls in the planner and [dashboard](getting-started/dashboard.md). |
 | [4.15.0](https://github.com/vnotex/vnote/releases/tag/v4.15.0) · 2026-11-19 | Native Markdown-backed [TODO Planner](productivity/todo-planner.md) with lists, groups, My Day, due dates and archiving; a [TODOs dashboard sticker](getting-started/dashboard.md); Markdown [read numbering off by default](editing/editor-basics.md#heading-numbering); manual-check [Windows Update Now](getting-started/installation.md#explicit-windows-updates) and confirmed backup cleanup. |
@@ -26,7 +29,7 @@ VNote is a free, open-source note-taking app that makes writing, organizing, and
 | [4.14.0](https://github.com/vnotex/vnote/releases/tag/v4.14.0) · 2026-11-05 | Opt-in, notebook-scoped [HTTP API](productivity/http-api.md), formula-preserving [HTML-to-Markdown paste](editing/editor-basics.md#rich-text-and-html-paste), and [United Entry](search/united-entry.md) filename search with explicit `>` commands. |
 | [4.13.0](https://github.com/vnotex/vnote/releases/tag/v4.13.0) · 2026-11-02 | Source-bound outline and node-note previews, native [Typst HTML/PDF export](editing/typst.md#pdf-output-and-printing), [source-aware exports](productivity/export.md), and shared [export styling](customization/themes-and-styles.md#applying-export-styles). |
 
-The 4.14.3 release was aborted; its changes are included in 4.14.4. The guides describe 4.15.2 behavior, preserving historical upgrade notes where relevant. Screenshot captions identify older captures where applicable.
+The 4.14.3 release was aborted (its changes are included in 4.14.4), and 4.16.0 was superseded by 4.16.1. The guides describe 4.17.1 behavior, preserving historical upgrade notes where relevant. Screenshot captions identify older captures where applicable.
 
 ## What is VNote?
 
