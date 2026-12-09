@@ -28,7 +28,7 @@ Two of the built-in themes, **LaTeX Light** and **LaTeX Dark**, aim for a paper-
 
 No fonts are bundled with them. They fall back to fonts you already have, and installing **Latin Modern** — plus **Noto Serif CJK** if you write Chinese — gives the intended result.
 
-### Add a theme
+### Add a theme { #add-a-theme }
 
 The easiest way to start is from an existing theme:
 
@@ -141,6 +141,55 @@ Some commonly replaced icons:
 - **Notes:** `folder_node.svg` (folder), `file_node.svg` (note).
 - **Top menu bar:** `new_note.svg`, `quick_access_menu.svg`, `united_entry.svg`, `expand.svg`, `settings.svg`, `task_dock.svg`, `split_menu.svg`, `search.svg`, `menu.svg`.
 - **Left navigation bar:** `navigation_dock.svg`, `history_dock.svg`, `tag_dock.svg`, `search_dock.svg`, `snippet_dock.svg`.
+
+## Adding tree branch connector lines { #tree-branch-connector-lines }
+
+The **Pure** theme renders tree branch connector lines alongside expand/collapse arrows in `QTreeView` widgets (such as the notebook explorer). Other bundled themes set `border-image: none;` on `QTreeView::branch` by default. To add branch connector lines to another theme (start by copying it to your user `themes` folder as described in [Add a theme](#add-a-theme)):
+
+1. **Copy the three branch SVG files** from the [Pure theme](https://github.com/vnotex/vnote/tree/v4.17.1/src/data/extra/themes/pure) into the **root** of your target theme folder (next to `interface.qss`, not inside `icons/`):
+   - `branch_line.svg` — vertical continuation line for ancestor levels with siblings below (`|`).
+   - `branch_more.svg` — T-junction for an item that has siblings below (`|-`).
+   - `branch_end.svg` — L-corner for the last child in a group (`|_`).
+
+   These SVGs use a fixed `fill="#d0d0d0"` stroke color tailored for light backgrounds. For dark or tinted themes, open each SVG and change `fill="#d0d0d0"` to a color that matches your theme's tree background.
+
+2. **Update the `QTreeView::branch` rules in `interface.qss`:** replace the existing `QTreeView::branch` rules (which use `border-image: none;`) with the snippet below, keeping your theme's existing `branch_closed.svg` and `branch_open.svg` files in the theme root:
+
+```css
+/* Set branch background to match tree view */
+QTreeView::branch {
+    background-color: @widgets#qtreeview#bg;
+}
+
+QTreeView::branch:has-siblings:!adjoins-item {
+    border-image: url(branch_line.svg) 0;
+}
+
+QTreeView::branch:has-siblings:adjoins-item {
+    border-image: url(branch_more.svg) 0;
+}
+
+QTreeView::branch:!has-siblings:adjoins-item {
+    border-image: url(branch_end.svg) 0;
+}
+
+QTreeView::branch:has-children:!has-siblings:closed,
+QTreeView::branch:closed:has-children:has-siblings {
+    image: url(branch_closed.svg);
+}
+
+QTreeView::branch:open:has-children:!has-siblings,
+QTreeView::branch:open:has-children:has-siblings {
+    image: url(branch_open.svg);
+}
+```
+
+Notice two details when adapting another theme's existing rules:
+
+- Remove `border-image: none;` from the `:closed` and `:open` rules; otherwise Qt suppresses the connector line behind the expand/collapse arrow.
+- Change the third selector from `QTreeView::branch:!has-children:!has-siblings:adjoins-item` to `QTreeView::branch:!has-siblings:adjoins-item` so last-child folders also receive the L-corner connector.
+
+3. **Reload the theme** by switching away and back under **Settings → Themes**, or launch VNote with `--watch-themes` (see [Command Line](../getting-started/command-line.md)) to preview edits live.
 
 ## Applying export styles { #applying-export-styles }
 

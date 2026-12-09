@@ -28,7 +28,7 @@ VNote 4.14.4 中，除 **Native** 外的内置主题使用更小的树形缩进�
 
 这两个主题不附带任何字体。它们会回退到你系统中已有的字体；安装 **Latin Modern**——若你书写中文，再加上 **Noto Serif CJK**——即可获得预期效果。
 
-### 添加主题
+### 添加主题 { #add-a-theme }
 
 最简单的起步方式是基于现有主题：
 
@@ -141,6 +141,55 @@ vnotex--NotebookExplorer2 QListView { font-size: 12pt; }
 - **笔记：**`folder_node.svg`（文件夹）、`file_node.svg`（笔记）。
 - **顶部菜单栏：**`new_note.svg`、`quick_access_menu.svg`、`united_entry.svg`、`expand.svg`、`settings.svg`、`task_dock.svg`、`split_menu.svg`、`search.svg`、`menu.svg`。
 - **左侧导航栏：**`navigation_dock.svg`、`history_dock.svg`、`tag_dock.svg`、`search_dock.svg`、`snippet_dock.svg`。
+
+## 添加树形分支连接线 { #tree-branch-connector-lines }
+
+**Pure** 主题会在 `QTreeView` 控件（例如笔记本节点浏览器）中同时显示展开/折叠箭头与树形分支连接线。其他内置主题默认在 `QTreeView::branch` 上设置了 `border-image: none;`。要在其他主题中启用分支连接线（请先按[添加主题](#add-a-theme)的步骤将其复制到用户配置目录下的 `themes` 文件夹）：
+
+1. **复制三个分支 SVG 文件**：从 [Pure 主题](https://github.com/vnotex/vnote/tree/v4.17.1/src/data/extra/themes/pure)中将以下三个文件复制到目标主题文件夹的**根目录**（与 `interface.qss` 同级，不要放进 `icons/`）：
+   - `branch_line.svg`——用于下方仍有同级节点的祖先缩进列的竖向延续线（`|`）。
+   - `branch_more.svg`——用于下方仍有同级节点的条目的 T 形连接线（`|-`）。
+   - `branch_end.svg`——用于同级中最后一个子项的 L 形拐角线（`|_`）。
+
+   这三个 SVG 使用适配浅色背景的固定颜色 `fill="#d0d0d0"`。对于深色或彩色主题，请打开这三个 SVG 文件，将 `fill="#d0d0d0"` 改为与主题树形背景协调的颜色。
+
+2. **更新 `interface.qss` 中的 `QTreeView::branch` 规则**：用下面的样式片段替换原有的 `QTreeView::branch` 规则（原规则带有 `border-image: none;`），并保留目标主题根目录中原有的 `branch_closed.svg` 和 `branch_open.svg` 文件：
+
+```css
+/* Set branch background to match tree view */
+QTreeView::branch {
+    background-color: @widgets#qtreeview#bg;
+}
+
+QTreeView::branch:has-siblings:!adjoins-item {
+    border-image: url(branch_line.svg) 0;
+}
+
+QTreeView::branch:has-siblings:adjoins-item {
+    border-image: url(branch_more.svg) 0;
+}
+
+QTreeView::branch:!has-siblings:adjoins-item {
+    border-image: url(branch_end.svg) 0;
+}
+
+QTreeView::branch:has-children:!has-siblings:closed,
+QTreeView::branch:closed:has-children:has-siblings {
+    image: url(branch_closed.svg);
+}
+
+QTreeView::branch:open:has-children:!has-siblings,
+QTreeView::branch:open:has-children:has-siblings {
+    image: url(branch_open.svg);
+}
+```
+
+修改其他主题原有规则时，需要注意两处细节：
+
+- 从 `:closed` 和 `:open` 规则中移除 `border-image: none;`，否则 Qt 会隐藏展开/折叠箭头背后的连接线。
+- 将第三条选择器从 `QTreeView::branch:!has-children:!has-siblings:adjoins-item` 改为 `QTreeView::branch:!has-siblings:adjoins-item`，确保作为最后一个子项的文件夹也会显示 L 形连接线。
+
+3. **重新加载主题**：在**设置 → 主题**中先切换到其他主题再切回，或使用 `--watch-themes` 启动 VNote（参见[命令行](../getting-started/command-line.md)）以实时预览修改效果。
 
 ## 应用导出样式 { #applying-export-styles }
 
