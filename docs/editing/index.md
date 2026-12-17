@@ -23,6 +23,10 @@ Features specific to the Markdown editor.
 
 - [Text](text.md)
 
+## Rich Text
+
+- [Rich Text](rich-text.md)
+
 ## Typst
 
 - [Typst](typst.md)

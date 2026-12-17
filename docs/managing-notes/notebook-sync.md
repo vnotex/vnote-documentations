@@ -28,14 +28,18 @@ VNote handles cloning, committing, fetching, and pushing without leaving the app
 
 ### WebDAV and Nextcloud
 
-1. Create a dedicated collection (folder) on the server for one notebook. It must already exist; do not point VNote at a shared account root containing unrelated data.
-2. Choose **WebDAV**. Nextcloud uses this same method, not a separate backend: obtain the WebDAV URL from your Nextcloud account and use the URL of the notebook's dedicated collection.
-3. Enter **Collection URL**, **Username**, and **Password or app password**, then apply the configuration.
+Use a dedicated collection (folder) that already exists on the server. Do not point VNote at a shared account root containing unrelated data. Choose the setup that matches the collection:
+
+- **Empty folder:** choose **WebDAV** as the sync method. Nextcloud uses the same method: use the WebDAV URL of the notebook's folder, not the account root. Enter **Collection URL**, **Username**, and **Password or app password**, then apply the configuration.
+- **Existing VNote notebook:** use [Open Notebook → Remote URL](#open-an-existing-notebook-from-a-remote) to clone it. Do not create a new notebook or take over the collection.
+- **Files not yet managed by VNote:** back up the collection first. In **New Notebook**, choose a **bundled notebook** with an empty local root and select **WebDAV → Configure**. Enter the connection details, select **Take over the existing remote collection**, and confirm. VNote creates a notebook identity, downloads the files, and uses them as the starting point for sync. This does not merge two folders. VNote refuses takeover if it finds incomplete VNote metadata, sync state, or leftover sync scratch files.
 
 The collection URL must be an absolute HTTP or HTTPS URL with a host and a valid path, without embedded credentials, a query string, or a fragment. VNote keeps ordinary notebook files on this remote; empty remote folders may be retained rather than recursively removed.
 
 !!! warning "Prefer HTTPS"
     Plain HTTP exposes your credentials and notebook data in transit. Use HTTPS even when some note bodies are encrypted: metadata, separate assets, and credentials still need transport protection.
+
+    Leave **Ignore TLS certificate errors (including revocation)** off. This [WebDAV-only option](https://github.com/vnotex/vnote/releases/tag/v4.18.0) is available during setup, in **Sync Info**, and when cloning, not for Git or Jianguoyun. Enabling it requires confirmation and skips certificate chain, hostname, and revocation checks. Someone impersonating the server could read or alter your notes. Fix the server certificate instead whenever possible. The choice is local to this notebook on this device; it does not sync to other devices.
 
 The server must support safe conditional writes. Setup errors may identify a failed WebDAV check, an HTTP status, or missing or weak ETags (the server's file-version identifiers). Check the collection URL, permissions, credentials, and server compatibility against that message; do not bypass conditional-write checks or blindly overwrite the collection to make setup succeed.
 
@@ -63,7 +67,7 @@ Use **Open Notebook → Remote URL**:
 
 1. Select the same **Sync method** used to publish the notebook.
 2. Enter the remote repository or collection URL and the credentials described above. The Git login field here is labeled **Git username**.
-3. Choose a **Local root folder** that does **not exist yet**, inside an existing parent folder.
+3. Enter a **Local root folder** that does **not exist yet**, inside an existing parent folder. You can [type a path](notebooks-folders-notes.md#enter-a-root-folder) such as `~/Notes/Work` if `~/Notes` already exists.
 4. Open the notebook. Git clones its repository; WebDAV downloads its notebook files; Jianguoyun downloads the notebook from its VNote-managed storage.
 
 Git and generic WebDAV can download anonymously only if the server permits it. Leave the Git PAT empty, or both WebDAV credentials empty, for this mode: the downloaded notebook remains editable, but sync is inactive until you add credentials. Jianguoyun always requires both username and app password; anonymous download is not supported.

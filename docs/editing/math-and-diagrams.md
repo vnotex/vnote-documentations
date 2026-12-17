@@ -101,6 +101,21 @@ digraph G {
 
 Graphviz accepts `dot`/`graphviz` and engine-named fences: `neato`, `twopi`, `circo`, `fdp`, `sfdp`, `patchwork`, and `osage`. **Settings → Markdown Editor → Graphviz** selects **Web service** or **Local executable**; configure the Graphviz executable for local rendering. The `sfdp` engine requires local Graphviz. Other flow/graph formats are supported as well.
 
+### WaveDrom
+
+Use a `wavedrom` fence for timing diagrams. Write WaveJSON as **JSON5 data**, not JavaScript code. For example, unquoted keys, single-quoted strings, and trailing commas are allowed:
+
+````md
+```wavedrom
+{ signal: [
+  { name: 'clock', wave: 'p...' },
+  { name: 'data',  wave: '01.0' },
+] }
+```
+````
+
+If an older diagram uses a function call or an expression to generate a waveform, replace it with the resulting string or array. [VNote 4.19.0](https://github.com/vnotex/vnote/releases/tag/v4.19.0) parses the data without executing code.
+
 ## Requirements and settings
 
 - **KaTeX**, **Typst**, and **Mermaid** render locally out of the box. MathJax availability depends on the selected script and its resources.

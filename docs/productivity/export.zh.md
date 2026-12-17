@@ -1,6 +1,6 @@
 # 导出
 
-VNote 可将 Markdown、思维导图和原生 Typst 笔记导出为便于分享的格式。自 [VNote 4.13](https://github.com/vnotex/vnote/releases/tag/v4.13.0) 起，导出目标和选项随所选源类型变化，包括原生 Typst HTML/PDF 及原生源文件副本。**自定义（Custom）**命令（例如 **Pandoc**）可提供其他格式。
+VNote 可将 Markdown、纯文本、[富文本](../editing/rich-text.md)、思维导图和原生 Typst 笔记导出为便于分享的格式。自 [VNote 4.13](https://github.com/vnotex/vnote/releases/tag/v4.13.0) 起，导出目标和选项随所选源类型变化。**自定义（Custom）**命令（例如 **Pandoc**）可提供其他格式。
 
 ## 发起导出 { #starting-an-export }
 
@@ -12,17 +12,25 @@ VNote 可将 Markdown、思维导图和原生 Typst 笔记导出为便于分享�
 
 在导出对话框中，你需要选择范围和目标：
 
-- **范围**——**当前缓冲区（Current buffer）**使用已打开编辑器中的实时内容，包括未保存的修改；**当前笔记（Current note）**、文件夹和笔记本范围使用磁盘上的已保存文件。若要让这些范围包含最新修改，请先保存。未启用 **HTML 输入（HTML input）**的**自定义**导出是例外：它始终把磁盘原始文件传给命令。笔记本范围会显示笔记本名称。
+- **范围**——**当前缓冲区（Current buffer）**使用已打开编辑器中的实时内容，包括未保存的修改；**当前笔记（Current note）**、文件夹和笔记本范围使用磁盘上的已保存文件。若要让这些范围包含最新修改，请先保存。未启用**使用 HTML 输入（Use HTML input）**的**自定义**导出是例外：它始终把磁盘原始文件传给命令。笔记本范围会显示笔记本名称。
 - **目标格式**——仅提供所选全部源类型共同支持的目标，见下表。不兼容的选择会在创建输出前被拒绝。
 - **渲染样式 / 语法样式**——分别选择导出页面及代码高亮使用的样式，可与编辑器不同（样式来自你的[主题](../customization/themes-and-styles.md)）。每次会话中首次打开对话框时会选用当前主题的样式，之后保留你的选择。点击紧凑的调色板图标**跟随主题（Follow Theme）**按钮，可再次选用当前主题。
 
 | 源类型 | 可用目标 |
 | --- | --- |
 | Markdown 或纯文本 | Markdown、HTML、PDF、自定义 |
+| 富文本（`.vhtml`） | Markdown（转换为 `.md`）、HTML、PDF、自定义 |
 | 思维导图 | MindMap（`.mmm` 源文件）、Markdown、HTML、PDF、自定义 |
 | Typst | Typst（`.typst` 源文件）、HTML、PDF、自定义 |
 
-因此，混合选择 Markdown/Typst 时提供 HTML、PDF 和自定义，不提供 Markdown 或 Typst 源文件输出。不支持的选项会隐藏；混合选择中，可见选项可能仅对兼容的源类型生效。
+因此，混合选择 Markdown/Typst 时提供 HTML、PDF 和自定义，不提供 Markdown 或 Typst 源文件输出。不支持的选项会隐藏；混合选择中，可见选项可能仅对兼容的源类型生效。参见 [4.19.0 导出目标与选项](https://github.com/vnotex/vnote/blob/v4.19.0/src/export/exportbuiltinrenderers.cpp)。
+
+## 在 Windows 上下载导出工具 { #windows-tools }
+
+在 Windows 上，[导出对话框](https://github.com/vnotex/vnote/blob/v4.19.0/src/widgets/dialogs/exportdialog2.cpp)通过 [PowerShell 辅助脚本](https://github.com/vnotex/vnote/blob/v4.19.0/scripts/download-vnote-util.ps1)将以下工具下载并解压到 VNote 所在目录。请确保该目录可写。安装路径和错误信息可在导出日志中查看。
+
+- **PDF：**勾选**使用 wkhtmltopdf（支持大纲）**，点击 **Wkhtmltopdf 路径**旁的**下载（Download）**。下载后 VNote 会自动填入路径。已设置路径时，下载按钮会隐藏；清空路径可再次显示该按钮。
+- **自定义：**点击**下载 Pandoc（Download Pandoc）**。在方案的**命令（Command）**中填写 `pandoc.exe` 的路径。下载不会改写命令。若从内置方案开始，请先复制该方案再编辑。
 
 ## 源文件副本 { #source-copies }
 
@@ -34,7 +42,7 @@ VNote 可将 Markdown、思维导图和原生 Typst 笔记导出为便于分享�
 
 ## HTML
 
-导出为可在浏览器中阅读的 `HTML` 页面。以下页面打包与阅读控件适用于 Markdown/文本；原生 Typst 和思维导图使用各自的 HTML 渲染器，不提供这些控件。**完整页面（打包所有资源）**会把页面引用的资源复制到导出文件旁边——若同时勾选**内嵌图片**，则会将其内嵌——从而让页面能够独立渲染。
+导出为可在浏览器中阅读的 `HTML` 页面。以下页面打包与阅读控件适用于 Markdown/文本；富文本、原生 Typst 和思维导图使用各自的 HTML 渲染器，不提供这些控件。**完整页面（打包所有资源）**会把页面引用的资源复制到导出文件旁边——若同时勾选**内嵌图片**，则会将其内嵌——从而让页面能够独立渲染。
 
 HTML 使用所选主题的配色，包括表格边框等主题颜色。**添加大纲面板（Add outline panel）**提供可折叠的大纲，支持当前章节高亮及键盘操作。代码块保留**复制**与**折叠/展开**控件；复制已折叠的代码块仍会复制全部代码。启用[标题折叠](../editing/editor-basics.md)时，它也会应用于导出的 HTML。
 
@@ -42,15 +50,25 @@ HTML 使用所选主题的配色，包括表格边框等主题颜色。**添加�
 
 ## PDF
 
-**Typst** 使用内置的原生编译器，保留作者指定的页面布局。它不使用网页渲染/语法样式、基于 HTML 的 PDF 页面布局控件、`wkhtmltopdf` 或 PDF **全部合一（All-in-one）**。参见 [Typst PDF 输出](../editing/typst.md#pdf-output-and-printing)。
+**Typst** 使用内置的原生编译器，保留作者指定的页面布局。它不使用网页渲染/语法样式、基于 HTML 的 PDF 页面布局控件、`wkhtmltopdf` 或 PDF **合并为单个文件（All-in-one）**。参见 [Typst PDF 输出](../editing/typst.md#pdf-output-and-printing)。
 
-**Markdown、文本和思维导图**可直接导出为 `PDF`，或通过 `wkhtmltopdf` 工具导出。勾选**使用 wkhtmltopdf（支持大纲）**可获得文档**大纲**（书签）支持；仅对它生效的 **Wkhtmltopdf path** 和 **Wkhtmltopdf arguments** 两个字段在该选项关闭时呈灰色不可用。
+**Markdown、文本、富文本和思维导图**可设置**页面布局（Page layout）**，直接导出为 `PDF` 或通过 `wkhtmltopdf` 工具导出。勾选**使用 wkhtmltopdf（支持大纲）**可获得文档**大纲**（书签）支持；仅对它生效的 **Wkhtmltopdf 路径**和 **Wkhtmltopdf 参数**两个字段在该选项关闭时呈灰色不可用。
 
 `wkhtmltopdf` 的输出如今能正确渲染 CJK 文本与 Mermaid 标签；若无法加载支持 CJK 的字体，对话框会给出警告，而不是悄悄输出方块。Mermaid 图表按打印尺寸以 384 dpi 栅格化，因此打印时依旧清晰。
 
 如果 `wkhtmltopdf` 进程失败，失败信息会显示在对话框的日志面板中，而不是毫无提示地什么也不产出。
 
-**全部合一（All-in-one）**仅在批量 PDF 导出、全部源均使用基于 HTML 的 PDF 且启用**使用 wkhtmltopdf**时可用。包含 Typst 的选择不能使用此项。额外的**添加目录（Add table of contents）**选项适用于 Markdown，不适用于原生 Typst 或思维导图输出。
+**合并为单个文件（All-in-one）**仅在批量 PDF 导出、全部源均使用基于 HTML 的 PDF 且启用**使用 wkhtmltopdf**时可用。包含 Typst 的选择不能使用此项。**添加目录（Add table of contents）**仅适用于 Markdown。
+
+## 富文本导出 { #rich-text-exports }
+
+请保留原始 `.vhtml` 文件以便继续编辑。[富文本导出器](https://github.com/vnotex/vnote/blob/v4.19.0/src/export/richtextexporter.cpp)会转换笔记，不提供原生源文件副本目标。
+
+- **Markdown** 将标题、列表、复选框、链接和代码块转换为 `.md`。简单表格使用竖线分隔，包含合并单元格等复杂结构的表格使用 HTML。VNote 会将支持的相对路径图片复制到文档旁，并保留子目录结构。内嵌图片仍以内嵌形式保留。
+- **HTML** 生成可独立阅读的页面，保留支持的字体、颜色、对齐方式和图片尺寸。若更在意外观，建议选择此项而非 Markdown。支持的图片会自动内嵌。渲染样式、语法样式、透明背景和 Markdown 大纲面板均不适用，但仍可**应用自定义样式**。
+- **PDF** 和**自定义 → 使用 HTML 输入**使用相同的渲染后 HTML。未勾选**使用 HTML 输入**时，即使选择**当前缓冲区**，命令接收的也是磁盘上已保存的 `.vhtml` 文件。
+
+若要转换输出，请使用内嵌位图或笔记目录内的相对路径图片。远程图片、绝对路径、含 `..` 的路径以及不可用或不支持的图片都会跳过，VNote 会记录警告并保留已有的替代文字。[图片限制](https://github.com/vnotex/vnote/blob/v4.19.0/src/controllers/richtextviewwindowcontroller.cpp)为每张最大 32 MiB，宽、高分别不得超过 16,384 像素。链接可使用相对路径或 `http`、`https`、`mailto`、`tel` 协议；不支持的目标只保留链接文字。
 
 ## 思维导图导出 { #mind-map-exports }
 
@@ -74,9 +92,9 @@ HTML 使用所选主题的配色，包括表格边框等主题颜色。**添加�
 
 **自定义**目标会运行你指定的命令，最常见的是 [Pandoc](https://pandoc.org/)，用于生成 `docx`、`epub` 等诸多格式。细节请参考 Pandoc 的文档，或接入你自己的脚本。
 
-**HTML 输入（HTML input）**会在执行命令前渲染所选内容，因此**当前缓冲区**可包含未保存的快照。关闭 HTML 输入时，即使选择当前缓冲区，命令也会收到磁盘上的原始源文件：请先保存，并确保外部工具理解该源格式。此区别同样适用于 Typst 和思维导图文件。批量自定义导出可以使用自己的**全部合一（All-in-one）**选项；它与 PDF 后端的限制不同。
+**使用 HTML 输入（Use HTML input）**会在执行命令前渲染所选内容，因此**当前缓冲区**可包含未保存的快照。关闭 HTML 输入时，即使选择当前缓冲区，命令也会收到磁盘上的原始源文件：请先保存，并确保外部工具理解该源格式。批量自定义导出可以使用自己的**合并为单个文件（All-in-one）**选项；它与 PDF 后端的限制不同。
 
-例如，在 Windows 上这条命令可通过 Pandoc 导出为几乎任何格式——只需把**目标文件后缀**改为 `docx`、`epub` 等：
+例如，在 Windows 上，将以下命令中的可执行文件路径替换为[下载的 Pandoc](#windows-tools) 路径，并把**目标后缀（Target suffix）**设为 `docx`、`epub` 等支持的格式：
 
 ```
 "c:\your\path\to\pandoc.exe" --resource-path=.;%2 --css=%3 --css=%4 -s -o %5 %1
@@ -91,5 +109,5 @@ HTML 使用所选主题的配色，包括表格边框等主题颜色。**添加�
 ## 小贴士 { #tips }
 
 - Markdown 的 HTML/PDF 导出使用**阅读模式**的渲染。请先在那里确认数学公式、图表和图片渲染正确——参见[编辑器基础](../editing/editor-basics.md)。Markdown 中的 Typst 数学公式和 `typst` 围栏块也受支持，但这与导出原生 `.typst` 笔记不同。
-- 若需要带可点击大纲的、基于 HTML 的 `PDF`，请安装 `wkhtmltopdf` 并在对话框中选择它。
+- 若需要带可点击大纲的、基于 HTML 的 `PDF`，请安装 `wkhtmltopdf`（或[在 Windows 上下载](#windows-tools)），并在对话框中选择它。
 - 若需要可重复、可脚本化的转换，一个调用 Pandoc 的[任务](tasks.md)可以作为导出对话框的补充。

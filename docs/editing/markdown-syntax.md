@@ -17,6 +17,8 @@ Headers feed the interactive [outline](editor-basics.md), so use them to structu
 
 In edit mode, right-clicking an ATX header (a line starting with `#`) offers **Copy Link**, which copies the note's path together with the header's anchor — the same anchor read mode uses — ready to paste as a link into another note.
 
+Alternatively, use [Insert Link](editor-basics.md#insert-link): type `#` to choose a heading in this note or append `#` to a selected file to search its headings. For example, `[Details](guide.md#beta-details)` opens **Beta Details** in `guide.md`.
+
 Automatic source [heading numbering](editor-basics.md#heading-numbering) applies only to ATX headings. Setext headings (text followed by an `===` or `---` underline) are not numbered by the editor's source-numbering feature.
 
 ## Emphasis
@@ -71,6 +73,8 @@ With **Settings → Markdown Editor → Automatically renumber ordered lists** e
 ```
 
 Use **Insert Table** on the Markdown toolbar to choose the number of rows and columns with the size picker. Tables can begin immediately after paragraph or list-item text without a blank line. The [interactive table preview](editor-basics.md#live-preview) supports inline images and math in cells; **Insert Image** targets the selected cell, including Base64 images or image-host uploads. A single-line `$$…$$` formula uses display-style typesetting but stays inline in a cell, paragraph, or list.
+
+When you copy an HTML table preview as Markdown, VNote escapes literal cell text such as `*plain*` and `a|b` so it does not become emphasis or split a cell. Cells already written in Markdown retain their markup. See [table copying](https://github.com/vnotex/vtextedit/commit/599265bff9afe5034473cb02f430e8cc6f55776f).
 
 ## Images and links
 
@@ -139,6 +143,7 @@ def hello():
 ```
 
 - `lang` is optional; if not specified, VNote won't highlight the code. Since 4.16.0, read mode and standalone exports use VNote's built-in **KSyntax** highlighting (shared with the editor) instead of Prism.
+- Use `php` for PHP snippets. Even a line such as `echo "Hello";` is highlighted without an opening `<?php` tag ([4.18.0](https://github.com/vnotex/vnote/releases/tag/v4.18.0)).
 - It is good practice to add one empty line before the whole fenced code block.
 
 In **read mode**, right-click a code block and choose **Collapse** or **Expand** below **Export** to control its display. These actions are hidden while text is selected; clear the selection to use them. This is separate from edit-mode source folding and does not rewrite the code. When importing code from a web page, [Parse to Markdown and Paste](editor-basics.md#rich-text-and-html-paste) preserves supported HTML code blocks, indentation, language hints, and embedded fences.
@@ -171,10 +176,12 @@ The default shortcuts are `Ctrl+8` for an unchecked task-list item and `Ctrl+9` 
 ## Footnotes
 
 ```md
-This is a footnote [^1].
+First reference[^1] and another reference to the same note[^1].
 
 [^1]: Here is the detail of the footnote.
 ```
+
+Reuse the same label to cite a footnote more than once. Both references display `[1]`, not `[1]` and `[1:1]`. At the footnote, use the return arrows to jump back to each occurrence; the second arrow is marked with a superscript 2 ([4.19.0](https://github.com/vnotex/vnote/releases/tag/v4.19.0)).
 
 ## Superscript and subscript
 

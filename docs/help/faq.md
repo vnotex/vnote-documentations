@@ -43,7 +43,7 @@ That window is a **detached view**. A [Quick Note](../productivity/quick-note.md
 
 ## Does VNote update itself?
 
-Not without your action. Ordinary checks remain check-only; on Windows, the startup update notification also offers **Update Now** to launch an external updater after you explicitly choose it. Other platforms use manual updates. See [Checking for updates](../getting-started/installation.md#checking-for-updates).
+No. Checking for updates does not install them. Only **Windows x64** offers **Update Now** in the update dialog and startup notification. On **Windows ARM64**, download the new `-win64-arm64.zip` from the release page and install it manually. macOS and Linux also require manual updates. See [Checking for updates](../getting-started/installation.md#checking-for-updates).
 
 ## What is the difference between a bundled and a raw notebook?
 

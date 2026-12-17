@@ -105,6 +105,7 @@ plugins:
             Snippets: 片段
             Templates: 模板
             Text: 文本
+            Rich Text: 富文本
             Mind Maps: 思维导图
             Typst: Typst
             Vi Mode: Vi 模式
@@ -160,6 +161,7 @@ nav:
           - Math & Diagrams: editing/math-and-diagrams.md
           - Images & Image Host: editing/images-and-image-host.md
       - Text: editing/text.md
+      - Rich Text: editing/rich-text.md
       - Typst: editing/typst.md
       - Mind Maps: editing/mind-maps.md
   - Search:

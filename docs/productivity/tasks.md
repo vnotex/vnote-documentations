@@ -133,6 +133,8 @@ Only the authored template is scanned once. If selected text, prompt input, an e
 
 **Buffer:** `buffer`, `bufferNotebookFolder`, `bufferRelativePath`, `bufferName`, `bufferBaseName`, `bufferDir`, `bufferExt`, `selectedText`.
 
+**Cursor position:** To pass the current file and position to an editor that accepts `file:line:column`, use `"args": ["--goto", "${buffer}:${lineNumber}:${columnNumber}"]` with its `process` command. Both numbers start at 1; columns count UTF-16 code units, not screen cells. If a view reports only the top visible line, VNote uses that line and column 1. If no position is available, both variables expand to empty strings. Use these [task variables](https://github.com/vnotex/vnote/blob/v4.19.0/src/core/services/taskvariablemgr.cpp), not the numbered placeholders for file associations. See [how VNote gets the position](https://github.com/vnotex/vnote/blob/v4.19.0/src/widgets/viewwindow2.cpp).
+
 **Task/paths:** `cwd`, `taskFile`, `taskDir`, `exeFile`, `pathSeparator`, `notebookTaskFolder`, `taskFolder`, `themeFolder`.
 
 **Special:**
@@ -210,4 +212,4 @@ With Git installed and the saved current note inside a Git working tree, this pr
 
 Here the working directory expands a VNote variable, while `LC_ALL` is a literal environment value. The `--` separates Git options from the file path. This task does not commit or modify files.
 
-The built-in [Git task](https://github.com/vnotex/vnote/blob/v4.14.4/src/data/extra/tasks/git/git.json) is another reference: its commit command is static, and the prompted commit message is passed through `args`, with a separate static PowerShell command for Windows.
+The built-in [Git task](https://github.com/vnotex/vnote/blob/v4.19.0/src/data/extra/tasks/git/git.json) is another reference: its commit command is static, and the prompted commit message is passed through `args`, with a separate static PowerShell command for Windows.

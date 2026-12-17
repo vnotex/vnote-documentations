@@ -6,7 +6,7 @@ VNote v4 重新设计了[统一入口](united-entry.md)的默认别名，改用�
 
 ## v3 与 v4 的主要变化
 
-- **配置键名变更**——v3 将别名保存在 `core.united_entry.alias` 下（见 [v3.18.1 `src/data/core/vnotex.json`](https://github.com/vnotex/vnote/blob/v3.18.1/src/data/core/vnotex.json)）；v4 改为 `core.unitedEntry.alias`（见 [v4.15.2 `coreconfig.cpp`](https://github.com/vnotex/vnote/blob/v4.15.2/src/core/coreconfig.cpp)）。
+- **配置键名变更**——v3 将别名保存在 `core.united_entry.alias` 下（见 [v3.18.1 `src/data/core/vnotex.json`](https://github.com/vnotex/vnote/blob/v3.18.1/src/data/core/vnotex.json)）；v4 改为 `core.unitedEntry.alias`（见 [v4.19.0 默认配置](https://github.com/vnotex/vnote/blob/v4.19.0/src/core/coreconfig.cpp)）。
 - **输入时需带 `>` 前缀**——在 v4 中，调用命令或别名必须以 `>` 开头（例如 `>g keyword`），不带 `>` 的普通文本会直接跨所有已打开的笔记本搜索文件名。但在 JSON 配置中，**`"name"` 和 `"value"` 均不要包含 `>`**（见 [`unitedentryalias.cpp`](https://github.com/vnotex/vnote/blob/v4.15.2/src/unitedentry/unitedentryalias.cpp)）。
 - **移除 `--target` 选项**——v3 的 `find` 支持 `--target file`、`--target folder` 和 `--target notebook`。v4 的 `>find` 不再接受 `--target`；按名称搜索仅匹配文件（[`findunitedentry.cpp`](https://github.com/vnotex/vnote/blob/v4.15.2/src/unitedentry/findunitedentry.cpp) 中 `includeFolders = false`），也不再支持通过 `>find` 按名称搜索笔记本。
 - **字母含义变更**——`f`、`t`、`g` 在 v3 和 v4 默认列表中都存在，但含义完全不同（`>f` 从当前文件夹内容变为当前文件夹中的文件名，`>t` 从缓冲区文件名变为当前笔记本标签，`>g` 从缓冲区内容变为当前笔记本内容）。
@@ -24,7 +24,7 @@ VNote v4 重新设计了[统一入口](united-entry.md)的默认别名，改用�
 | `e` | 当前笔记本中按名称搜索文件夹和文件 | `>n` | 部分等价（仅匹配文件，不匹配文件夹） | `find --scope notebook --object name` |
 | `d` | 当前笔记本中按内容搜索文件 | `>g` | 改为 `>g` | `find --scope notebook --object content` |
 | `c` | 当前笔记本中按标签搜索文件 | `>t` | 改为 `>t` | `find --scope notebook --object tag` |
-| `r` | 当前文件夹中按名称搜索文件夹和文件 | `>f` | 部分等价（仅匹配文件，不匹配文件夹） | `find --scope folder --object name` |
+| `r` | 当前文件夹中按名称搜索文件夹和文件 | `>f` | 仅匹配文件；输入 `>f` 后按**空格键**即可列出文件，无需关键词 | `find --scope folder --object name` |
 | `f` | 当前文件夹中按内容搜索文件 | 无 | **缺失默认别名**（`>f` 现用于在当前文件夹中按文件名搜索） | `find --scope folder --object content` |
 | `v` | 当前文件夹中按标签搜索文件 | 无 | **缺失默认别名** | `find --scope folder --object tag` |
 | `t` | 打开的缓冲区中按名称搜索文件 | 无 | **缺失默认别名**（`>t` 现用于当前笔记本按标签搜索） | `find --scope buffer --object name` |
@@ -44,6 +44,12 @@ VNote v4 重新设计了[统一入口](united-entry.md)的默认别名，改用�
 - **保持别名唯一**——不要定义两个相同的 `name`，也不要与内置命令（`find`、`help`、`history`、`windows`、`task`）重名。
 - **JSON 中不要写 `>`**——应写成 `"name": "F"` 和 `"value": "find --scope folder --object content"`，使用时输入 `>F keyword`。
 - **重启 VNote 生效**——保存 `vnotex.json` 后重启 VNote。打开统一入口（`Ctrl+G, G`）保持输入为空，或输入 `>help` 即可确认别名已加载。
+
+### 输入关键词前列出候选项 { #listing-candidates-before-typing-a-keyword }
+
+在 [4.19.0](https://github.com/vnotex/vnote/releases/tag/v4.19.0) 中，输入 `>f` 后按**空格键**即可列出当前文件夹中的文件，继续输入可按文件名筛选。默认别名中只有 `f` 设置了 `"list_all": true`。给其他按名称（`name`）、路径（`path`）或标签（`tag`）搜索的 `find` 别名加上此字段，也能在输入关键词前列出候选项。内容搜索仍然需要关键词。
+
+从 4.18.0 或更早的稳定版升级时，只有别名的名称（区分大小写）和命令均与默认值一致，[VNote 才会补上缺失的 `list_all` 字段](https://github.com/vnotex/vnote/blob/v4.19.0/src/core/mainconfig.cpp)。已明确设置的值（包括 `false`）和自定义命令均保持不变。如果手动复制别名列表，请在需要此功能的别名中写明 `"list_all": true`，省略该字段时默认为 `false`。
 
 ## 方案一：保留 v4 默认别名并补全缺失的 3 项
 
@@ -86,7 +92,8 @@ VNote v4 重新设计了[统一入口](united-entry.md)的默认别名，改用�
             {
                 "name": "f",
                 "description": "Search for files by name in current folder",
-                "value": "find --scope folder --object name"
+                "value": "find --scope folder --object name",
+                "list_all": true
             },
             {
                 "name": "F",
@@ -119,7 +126,7 @@ VNote v4 重新设计了[统一入口](united-entry.md)的默认别名，改用�
 
 如果你习惯了 v3 的左手 QWERTY 列布局（`q/a/z` 所有笔记本、`e/d/c` 当前笔记本、`r/f/v` 当前文件夹、`t/g` 缓冲区），可以在 `vnotex.json` 中直接定义这 11 个别名。这会为所有 v4 支持的搜索恢复原有键位，但需注意两点差异：`q`、`e`、`r` 仅匹配文件而不匹配文件夹；原 `w`（按名称搜索笔记本）由于不再支持 `--target notebook` 而无法保留。
 
-由于这里的 `f`、`t`、`g` 沿用了 v3 含义，该列表会替代 v4 的默认别名集合。将下面的 `unitedEntry` 片段合并到 `vnotex.json` 现有的 `"core"` 对象中：
+由于这里的 `f`、`t`、`g` 沿用了 v3 含义，该列表会替代 v4 的默认别名集合。在此布局中，输入 `>r` 后按**空格键**可列出当前文件夹中的文件，输入 `>f 关键词` 则搜索文件内容。将下面的 `unitedEntry` 片段合并到 `vnotex.json` 现有的 `"core"` 对象中：
 
 ```json
 "core": {
@@ -158,7 +165,8 @@ VNote v4 重新设计了[统一入口](united-entry.md)的默认别名，改用�
             {
                 "name": "r",
                 "description": "Search for files by name in current folder",
-                "value": "find --scope folder --object name"
+                "value": "find --scope folder --object name",
+                "list_all": true
             },
             {
                 "name": "f",

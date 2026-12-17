@@ -4,9 +4,9 @@
 
 ## Activation
 
-By default, press `Ctrl+G, G` to activate United Entry. You can change this by editing `"UnitedEntry": "Ctrl+G, G"` in the configuration file (see [Settings](../customization/settings.md)) to whatever shortcut you prefer.
+Press `Ctrl+G, G` to activate United Entry. To change this shortcut, find **United Entry** in [Settings → Shortcuts](../customization/keyboard-shortcuts.md#customizing-a-shortcut), record a new binding, apply the change, and restart VNote.
 
-Empty input shows the available commands. Type `>` followed by a command name to enter command mode; adding a **space** after the command shows its detailed help.
+Empty input shows the available commands. Type `>` and a command or alias to narrow the suggestions, then press **Space** to run it. For example, `>find` followed by **Space** shows search help, while `>f` followed by **Space** lists files in the current folder before you type a keyword.
 
 **Settings → United Entry → Expand All** controls automatic expansion of result groups. It is enabled by default for new configurations, while saved choices are retained. The preference moved to this dedicated settings page in [4.14.1](https://github.com/vnotex/vnote/releases/tag/v4.14.1).
 
@@ -14,7 +14,7 @@ Empty input shows the available commands. Type `>` followed by a command name to
 
 ## Entry commands
 
-United Entry ships with five built-in commands plus a few short aliases for common searches. Prefix every command or alias with `>` and combine it with a keyword to run the query.
+United Entry ships with five built-in commands plus a few short aliases for common searches. Start each command or alias with `>` and separate it from its arguments with a space.
 
 Built-in commands:
 
@@ -39,7 +39,9 @@ Default aliases (shortcuts for common `>find` queries) are case-sensitive: `>n`,
 | `>G`   | Search files by content in all notebooks       | `>find --scope all_notebook --object content` |
 | `>T`   | Search files by tag in all notebooks           | `>find --scope all_notebook --object tag` |
 | `>b`   | Search files by content in open buffers        | `>find --scope buffer --object content`  |
-| `>f`   | Search files by name in the current folder     | `>find --scope folder --object name`     |
+| `>f`   | List files in the current folder or filter by name | `>find --scope folder --object name` (`list_all: true`) |
+
+Only `>f` has [**`list_all`** enabled by default](https://github.com/vnotex/vnote/blob/v4.19.0/src/core/coreconfig.cpp). If the list reaches **Settings → Note Management → Search maximum results**, VNote shows a truncation notice. Start typing a filename to narrow the results.
 
 You can also call `>find` directly with options for full control:
 
@@ -51,7 +53,9 @@ You can also call `>find` directly with options for full control:
 
 ## Adding your own aliases
 
-The default aliases cover only a slice of what `>find` can do. You can define your own single-letter (or short) aliases in the configuration file under `core.unitedEntry.alias` (see [Settings](../customization/settings.md)). Choose unused names rather than overriding built-ins such as `t`. Each alias has a `name`, a `description` shown in help, and a `value` containing the command expansion. **Do not include `>` in the JSON `name` or `value`**: VNote adds it internally when parsing the expansion. You type `>q example`, but store `"name": "q"` and `"value": "find --scope all_notebook --object name"`, as in the [tagged alias parser](https://github.com/vnotex/vnote/blob/v4.14.4/src/unitedentry/unitedentryalias.cpp):
+Define short aliases under `core.unitedEntry.alias` in [Settings → Edit JSON](../customization/settings.md). Choose unused names rather than overriding defaults such as `t`. Each alias has a `name`, a `description` shown in help, and a `value` containing the command expansion. **Do not include `>` in the JSON `name` or `value`**: the [alias parser](https://github.com/vnotex/vnote/blob/v4.19.0/src/unitedentry/unitedentryalias.cpp) adds it for you.
+
+Add `"list_all": true` to a `find` alias to list candidates without a keyword for `name`, `path`, or `tag`. This is a JSON field, not a `>find` option. Omit it or set it to `false` to show help instead. [Content searches](https://github.com/vnotex/vnote/blob/v4.19.0/src/unitedentry/findunitedentry.cpp) always require a keyword. In the example below, type `>o` and press **Space** to list open buffers, or type `>o draft` to filter by name.
 
 !!! warning "Custom `alias` lists replace the default list"
     `core.unitedEntry.alias` is a JSON array, so defining it in `vnotex.json` replaces the built-in default aliases wholesale. Keep any default aliases you still want in the array — see [United Entry Aliases (v3 to v4)](united-entry-aliases.md) for complete alias-array snippets to merge into `"core"`.
@@ -88,7 +92,8 @@ The default aliases cover only a slice of what `>find` can do. You can define yo
             {
                 "name": "o",
                 "description": "Search for files by name in open buffers",
-                "value": "find --scope buffer --object name"
+                "value": "find --scope buffer --object name",
+                "list_all": true
             }
         ]
     }
@@ -107,7 +112,7 @@ When upgrading from a version below **4.14.1**, VNote adds missing default alias
 - `release plan` — search filenames across all open notebooks; no command is needed.
 - `>history` — list recently opened files.
 - `>task Git` — filter runnable tasks by label.
-
+- `>f` followed by **Space** — list current-folder files; continue typing, for example `>f meeting`, to filter by filename.
 - `>n 02` — find files whose name contains `02` in the current notebook.
 - `>g interface` — search the current notebook for notes whose content contains `interface`.
 - `>G interface` — search all notebooks for content containing `interface`.

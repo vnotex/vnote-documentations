@@ -101,6 +101,21 @@ digraph G {
 
 Graphviz 支持 `dot`/`graphviz`，也支持以引擎命名的围栏：`neato`、`twopi`、`circo`、`fdp`、`sfdp`、`patchwork` 和 `osage`。**设置 → Markdown 编辑器 → Graphviz**可选择**网络服务（Web service）**或**本地可执行文件（Local executable）**；本地渲染需配置 Graphviz 可执行文件。`sfdp` 引擎要求使用本地 Graphviz。其他流程图/图形格式同样受支持。
 
+### WaveDrom
+
+使用 `wavedrom` 围栏绘制时序图。请将 WaveJSON 写成 **JSON5 数据**，而不是 JavaScript 代码。可以使用不带引号的键、单引号字符串和尾随逗号，例如：
+
+````md
+```wavedrom
+{ signal: [
+  { name: 'clock', wave: 'p...' },
+  { name: 'data',  wave: '01.0' },
+] }
+```
+````
+
+如果旧图表用函数调用或表达式生成波形，请改用计算后的字符串或数组。[VNote 4.19.0](https://github.com/vnotex/vnote/releases/tag/v4.19.0) 只解析数据，不执行代码。
+
 ## 依赖与设置
 
 - **KaTeX**、**Typst** 和 **Mermaid** 开箱即可本地渲染。MathJax 是否可用取决于所选脚本及其资源。

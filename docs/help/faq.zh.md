@@ -43,7 +43,7 @@ VNote 现在默认使用内置、可离线工作的 **KaTeX**。若要使用 Mat
 
 ## VNote 会自动更新吗？
 
-不会在未经你操作的情况下更新。普通检查仍然只查询新版本；在 Windows 上，启动时的更新通知还提供**立即更新（Update Now）**，只有你主动选择后才会启动外部更新器。其他平台采用手动更新。参见[检查更新](../getting-started/installation.md)。
+不会。检查更新并不会安装新版本。只有 **Windows x64** 版本的更新对话框和启动通知提供**立即更新（Update Now）**。使用 **Windows ARM64** 版本时，请从发布页面下载新版的 `-win64-arm64.zip` 压缩包并手动安装。macOS 和 Linux 也需手动更新。参见[检查更新](../getting-started/installation.md#checking-for-updates)。
 
 ## 捆绑笔记本和原始笔记本有什么区别？
 

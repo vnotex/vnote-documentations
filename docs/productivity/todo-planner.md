@@ -1,13 +1,13 @@
 # TODO Planner
 
-The native **TODO Planner** turns a `.todo` note into lists of actionable tasks, with daily planning, due dates, reporting, Markdown notes and checklist steps. Introduced in [4.15.0](https://github.com/vnotex/vnote/releases/tag/v4.15.0) and expanded through [4.17.0](https://github.com/vnotex/vnote/releases/tag/v4.17.0), it is separate from [Tasks](tasks.md), the JSON-based system for running programs and scripts.
+The native **TODO Planner** turns a `.todo` note into lists of actionable tasks, with daily planning, due dates, reporting, Markdown notes and checklist steps. Introduced in [4.15.0](https://github.com/vnotex/vnote/releases/tag/v4.15.0), it is separate from [Tasks](tasks.md), the JSON-based system for running programs and scripts.
 
 ## Create or open a planner { #create-or-open }
 
 1. Select a notebook folder and choose **New Note**.
 2. Set **Type** to **TODO**, name the note and create it. The note uses the `.todo` extension.
 3. Open the note from the notebook tree. Existing `.todo` files also open in the native planner.
-4. Choose **New List**, enter a name and choose a group, or **No group** for a top-level list. Select the list, type in **Add a task**, and press `Enter` (the redundant Add button was removed in [4.17.0](https://github.com/vnotex/vnote/releases/tag/v4.17.0); pasting multi-line text into single-line inputs replaces newlines with spaces).
+4. Select **Tasks** to start with the default list, or choose **New List**, enter a name and choose a group or **No group** for a top-level list. In the selected list, type in **Add a task** and press `Enter`. Pasting multiple lines into this field replaces line breaks with spaces.
 
 The planner is a **Tasks-only**, full-width interface, not a Markdown source/preview split. Its minimal toolbar provides **Attachments** and **Links Graph** buttons ([4.17.0](https://github.com/vnotex/vnote/releases/tag/v4.17.0)). Its underlying file is Markdown-backed, but you work through the planner controls. Changes save automatically **independently of the global save policy**. TODO notes require unencrypted files; see [File Types](../managing-notes/file-types.md).
 
@@ -17,11 +17,14 @@ For a quick entry point from Home, use the [TODOs dashboard sticker](../getting-
 
 Use lists for projects or areas such as work and home, and groups to gather related lists. The **New group** icon beside **New List** creates a group. Single-click a group heading to expand or collapse it. Lists belonging to **Default** appear at the top level rather than beneath a Default heading; custom groups appear before these ungrouped lists.
 
+The built-in **Tasks** entry shows only the default list. Adding or moving a task there creates the list if needed. A list you name “Tasks” yourself stays separate. VNote writes the generated headings `Default` (group) and `Tasks` (list) in the `.todo` file regardless of the interface language. Switching languages changes the displayed label, not the stored headings.
+
 - **Rename a list:** edit its title above the task area, or use **Rename** in its menu. The name is committed when editing finishes. Pending names are preserved when switching lists or saving.
 - **Add context:** open **More → Edit Description**. The description appears below the list title.
 - **Choose an icon:** click the icon beside the list title. Search emoji names or paste an emoji into the selector, then select it; **Remove icon** clears the list icon.
 - **Reorganize:** drag lists to reorder them or move them into groups; drag group headings to reorder groups. The list menu also offers **Move List To Group** and, for grouped lists, **Remove from Group**. Groups stay before ungrouped lists.
 - **Reuse a list:** choose **Duplicate** from its menu.
+- **Copy a list as plain text:** right-click the list and choose **Copy**. The clipboard includes completion marks, indented notes without Markdown formatting, checklist steps and completed tasks even if **Completed** is collapsed. To copy only the current search results or smart view, use **More → Copy** in that view.
 - **Manage a group:** right-click its heading for **Rename**, **New List** or **Ungroup Lists**.
 
 Deleting a list also deletes its tasks; read the confirmation before proceeding. Use the archive operation below when you want to retain completed work instead.
@@ -35,18 +38,29 @@ Every task belongs to a real list. The sidebar's smart views collect tasks from 
 | **My Day** | Tasks assigned to today | Toggle the sun beside a task's star, or use **Add to My Day** / **Remove from My Day** in its context menu. |
 | **Important** | Tasks marked important | Toggle the importance star. |
 | **Planned** | Tasks with a due date | Set a due date in task details or its context menu. |
-| **All Tasks** | Tasks across all lists in this file | Review the whole planner without choosing one list. |
+| **All Tasks** | Tasks across all lists in this file | Review the whole planner. Switch to a list or another planning view to add tasks. |
 | **Report** | Completed tasks from the last seven calendar days (with a completion date) | Review recently completed tasks grouped under dated headings, and use **More** to copy or export them as **Markdown** or **HTML** ([4.17.0](https://github.com/vnotex/vnote/releases/tag/v4.17.0)). |
 
 **My Day is not a due date.** A task can be important, due next week and still be something you want to work on today. My Day membership is date-specific: yesterday's tasks stop belonging to today's My Day after midnight, without being deleted or marked complete. In 4.15.2 the row labels and My Day actions refresh to reflect the new day, including previously expired membership. Add a task again if you want it in today's plan.
 
-To add a task from a smart view, use the destination-list selector. Adding from **My Day** includes it in today; adding from **Important** marks it important. In **Planned**, enable and choose the due date before adding.
+### Add or move a task
 
-To change an existing task's date, open its details and click **Add Due Date** or the current date. Choose **Today**, **Tomorrow**, **Next Week**, **Pick A Date** or **Remove Due Date** as appropriate. The task context menu also provides common date actions — including **Due Next Week** ([4.17.0](https://github.com/vnotex/vnote/releases/tag/v4.17.0)) — and **Move task to...** for moving the task to another list in the same file.
+1. In a list, **My Day**, **Important** or **Planned**, type in **Add a task**. Quick add is hidden in **All Tasks**, **Report** and search results.
+2. Hover over **Select List** to check the destination. It defaults to the open list or, in a smart view, **Tasks**. Click the icon to choose another list. Switching lists or views resets the destination but keeps your draft text and due date. Searching and clearing the search within the same view keeps all three.
+3. Use **Add Due Date** if needed (required in **Planned**), then press `Enter` in the task field. Adding from **My Day** puts the task in today's plan; adding from **Important** stars it.
+
+To move an existing task, right-click it and choose **Move Task to...**. This menu and **Select List** follow sidebar order: **Tasks**, grouped lists (including those in collapsed groups), then ungrouped lists. The move menu omits the task's current list.
+
+To change an existing task's date, open its details and click **Add Due Date** or the current date. Choose **Today**, **Tomorrow**, **Next Week**, **Pick A Date** or **Remove Due Date** as appropriate. The task context menu also provides common date actions, including **Due Next Week** ([4.17.0](https://github.com/vnotex/vnote/releases/tag/v4.17.0)).
 
 ## Complete tasks and edit details { #task-details }
 
 Use the circle on a task row to complete or reopen it, the star to change importance, and the sun to change My Day membership without opening details. Completed tasks move into the collapsible **Completed** section; expand it to review or reopen them. Count badges help you see outstanding work.
+
+Long task titles wrap to fit the task pane. Right-click a task to reuse it:
+
+- **Duplicate** creates a separate task in the same list with “(copy)” added to the title and a new creation time. The copy keeps the original's completion state, importance, My Day and due dates, notes and checklist steps. Reopen the copy if you want to repeat a completed task.
+- **Copy Task Title** puts just the title on the clipboard. It also works in read mode, but is disabled for a blank title.
 
 Click a task's body to open **Task details**. In 4.15.2, clicking the already selected task again toggles the details pane. You can also select a task and press `Enter` to open details, or use the pane's close button to return to the task list.
 
@@ -63,7 +77,9 @@ Type in **Search tasks** in the sidebar to search across the current file. Match
 
 The underlying planner supports tag filtering, but the task interface does not expose a separate tag editor or tag-filter control. Use **Search tasks** to find existing tag text; do not assume that typing a hashtag creates task metadata. This is separate from tagging whole notes with the notebook [Tags](../managing-notes/tags.md) panel.
 
-Open **More → Sort by** to choose **Importance**, **Due Date**, **Added to My Day**, **Name** or **Creation Date**, and toggle **Sort by Completion Date** for completed tasks ([4.17.0](https://github.com/vnotex/vnote/releases/tag/v4.17.0)). The chosen task sort order is remembered across TODO files and application restarts. Choose **Manual** to restore document order. To arrange task rows by dragging, select a real list, clear search and use **Manual**. A sorted view is not a replacement for organizing your lists and groups. **More** also provides actions to copy or export the current view's tasks as Markdown or HTML.
+Open **More → Sort by** to choose **Importance**, **Due Date**, **Added to My Day**, **Name** or **Creation Date**, and toggle **Sort by Completion Date** for completed tasks ([4.17.0](https://github.com/vnotex/vnote/releases/tag/v4.17.0)). The chosen task sort order is remembered across TODO files and application restarts. Choose **Manual** to restore document order. To arrange task rows by dragging, select a real list, clear search and use **Manual**.
+
+To share the current view in its sorted order, open **More** and choose **Copy** for plain text, or copy or export as **Markdown** or **HTML**. **Copy as Markdown** escapes punctuation in titles so that literal text such as `*urgent*` stays literal. Markdown formatting in task notes is preserved.
 
 ## Adjust the layout { #layout }
 
@@ -87,4 +103,4 @@ The archive retains the tasks' Markdown notes, nested steps and metadata, togeth
 
 ## Sources { #sources }
 
-The procedures above follow the tagged 4.17.1 implementation: [planner controls and menus](https://github.com/vnotex/vnote/blob/v4.17.1/src/widgets/editors/todoeditor.cpp), [task rows](https://github.com/vnotex/vnote/blob/v4.17.1/src/widgets/editors/todotaskview.cpp), [views, filtering and sorting](https://github.com/vnotex/vnote/blob/v4.17.1/src/models/todomodels.cpp), [automatic saving and full-width view](https://github.com/vnotex/vnote/blob/v4.17.1/src/widgets/todoviewwindow.cpp), and [archive handling](https://github.com/vnotex/vnote/blob/v4.17.1/src/controllers/todoviewwindowcontroller.cpp).
+The procedures above follow the tagged 4.19.0 implementation: [planner controls and menus](https://github.com/vnotex/vnote/blob/v4.19.0/src/widgets/editors/todoeditor.cpp), [task rows](https://github.com/vnotex/vnote/blob/v4.19.0/src/widgets/editors/todotaskview.cpp), [views, filtering and sorting](https://github.com/vnotex/vnote/blob/v4.19.0/src/models/todomodels.cpp), [automatic saving and full-width view](https://github.com/vnotex/vnote/blob/v4.19.0/src/widgets/todoviewwindow.cpp), and [duplication, copying and archiving](https://github.com/vnotex/vnote/blob/v4.19.0/src/controllers/todoviewwindowcontroller.cpp).

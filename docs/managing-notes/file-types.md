@@ -8,6 +8,7 @@ A VNote note is just a file on disk, and VNote recognizes a handful of built-in 
 |------|------------|----------|-----------------------|
 | **Markdown** | `.md`, `.mkd`, `.rmd`, `.markdown` | Markdown editor | Yes |
 | **Text** | `.txt`, `.text`, `.log`, many source and configuration suffixes, and any other file detected as plain text | Text editor | Yes |
+| **Rich Text** | `.vhtml` | [Rich Text editor](../editing/rich-text.md) | Yes |
 | **Mind Map** | `.mmm` (preferred), `.emind` | Native mind-map editor | Yes |
 | **Typst** | `.typst` | [Native Typst editor and PDF preview](../editing/typst.md) | Yes |
 | **TODO** | `.todo` | [Native TODO Planner](../productivity/todo-planner.md) | Yes |
@@ -27,14 +28,16 @@ For ordinary, unencrypted files, VNote matches the extension against the table a
 
 To open a given extension somewhere else, add an entry under **Settings → File Associations → External Programs**. You can point a suffix at a specific command or at your system's default application, and from then on VNote hands those files over instead of opening them itself. The same settings page is where you edit the suffix list of each built-in type; existing custom mind-map suffixes are retained.
 
+In an external program's **Command**, use `%1` for the file path, `%2` for the line, and `%3` for the column. For example, `code --goto "%1:%2:%3"` opens the file at that position in Visual Studio Code if `code` is on your path. Positions start at 1 and default to 1 when unavailable. [Tasks](../productivity/tasks.md) use `${lineNumber}` and `${columnNumber}` instead.
+
 On Windows, the same page also manages per-user **Read in VNote** and **Edit in VNote** context-menu entries for applied built-in suffixes. See [Windows context menus](../getting-started/installation.md#windows-context-menus).
 
 ### Encrypted-note exception
 
-Bundled notebooks can protect the bodies of Markdown, text, and mind-map notes. Native Typst and TODO notes require unencrypted files; the [4.17.1 creation rules](https://github.com/vnotex/vnote/blob/v4.17.1/src/controllers/newnotecontroller.cpp) allow encryption only for Markdown, text and mind maps. Protected notes are not ordinary plaintext files for external programs: VNote unlocks them and uses their protected note type to choose the editor. Do not rename an encrypted file's extension to convert it or expect an external editor to read it. See [Encrypted Notes](encrypted-notes.md) for supported operations and protection limits.
+Bundled notebooks can protect the bodies of Markdown, text, and mind-map notes. [VNote 4.19.0](https://github.com/vnotex/vnote/blob/v4.19.0/src/controllers/newnotecontroller.cpp) does not offer encryption for Rich Text, Typst, or TODO notes. Protected notes are not ordinary plaintext files for external programs: VNote unlocks them and uses their protected note type to choose the editor. Do not rename an encrypted file's extension to convert it or expect an external editor to read it. See [Encrypted Notes](encrypted-notes.md) for supported operations and protection limits.
 
 ## Creating notes
 
-When you choose **New Note**, the **Type** dropdown lets you create a **Markdown**, **Text**, **Mind Map**, **Typst**, **TODO**, or **Others** note — **Others** creates a file without adding any extension. PDF and Image are view-only types: open existing files rather than creating new notes of those types. VNote can still *export* supported notes to PDF — see [Export](../productivity/export.md) and [Typst](../editing/typst.md).
+In **New Note**, the **Type** dropdown offers **Markdown**, **Text**, **Rich Text**, **Mind Map**, **Typst**, **TODO**, and **Others**. Choose **Others** to create a file without adding an extension. PDF and Image are view-only types: open existing files rather than creating new notes of those types. VNote can still *export* supported notes to PDF — see [Export](../productivity/export.md) and [Typst](../editing/typst.md).
 
 Because everything is just files, you can also drop files of any of these types into a notebook folder on disk, and VNote opens supported types in the matching editor or viewer and hands **Others** to the system application.

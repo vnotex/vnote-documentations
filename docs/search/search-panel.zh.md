@@ -29,7 +29,7 @@
 
 将这些组合起来，你就能从宽泛的「在任何地方找到这个短语」精确到「在这个文件夹里找到这个名称」。
 
-文件模式留空时，内容搜索包含标记为可搜索的文件类型：默认包括 **Markdown**、**文本**（含受支持的源代码和配置文件后缀）、**思维导图**、**Typst** 及 **TODO**，不包括 **PDF**、**图片**和**其他**。显式填写文件模式会覆盖此类型筛选（`*` 或 `*.*` 请求所有类型），但不会把二进制格式转换为可搜索的渲染文本。参见[文件类型](../managing-notes/file-types.md)、[VNote 4.15.2 锁定的类型注册表](https://github.com/vnotex/vxcore/blob/ac75f0bec056e4d0e967cbcd4685ed0445dcf87a/src/core/filetype_config.cpp)及[图片类型处理](https://github.com/vnotex/vnote/blob/v4.15.2/src/core/services/filetypecoreservice.cpp)。
+文件模式留空时，内容搜索默认包括 **Markdown**、**文本**（含受支持的源代码和配置文件后缀）、[**富文本**](../editing/rich-text.md)、**思维导图**、**Typst** 和 **TODO**，不包括 **PDF**、**图片**和**其他**。显式填写文件模式会覆盖此类型筛选：使用 `*.vhtml` 只搜索富文本笔记，使用 `*` 或 `*.*` 搜索所有类型。这不会把二进制格式转换为可搜索的渲染文本。参见[文件类型](../managing-notes/file-types.md)、[VNote 4.19.0 锁定的类型注册表](https://github.com/vnotex/vxcore/blob/e562030967a8514063dcdd5129afa118427ffc04/src/core/filetype_config.cpp)及[图片类型处理](https://github.com/vnotex/vnote/blob/v4.19.0/src/core/services/filetypecoreservice.cpp)。
 
 内容搜索会跳过[加密笔记正文](../managing-notes/encrypted-notes.md)，即使受保护的视图已解锁，也会报告排除了多少篇受保护笔记。文件模式不能绕过此保护。名称、文件夹和标签仍可搜索。
 
@@ -38,6 +38,8 @@
 面板提供用于优化查询的选项：区分大小写、正则表达式，以及通配符文件模式。当普通关键词返回过多结果时，用它们收紧结果。若要通过正则表达式执行多词 OR 或 AND 搜索，参见[多词搜索](multi-word-search.md)。
 
 从 4.15.1 起，搜索改用**内置引擎**，不再使用 ripgrep；无需额外安装 ripgrep 或选择后端。共用搜索服务的[统一入口](united-entry.md)同样适用。参见 [4.15.1 版本说明](https://github.com/vnotex/vnote/releases/tag/v4.15.1)。
+
+在原始笔记本中，VNote 直接搜索文件，不会修改文件。搜索耗时较长时，可以在扫描完文件夹之前取消搜索。
 
 ## 处理搜索结果
 

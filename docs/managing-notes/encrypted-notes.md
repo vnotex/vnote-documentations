@@ -2,6 +2,8 @@
 
 VNote can encrypt the **body** of individual **Markdown**, **plain-text**, and **mind-map** notes in a writable **bundled notebook**. Raw notebooks do not support this feature. Encrypted notes use a password-protected, portable key hierarchy; ordinary notes in the same notebook remain unencrypted.
 
+[Rich Text](../editing/rich-text.md), Typst, and TODO notes do not support body encryption. If you need an encrypted note with formatting, choose **Markdown** in **New Note**.
+
 !!! warning "Body encryption is not whole-notebook encryption"
     Filenames, folder names, tags, and other notebook metadata remain visible. Images and attachments stored as separate files, and comment sidecar files, remain **unencrypted**. Encryption does not erase plaintext already present in Git history, cloud versions, backups, shared resources, or external source files. It is not secure deletion.
 

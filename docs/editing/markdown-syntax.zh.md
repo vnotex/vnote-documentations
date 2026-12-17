@@ -17,6 +17,8 @@ VNote 以 **Markdown** 为核心设计——这是一种轻量、易用的书写
 
 在编辑模式下，右键点击 ATX 标题（以 `#` 开头的行）可以使用**复制链接（Copy Link）**，它会复制笔记路径与该标题的锚点——与阅读模式使用的锚点一致——可直接粘贴到另一篇笔记中作为链接。
 
+也可使用[插入链接](editor-basics.md#insert-link)：输入 `#` 选择当前笔记的标题，或在选中的文件后追加 `#` 搜索该文件的标题。例如，`[详情](guide.md#beta-details)` 会打开 `guide.md` 中的 **Beta Details** 小节。
+
 自动[源码标题编号](editor-basics.md#heading-numbering)仅适用于 ATX 标题。Setext 标题（文字下一行用 `===` 或 `---` 作下划线）不会被编辑器的源码编号功能编号。
 
 ## 强调
@@ -71,6 +73,8 @@ __This text will be bold__
 ```
 
 使用 Markdown 工具栏上的**插入表格（Insert Table）**，通过尺寸选择器指定行数与列数。表格可以紧接段落或列表项文字，无需空行。[交互式表格预览](editor-basics.md)的单元格支持行内图片和数学公式；**插入图片**会作用于选中的单元格，包括 Base64 图片或图床上传。单行 `$$…$$` 公式采用块级公式的排版样式，但在单元格、段落或列表中仍以内联方式放置。
+
+将 HTML 表格预览复制为 Markdown 时，VNote 会转义 `*plain*`、`a|b` 等单元格原文，避免文字变成斜体或单元格被拆开。原本以 Markdown 编写的单元格仍保留标记。参见[表格复制](https://github.com/vnotex/vtextedit/commit/599265bff9afe5034473cb02f430e8cc6f55776f)。
 
 ## 图片和链接
 
@@ -139,6 +143,7 @@ def hello():
 ```
 
 - `lang` 可选；如果不指定，VNote 不会尝试高亮代码。自 4.16.0 起，阅读模式和独立导出改用与编辑器共享的内置 **KSyntax** 语法高亮，取代了旧版的 Prism。
+- PHP 片段使用 `php` 语言标识。即使没有起始标签 `<?php`，`echo "Hello";` 这样的代码也会高亮（[4.18.0](https://github.com/vnotex/vnote/releases/tag/v4.18.0)）。
 - 总是在一个代码块前面添加一个空行是一个不错的实践。
 
 在**阅读模式**中，右键点击代码块，在**导出（Export）**下方选择**折叠（Collapse）**或**展开（Expand）**来控制显示。选中文本时，这两个操作会隐藏；取消文本选择后即可使用。这与编辑模式中的源码折叠相互独立，不会改写代码。从网页导入代码时，[解析为 Markdown 并粘贴](editor-basics.md#rich-text-and-html-paste)会保留受支持的 HTML 代码块、缩进、语言提示和内嵌围栏。
@@ -171,10 +176,12 @@ Here is a ~~text~~ with strikethrough.
 ## 脚注
 
 ```md
-This is a footnote [^1].
+第一次引用[^1]，再次引用同一条脚注[^1]。
 
-[^1]: Here is the detail of the footnote.
+[^1]: 这里是脚注的详细内容。
 ```
+
+多次引用同一脚注时，重复使用相同的标签。两次引用都显示为 `[1]`，而不是 `[1]` 和 `[1:1]`。点击脚注处的回跳箭头可分别返回各次引用的位置；第二个箭头带有上标 2（[4.19.0](https://github.com/vnotex/vnote/releases/tag/v4.19.0)）。
 
 ## 上标和下标
 

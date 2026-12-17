@@ -29,7 +29,7 @@ Look in:
 
 Combining these lets you go from a broad "find this phrase anywhere" to a narrow "find this name in this folder."
 
-With the file pattern left empty, content search includes file types marked searchable: **Markdown**, **Text** (including supported source/configuration suffixes), **Mind Map**, **Typst**, and **TODO** by default; **PDF**, **Image**, and **Others** are excluded. An explicit file pattern overrides this type filter (`*` or `*.*` requests all types), but does not turn binary formats into searchable rendered text. See [File Types](../managing-notes/file-types.md), the [registry pinned by VNote 4.15.2](https://github.com/vnotex/vxcore/blob/ac75f0bec056e4d0e967cbcd4685ed0445dcf87a/src/core/filetype_config.cpp), and [image-type handling](https://github.com/vnotex/vnote/blob/v4.15.2/src/core/services/filetypecoreservice.cpp).
+With the file pattern left empty, content search includes **Markdown**, **Text** (including supported source/configuration suffixes), [**Rich Text**](../editing/rich-text.md), **Mind Map**, **Typst**, and **TODO** by default. **PDF**, **Image**, and **Others** are excluded. An explicit file pattern overrides this type filter: use `*.vhtml` for Rich Text notes or `*` or `*.*` for all types. This does not turn binary formats into searchable rendered text. See [File Types](../managing-notes/file-types.md), the [registry pinned by VNote 4.19.0](https://github.com/vnotex/vxcore/blob/e562030967a8514063dcdd5129afa118427ffc04/src/core/filetype_config.cpp), and [image-type handling](https://github.com/vnotex/vnote/blob/v4.19.0/src/core/services/filetypecoreservice.cpp).
 
 Content search skips [encrypted note bodies](../managing-notes/encrypted-notes.md), even when a protected view is unlocked, and reports how many protected notes were excluded. File patterns do not bypass this protection. Names, folders, and tags remain searchable.
 
@@ -38,6 +38,8 @@ Content search skips [encrypted note bodies](../managing-notes/encrypted-notes.m
 The panel exposes options to refine a query: case sensitivity, regular expressions, and a wildcard file pattern. Use them to tighten results when a plain keyword returns too much. For searching multiple words with OR or AND logic via regular expressions, see [Multi-Word Search](multi-word-search.md).
 
 Since 4.15.1, search uses the **built-in engine** instead of ripgrep; no external ripgrep installation or backend selection is required. This also applies to [United Entry](united-entry.md), which shares the search service. See the [4.15.1 release notes](https://github.com/vnotex/vnote/releases/tag/v4.15.1).
+
+In a raw notebook, VNote searches files directly without modifying them. You can cancel a long search before it finishes scanning the folder.
 
 ## Working with results
 

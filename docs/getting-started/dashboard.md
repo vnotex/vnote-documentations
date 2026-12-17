@@ -51,7 +51,9 @@ The **Greeting** sticker normally shows a time-of-day greeting. During the first
 
 ### TODOs sticker { #todos-sticker }
 
-The **TODOs** sticker manages tasks in a real `.todo` file, shared with the [TODO Planner](../productivity/todo-planner.md), not the executable [Tasks](../productivity/tasks.md) system. Its icon-only **Settings** action lets you choose an existing TODO file; VNote remembers this backing file in session settings. If the configured TODO file is missing, VNote can create it in a writable location without overwriting existing contents. If it reports a missing notebook, read-only location or unsaved draft, follow that message rather than replacing the file.
+The **TODOs** sticker manages tasks in a real `.todo` file, shared with the [TODO Planner](../productivity/todo-planner.md), not the executable [Tasks](../productivity/tasks.md) system. If no file is configured, look for the **TODOs** notification: once VNote finds and reads the default `My TODOs.todo`, it shows the full path and remembers it in session settings. To use another existing TODO file, click the sticker's **Settings** icon.
+
+If the configured TODO file is missing, VNote can create it in a writable location without overwriting existing contents. If it reports a missing notebook, read-only location or unsaved draft, follow that message rather than replacing the file.
 
 - Select a real list, **My Day**, **Important** or **Planned** from the view selector.
 - Type in **Add Task** and press `Enter`. When needed, a dialog asks for the destination list; adding from **Planned** also asks for a due date.
@@ -59,7 +61,7 @@ The **TODOs** sticker manages tasks in a real `.todo` file, shared with the [TOD
 - Use each row's circular completion control, importance star and My Day sun directly. Expand or collapse **Completed** to review finished tasks.
 - Double-click a task, or select it and press `Enter`, to open it in the planner. Merely selecting a row or toggling its controls keeps you on the dashboard. The icon-only **Edit** action opens the backing file for fuller editing.
 
-These controls are available when the dashboard is locked for normal use. See [planning views](../productivity/todo-planner.md#planning-views) for the distinction between My Day and a due date. Sources: [4.15.0](https://github.com/vnotex/vnote/releases/tag/v4.15.0), [4.15.1](https://github.com/vnotex/vnote/releases/tag/v4.15.1), and the [4.17.1 sticker implementation](https://github.com/vnotex/vnote/blob/v4.17.1/src/widgets/dashboard/todosticker.cpp).
+These controls are available when the dashboard is locked for normal use. See [planning views](../productivity/todo-planner.md#planning-views) for the distinction between My Day and a due date. Sources: [4.15.0](https://github.com/vnotex/vnote/releases/tag/v4.15.0), [4.15.1](https://github.com/vnotex/vnote/releases/tag/v4.15.1), [sticker controls](https://github.com/vnotex/vnote/blob/v4.19.0/src/widgets/dashboard/todosticker.cpp) and [default file notification](https://github.com/vnotex/vnote/blob/v4.19.0/src/controllers/todostickercontroller.cpp).
 
 ## Notifications
 

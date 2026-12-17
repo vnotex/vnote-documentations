@@ -44,7 +44,7 @@ Key files of a theme:
 
 - `palette.json` — the theme's palette; defines colors reused throughout the theme.
 - `interface.qss` — a [Qt Style Sheet](http://doc.qt.io/qt-5/stylesheet-reference.html) that styles every widget; it uses the colors from `palette.json`.
-- `text-editor.theme` — the theme of the text editor (and Markdown editor).
+- `text-editor.theme` — styles for the text, Markdown, and [Rich Text](../editing/rich-text.md) editors. For Rich Text, see `CodeBlock`, `InlineCode`, `Blockquote`, and `Link` under `richtext-styles` in the [Pure theme](https://github.com/vnotex/vnote/blob/v4.19.0/src/data/extra/themes/pure/text-editor.theme).
 - `web.css` — the style sheet for Markdown **read mode**.
 - Code-block syntax highlighting in read mode and standalone exports uses native **KSyntax** tokens derived from the theme since 4.16.0 (replacing the legacy Prism `highlight.css` asset).
 - `icons/` — optional folder of custom icons.
@@ -120,7 +120,7 @@ Notes on explorer font sizing:
 
 ## Customizing icons
 
-Put icon files in a theme's `icons` folder to override VNote's icons. For the full list of icon file names, see the [icons in the VNote 4.17.1 source](https://github.com/vnotex/vnote/tree/v4.17.1/src/data/core/icons). Node explorers now use distinct built-in [file-type icons](../managing-notes/file-types.md), based on upstream Tabler artwork.
+Put icon files in a theme's `icons` folder to override VNote's icons. For the full list of icon file names, see the [icons in the VNote 4.19.0 source](https://github.com/vnotex/vnote/tree/v4.19.0/src/data/core/icons). Node explorers now use distinct built-in [file-type icons](../managing-notes/file-types.md), based on upstream Tabler artwork.
 
 A typical theme directory:
 
@@ -146,7 +146,7 @@ Some commonly replaced icons:
 
 The **Pure** theme renders tree branch connector lines alongside expand/collapse arrows in `QTreeView` widgets (such as the notebook explorer). Other bundled themes set `border-image: none;` on `QTreeView::branch` by default. To add branch connector lines to another theme (start by copying it to your user `themes` folder as described in [Add a theme](#add-a-theme)):
 
-1. **Copy the three branch SVG files** from the [Pure theme](https://github.com/vnotex/vnote/tree/v4.17.1/src/data/extra/themes/pure) into the **root** of your target theme folder (next to `interface.qss`, not inside `icons/`):
+1. **Copy the three branch SVG files** from the [Pure theme](https://github.com/vnotex/vnote/tree/v4.19.0/src/data/extra/themes/pure) into the **root** of your target theme folder (next to `interface.qss`, not inside `icons/`):
    - `branch_line.svg` — vertical continuation line for ancestor levels with siblings below (`|`).
    - `branch_more.svg` — T-junction for an item that has siblings below (`|-`).
    - `branch_end.svg` — L-corner for the last child in a group (`|_`).

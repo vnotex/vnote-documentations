@@ -21,6 +21,12 @@ Choose **New Notebook** to create one. In the dialog, pick the notebook **Type**
 - **Bundled notebook** — VNote keeps an index of the notebook's structure and metadata in a `vx_notebook` folder under the root. Bundled notebooks provide [tags](tags.md), attachments, the recycle bin, manual ordering, optional [note-body encryption](encrypted-notes.md), and built-in [Git, WebDAV, and Jianguoyun sync](notebook-sync.md). The root folder must be empty (or not exist yet); you bring existing files in afterwards. **This is the recommended type.**
 - **Raw notebook** — VNote browses an existing folder the way a file browser does. There is no index: the folder on disk *is* the structure. Opening it changes nothing — your files are not copied, reorganized, or given any VNote configuration file. In exchange, tags, attachments, the recycle bin, note-body encryption, and built-in sync are unavailable.
 
+### Enter a root folder
+
+When creating or opening a notebook, type `~/Notes` to use a folder under your home directory. You can also use environment variables in the forms `%VAR%`, `$VAR`, or `${VAR}` (for example, `%USERPROFILE%\Notes` on Windows). VNote expands the path once and saves the result. If a variable is unset or empty, enter the full path instead.
+
+This also works for the local destination of a [remote notebook](notebook-sync.md#open-an-existing-notebook-from-a-remote) and for VNote 3 migration. If a folder name literally contains `$HOME` or `%VAR%`, use the system folder picker and leave the selected path unchanged. VNote treats picker paths literally. See the [4.18.0 release notes](https://github.com/vnotex/vnote/releases/tag/v4.18.0).
+
 ### Which type should I use?
 
 Prefer a **bundled notebook**. If you already have a folder of notes, create a bundled notebook and [import](importing-migrating.md) that folder into it — ordinary notes stay plain files, and you gain the full feature set, including optional encryption.
@@ -93,7 +99,11 @@ When a name is too long for the panel, the tree scrolls horizontally rather than
 
 ## Notes
 
-Select a notebook or folder and choose **New Note** to create one. Name it with a `.md` suffix for Markdown. VNote proposes a default name that is not already taken, and remembers the [template](../editing/templates.md) you last used for that file type. From the note's context menu you can rename, move (cut and paste between folders), copy, delete, and export notes, as well as reveal the underlying file with **Open Location** (or **Copy Path**). **Open as Detached** opens the note in its own top-level window — see [Editor Basics](../editing/editor-basics.md#detached-windows).
+Select a notebook or folder and choose **New Note**. Under **Type**, choose **Markdown** (`.md`) or [**Rich Text**](../editing/rich-text.md) (`.vhtml`) to write with visual formatting. Rich Text notes do not support [note-body encryption](encrypted-notes.md). VNote proposes an unused name and remembers the [template](../editing/templates.md) you last used for that file type.
+
+To browse several notes, select one in the notebook explorer or file list and press `Shift+Enter`. The note opens, but the keyboard focus stays in the list so you can move to the next note with the arrow keys. To keep a note open while browsing, right-click its tab and choose **Pin Tab**. VNote will not reuse that tab for another note or close it in bulk. Choose **Unpin Tab** to restore normal behavior. See the [4.19.0 release notes](https://github.com/vnotex/vnote/releases/tag/v4.19.0).
+
+From the note's context menu you can rename, move (cut and paste between folders), copy, delete, and export notes, as well as reveal the underlying file with **Open Location** (or **Copy Path**). **Open as Detached** opens the note in its own top-level window — see [Editor Basics](../editing/editor-basics.md#detached-windows).
 
 ### Attachments
 

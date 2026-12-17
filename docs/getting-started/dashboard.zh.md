@@ -51,7 +51,9 @@ VNote 的窗口分为三部分：两侧的停靠部件、中间的内容区，�
 
 ### TODOs 便签 { #todos-sticker }
 
-**TODOs** 便签管理实际 `.todo` 文件中的待办事项，与 [TODO 规划器](../productivity/todo-planner.md)共用数据，不属于执行程序的[任务](../productivity/tasks.md)系统。仅含图标的**设置（Settings）**操作可选择已有 TODO 文件；VNote 会在会话设置中记住此关联文件。若配置的 TODO 文件缺失，VNote 可在可写位置创建它，不会覆盖已有内容。若提示笔记本不可用、位置只读或存在未保存的草稿，请按提示处理，不要直接替换文件。
+**TODOs** 便签管理实际 `.todo` 文件中的待办事项，与 [TODO 规划器](../productivity/todo-planner.md)共用数据，不属于执行程序的[任务](../productivity/tasks.md)系统。若尚未配置文件，请留意**待办事项**通知：VNote 找到并读取默认文件 `My TODOs.todo` 后，会在通知中显示完整路径，并将其记入会话设置。若想使用其他已有的 TODO 文件，请点击便签上的**设置（Settings）**图标。
+
+若配置的 TODO 文件缺失，VNote 可在可写位置创建它，不会覆盖已有内容。若提示笔记本不可用、位置只读或存在未保存的草稿，请按提示处理，不要直接替换文件。
 
 - 在视图选择器中选择实际列表、**我的一天（My Day）**、**重要（Important）**或**计划（Planned）**。
 - 在**添加任务（Add Task）**中输入内容并按 `Enter`。必要时会弹出对话框，要求选择目标列表；从**计划**添加时还需选择截止日期。
@@ -59,7 +61,7 @@ VNote 的窗口分为三部分：两侧的停靠部件、中间的内容区，�
 - 直接使用任务行上的圆形完成控件、重要性星标和“我的一天”太阳图标。展开或折叠**已完成（Completed）**区域以查看已完成的任务。
 - 双击任务，或选中后按 `Enter`，即可在规划器中打开它。仅选择任务行或切换行内控件时仍停留在仪表盘。仅含图标的**编辑（Edit）**操作可打开关联文件，进行更完整的编辑。
 
-这些控件在仪表盘锁定、供正常使用时可用。“我的一天”与截止日期的区别参见[规划视图](../productivity/todo-planner.md#planning-views)。来源：[4.15.0](https://github.com/vnotex/vnote/releases/tag/v4.15.0)、[4.15.1](https://github.com/vnotex/vnote/releases/tag/v4.15.1) 及 [4.17.1 便签实现](https://github.com/vnotex/vnote/blob/v4.17.1/src/widgets/dashboard/todosticker.cpp)。
+这些控件在仪表盘锁定、供正常使用时可用。“我的一天”与截止日期的区别参见[规划视图](../productivity/todo-planner.md#planning-views)。来源：[4.15.0](https://github.com/vnotex/vnote/releases/tag/v4.15.0)、[4.15.1](https://github.com/vnotex/vnote/releases/tag/v4.15.1)、[便签控件](https://github.com/vnotex/vnote/blob/v4.19.0/src/widgets/dashboard/todosticker.cpp)及[默认文件通知](https://github.com/vnotex/vnote/blob/v4.19.0/src/controllers/todostickercontroller.cpp)。
 
 ## 通知
 

@@ -133,6 +133,8 @@ VNote 从应用数据文件夹和当前捆绑笔记本加载任务：
 
 **缓冲区：**`buffer`、`bufferNotebookFolder`、`bufferRelativePath`、`bufferName`、`bufferBaseName`、`bufferDir`、`bufferExt`、`selectedText`。
 
+**光标位置：**若外部编辑器接受 `文件:行:列` 格式，可在其 `process` 任务中使用 `"args": ["--goto", "${buffer}:${lineNumber}:${columnNumber}"]` 传入当前文件与位置。行号和列号均从 1 开始，列号按 UTF-16 代码单元计数，而非屏幕显示宽度。若视图仅提供顶部可见行，VNote 会使用该行和第 1 列。若无法获取位置，两个变量都展开为空字符串。请使用这些[任务变量](https://github.com/vnotex/vnote/blob/v4.19.0/src/core/services/taskvariablemgr.cpp)，而非文件关联中的编号占位符。参见 [VNote 获取位置的方式](https://github.com/vnotex/vnote/blob/v4.19.0/src/widgets/viewwindow2.cpp)。
+
 **任务/路径：**`cwd`、`taskFile`、`taskDir`、`exeFile`、`pathSeparator`、`notebookTaskFolder`、`taskFolder`、`themeFolder`。
 
 **特殊：**
@@ -210,4 +212,4 @@ v4.12 中可用的输入类型为 `promptString`。虽然能解析 `pickString`�
 
 这里的工作目录会展开 VNote 变量，而 `LC_ALL` 是字面环境变量值。`--` 将 Git 选项与文件路径分开。此任务不会提交或修改文件。
 
-内置的 [Git 任务](https://github.com/vnotex/vnote/blob/v4.14.4/src/data/extra/tasks/git/git.json)也是一个参考：提交命令是静态的，提示输入的提交信息通过 `args` 传递，Windows 则使用单独的静态 PowerShell 命令。
+内置的 [Git 任务](https://github.com/vnotex/vnote/blob/v4.19.0/src/data/extra/tasks/git/git.json)也是一个参考：提交命令是静态的，提示输入的提交信息通过 `args` 传递，Windows 则使用单独的静态 PowerShell 命令。

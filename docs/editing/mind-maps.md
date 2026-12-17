@@ -27,13 +27,22 @@ The native editor includes node formatting, links, images, Find, an outline, and
 - Add child and sibling nodes, or create an **independent tree** on the empty canvas. Use the **Layout** menu to change the arrangement; VNote remembers the default layout for new maps.
 - Reorder branches in the **Outline** panel or toolbar outline popup as well as on the canvas; hierarchy and Undo history are preserved.
 - Duplicate an entire branch, or use node **Copy** and **Paste** to reuse it. Pasted nodes receive fresh IDs while retaining properties and internal links, and the operation can be undone in one step.
+- To reuse a branch in a text note, right-click its top node and choose **Copy Tree as Markdown**, even in a read-only map. Paste into Markdown to get that topic as a heading and its descendants as subheadings, with tags, notes, and references between nodes in the branch. Other branches and cross-links to them are omitted. Literal text such as `*plain*` stays literal when rendered ([4.19.0](https://github.com/vnotex/vnote/releases/tag/v4.19.0)).
 - Right-click a node for **Expand All** or **Collapse All** to show or hide its descendants recursively, including in read-only maps. Hover over a branch to reveal its expand/collapse control.
 - Double-click a topic or blank node space to edit it, including an empty topic. Images and expand/collapse controls keep their own actions.
 - Use `Ctrl+H`, `Ctrl+J`, `Ctrl+K`, and `Ctrl+L` for directional node navigation. **Shortcuts Help** is available from both node and empty-canvas context menus. In node properties, `Alt+M` opens **Image** and `Alt+I` opens **Icons**.
 
 ### Images, links, icons, and tags
 
-Insert images or hyperlinks through the toolbar, node context menu, the **Insert Link** button on the node properties URL row ([4.17.0](https://github.com/vnotex/vnote/releases/tag/v4.17.0)), clipboard, or drag-and-drop; insert link/image tooltips also show shortcut hints. Adding a link preserves the existing topic text, and inserting a batch is one undoable operation. Node context menus also provide icon and tag inputs and **Copy Link** for a node URL. Since [4.17.0](https://github.com/vnotex/vnote/releases/tag/v4.17.0), mind-map note links participate in metadata-backed tracking and [Links Graph](editor-basics.md#links-graph) previews alongside Markdown, Typst, and TODO notes.
+Insert images or hyperlinks through the toolbar, node context menu, the [Insert Link](editor-basics.md#insert-link) button on the node properties URL row, clipboard, or drag-and-drop. Adding a link preserves the existing topic text, and inserting a batch is one undoable operation. Since [4.17.0](https://github.com/vnotex/vnote/releases/tag/v4.17.0), mind-map note links participate in metadata-backed tracking and [Links Graph](editor-basics.md#links-graph) previews.
+
+Hover over the image or link button for its shortcut. To add icons, right-click the node and choose **Add Icons**.
+
+To link **to a node**, right-click the node itself and choose **Copy Link**. The address ends in `#nodeid`, for example `plan.mmm#n-1`. Following it reveals collapsed ancestors and centers the node. Within the same map, `#n-1` alone works. Right-clicking a node's **URL** and choosing **Copy Link** instead copies the destination attached to the node ([4.18.0](https://github.com/vnotex/vnote/releases/tag/v4.18.0)).
+
+To reuse a tag, select a node and use **Node Properties** or right-click it and choose **Add Tags**. Type part of a tag, or press `Down` in an empty entry to browse tags from other nodes in this map, including folded and independent trees. Click a suggestion or use the arrow keys and `Enter` to complete the tag at the cursor. You can also type new tags, separated by commas. See [tag suggestions](https://github.com/vnotex/m3/commit/89986ab34385eef95c708de320d3b665e52dd465).
+
+With a node selected, use `Ctrl+Shift+C` for the text color palette or `Ctrl+Shift+B` for the fill color palette. These [shortcuts](../customization/keyboard-shortcuts.md) are shared with [Rich Text](rich-text.md), where the second opens the background color palette.
 
 Right-click a node image to view it in a zoomable overlay, copy the image or its source address, or resize it with Undo support. See [Images & Image Host](images-and-image-host.md#viewing-images).
 
@@ -76,7 +85,7 @@ Choose **Print** from the toolbar's three-dot **Menu** to fit the current canvas
 
 Choose **Mind Map** on a document's view toolbar, or press `Ctrl+G, F` (VNote 4.14.4), to open a source-bound visual preview of its outline. The shortcut is configurable as `editor.core.shortcuts.MindMap`. This does not create an `.mmm` note or convert the document. A sole leading level-one heading becomes the central topic; branches use automatic colors, and the preview focuses on the current heading. Click a mapped node to navigate to its source heading while keeping the preview open and focused.
 
-Since VNote 4.14.1, writable Markdown and safely mapped Typst outlines support basic source editing through this preview:
+Use the map to edit writable Markdown and safely mapped Typst outlines (since 4.14.1), as well as [Rich Text](rich-text.md) outlines ([4.19.0](https://github.com/vnotex/vnote/commit/d6565d5)). For Rich Text, work with headings in the main document body, not headings inside table cells.
 
 - Rename a topic to edit its source heading, add child or sibling headings, or move sections. Moves require confirmation and retain section content and hierarchy.
 - Accepted edits apply directly to the source and follow its **Auto Save**, **Backup File**, or **None** policy. The preview is not a separate saved copy; closing it does not discard edits already applied to the source.
@@ -84,8 +93,6 @@ Since VNote 4.14.1, writable Markdown and safely mapped Typst outlines support b
 - Read-only sources, PDF outlines, and headings without safe source mappings remain navigation-only. Generated maps are limited to basic topic and structure edits, not the full free-form features of standalone maps.
 - After editing the source independently, reopen the preview to rebuild its mappings before further navigation or edits.
 
-The **Outline** panel and popup also support reordering ordinary mind-map branches and safely mapped Typst sections, preserving content and undo history. Choose a standalone mind map for a freely arranged visual note; choose a Markdown or Typst note with an outline preview when the text document should remain the source of truth.
-
-
+The **Outline** panel and popup also let you reorder ordinary mind-map branches and mapped sections in Markdown, Typst, and Rich Text. Choose a standalone map for a freely arranged visual note; use an outline map to keep the document itself as the source of truth.
 
 See the official [4.13.0](https://github.com/vnotex/vnote/releases/tag/v4.13.0), [4.14.1](https://github.com/vnotex/vnote/releases/tag/v4.14.1), and [4.14.4](https://github.com/vnotex/vnote/releases/tag/v4.14.4) release notes for these additions.

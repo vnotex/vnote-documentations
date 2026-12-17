@@ -16,6 +16,10 @@ VNote 的大部分行为都可以调整，既可以通过**设置**标签页，�
 - **系统启动时启动 VNote（Start VNote on system startup）**仅在 Windows 上提供。启用后，当前 VNote 可执行文件会在你登录 Windows 账户时自动启动。如果无法更新当前用户的启动项，保存设置时会报告错误。
 - **允许 Ctrl+Alt 快捷键（Allow Ctrl+Alt shortcuts）**默认开启。如果某些键盘布局的 `AltGr` 键发生冲突，可以关闭此项并重启 VNote。它会停用包含 `Ctrl+Alt` 的已配置快捷键（包括全局热键），但不会删除你的自定义绑定。
 
+## 键盘快捷键 { #keyboard-shortcuts }
+
+在**设置 → 快捷键**中，按操作、按键序列或范围筛选。双击操作即可录入快捷键并检查冲突，也可以选中操作后点击**清空**或**恢复默认值**。点击**应用**并重启 VNote 后生效。组合序列、全局热键和思维导图备用快捷键的用法见[自定义快捷键](keyboard-shortcuts.md#customizing-a-shortcut)。
+
 ## 共享输入模式 { #shared-input-mode }
 
 通过**设置 → 编辑器 → 输入模式（Input Mode）→ 输入模式（Input mode）**选择 **Normal**、**Vi** 或 **VSCode**（默认）。同一页面还提供 **Vi 输入模式（Vi Input Mode）→ Ctrl+C/X 复制/剪切（Ctrl+C/X to copy/cut）**。从 4.15.1 起，输入模式设置统一到此处，不再位于文本编辑器设置中；文本与 Markdown 编辑器的已有选择会保留。参见 [Vi 模式](../editing/vi-mode.md)、[该版本的设置页面](https://github.com/vnotex/vnote/blob/v4.15.2/src/widgets/dialogs/settings/inputmodepage.cpp)及[偏好迁移实现](https://github.com/vnotex/vnote/blob/v4.15.2/src/core/configmgr2.cpp)。
@@ -23,9 +27,13 @@ VNote 的大部分行为都可以调整，既可以通过**设置**标签页，�
 ## 标签页与预览 { #tabs-and-previews }
 
 - **设置 → 笔记管理 → 默认打开模式（Default open mode）**可选择**编辑（Edit）**（默认）或**阅读（Read）**。从低于 4.15.1 的版本升级时，之前的打开模式会一次性重置为编辑；之后保存的阅读偏好仍会得到保留。参见[打开模式与升级行为](../editing/editor-basics.md#edit-mode-and-read-mode)。
-- **设置 → 笔记管理 → 总是在新标签页中打开笔记（Always open notes in new tabs）**控制普通笔记的打开方式。关闭后会复用当前标签页；激活笔记时按住 `Ctrl` 可请求新标签页。替换前仍会询问如何处理未保存的修改。参见[编辑器基础](../editing/editor-basics.md#tabs-splits-and-navigation)。
+- **设置 → 笔记管理 → 总是在新标签页中打开笔记（Always open notes in new tabs）**控制普通笔记的打开方式。关闭后会复用当前标签页；激活笔记时按住 `Ctrl` 可请求新标签页。替换前仍会询问如何处理未保存的修改。若要保留某个标签页，右键点击它并选择**固定标签页**。已固定的标签页不会被复用，批量关闭时也会跳过。参见[标签页、分屏与导航](../editing/editor-basics.md#tabs-splits-and-navigation)。
 - **设置 → 编辑器 → 在浮层中预览链接（Preview links in an overlay）**会在源笔记上方打开受支持的本地文件链接。对于 Markdown 链接，目标必须可解析到已打开的笔记本；笔记本外的文件可能改由系统应用打开。链接右键菜单的**打开链接（Open Link）**可绕过浮层，并始终在新标签页中打开，不受普通新标签页偏好影响。参见[链接预览](../editing/editor-basics.md#link-previews)。
 - **设置 → Markdown 编辑器 → 阅读 → 卸载不活跃网页视图的等待时间（Unload inactive web view after）**会在标签页隐藏指定分钟数后释放 Markdown 网页视图，默认 **5** 分钟。范围为 **0–1440 min**，**0** 显示为**从不（Never）**。返回标签页时会从当前 Markdown 重建预览，不丢失未保存的文本或撤销历史。
+
+## 富文本编辑 { #rich-text-editing }
+
+在**设置 → 编辑器 → 富文本编辑器（Rich Text Editor）**中，可以调整行距、让宽图适应编辑器宽度或设置图片最大宽度，还可以让代码块中的长行自动换行。编辑 `.vhtml` 笔记的方法见[富文本](../editing/rich-text.md)。
 
 ## Markdown 编辑体验 { #markdown-editing-experience }
 

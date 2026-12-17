@@ -6,7 +6,7 @@ This guide compares every v3 default alias with v4 and shows how to add the miss
 
 ## What changed between v3 and v4
 
-- **Configuration key** — v3 stored aliases under `core.united_entry.alias` (`src/data/core/vnotex.json` in [v3.18.1](https://github.com/vnotex/vnote/blob/v3.18.1/src/data/core/vnotex.json)); v4 uses `core.unitedEntry.alias` ([v4.15.2 `coreconfig.cpp`](https://github.com/vnotex/vnote/blob/v4.15.2/src/core/coreconfig.cpp)).
+- **Configuration key** — v3 stored aliases under `core.united_entry.alias` (`src/data/core/vnotex.json` in [v3.18.1](https://github.com/vnotex/vnote/blob/v3.18.1/src/data/core/vnotex.json)); v4 uses `core.unitedEntry.alias` ([v4.19.0 defaults](https://github.com/vnotex/vnote/blob/v4.19.0/src/core/coreconfig.cpp)).
 - **`>` prefix at input time** — in v4, you type `>` before commands and aliases (for example `>g keyword`), while plain text without `>` searches filenames across all open notebooks. In JSON, **omit `>`** from both `"name"` and `"value"` ([`unitedentryalias.cpp`](https://github.com/vnotex/vnote/blob/v4.15.2/src/unitedentry/unitedentryalias.cpp)).
 - **Removed `--target` option** — v3 `find` accepted `--target file`, `--target folder`, and `--target notebook`. In v4, `>find` no longer supports `--target`; file-name searches match files only (`includeFolders = false` in [`findunitedentry.cpp`](https://github.com/vnotex/vnote/blob/v4.15.2/src/unitedentry/findunitedentry.cpp)), and notebook-name search is not available through `>find`.
 - **Reassigned letters** — `f`, `t`, and `g` exist in both v3 and v4 defaults, but mean completely different searches in v4 (`>f` is file names in the current folder instead of folder content, `>t` is notebook tag instead of buffer name, `>g` is notebook content instead of buffer content).
@@ -24,7 +24,7 @@ The table below maps all 12 default aliases from VNote v3.18.1 to their status i
 | `e` | Folders & files by name in current notebook | `>n` | Partial equivalent (files only; folders not matched) | `find --scope notebook --object name` |
 | `d` | Files by content in current notebook | `>g` | Moved to `>g` | `find --scope notebook --object content` |
 | `c` | Files by tag in current notebook | `>t` | Moved to `>t` | `find --scope notebook --object tag` |
-| `r` | Folders & files by name in current folder | `>f` | Partial equivalent (files only; folders not matched) | `find --scope folder --object name` |
+| `r` | Folders & files by name in current folder | `>f` | Files only; press **Space** after `>f` to list them without a keyword | `find --scope folder --object name` |
 | `f` | Files by content in current folder | None | **Missing default** (`>f` now searches file names in the current folder) | `find --scope folder --object content` |
 | `v` | Files by tag in current folder | None | **Missing default** | `find --scope folder --object tag` |
 | `t` | Files by name in open buffers | None | **Missing default** (`>t` now searches notebook by tag) | `find --scope buffer --object name` |
@@ -44,6 +44,12 @@ In short, three supported scope/object combinations from v3 no longer have a def
 - **Keep alias names unique** — do not define two aliases with the same `name`, and do not reuse a built-in command name (`find`, `help`, `history`, `windows`, `task`).
 - **Omit `>` in JSON** — write `"name": "F"` and `"value": "find --scope folder --object content"`, then invoke it as `>F keyword`.
 - **Restart VNote** after saving `vnotex.json` so the updated aliases are loaded. Open United Entry (`Ctrl+G, G`) with empty input or type `>help` to verify your list.
+
+### Listing candidates before typing a keyword
+
+In [4.19.0](https://github.com/vnotex/vnote/releases/tag/v4.19.0), type `>f` and press **Space** to list files in the current folder, then type to filter by name. The `f` alias is the only default with `"list_all": true`. Set this field on other `find` aliases for `name`, `path`, or `tag` to get the same behavior. Content searches still need a keyword.
+
+When upgrading from 4.18.0 or an earlier stable release, [VNote fills in missing `list_all` fields](https://github.com/vnotex/vnote/blob/v4.19.0/src/core/mainconfig.cpp) only where both the case-sensitive alias name and command match a default. It preserves explicit values, including `false`, and leaves custom commands alone. If you copy a list by hand, include `"list_all": true` wherever you want this behavior; an omitted field defaults to `false`.
 
 ## Option 1: Keep v4 defaults and add the 3 missing aliases
 
@@ -86,7 +92,8 @@ Choose **Settings → Settings** and click **Edit JSON** on the Settings toolbar
             {
                 "name": "f",
                 "description": "Search for files by name in current folder",
-                "value": "find --scope folder --object name"
+                "value": "find --scope folder --object name",
+                "list_all": true
             },
             {
                 "name": "F",
@@ -119,7 +126,7 @@ You can pick any unused letter or short word (such as `fc`, `ft`, `bn`) instead 
 
 If you prefer v3's left-hand QWERTY column layout (`q/a/z` all notebooks, `e/d/c` current notebook, `r/f/v` current folder, `t/g` buffers), you can define those 11 aliases in `vnotex.json`. This restores the keyboard layout for all supported v4 searches, with two v4 differences to keep in mind: `q`, `e`, and `r` match files only (not folders), and v3's `w` (search notebooks by name) is omitted because `--target notebook` no longer exists.
 
-Because `f`, `t`, and `g` are reused here with their v3 meanings, this list replaces the v4 default set. Merge this `unitedEntry` block into the existing `"core"` object of your `vnotex.json`:
+Because `f`, `t`, and `g` are reused here with their v3 meanings, this list replaces the v4 default set. In this layout, type `>r` and press **Space** to list current-folder files; `>f keyword` searches their contents. Merge this `unitedEntry` block into the existing `"core"` object of your `vnotex.json`:
 
 ```json
 "core": {
@@ -158,7 +165,8 @@ Because `f`, `t`, and `g` are reused here with their v3 meanings, this list repl
             {
                 "name": "r",
                 "description": "Search for files by name in current folder",
-                "value": "find --scope folder --object name"
+                "value": "find --scope folder --object name",
+                "list_all": true
             },
             {
                 "name": "f",

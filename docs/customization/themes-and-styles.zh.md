@@ -44,7 +44,7 @@ VNote 4.14.4 中，除 **Native** 外的内置主题使用更小的树形缩进�
 
 - `palette.json`——主题的调色板；定义在整个主题中复用的颜色。
 - `interface.qss`——一份 [Qt 样式表](http://doc.qt.io/qt-5/stylesheet-reference.html)，为每个控件设置样式；它使用 `palette.json` 中的颜色。
-- `text-editor.theme`——文本编辑器（以及 Markdown 编辑器）的主题。
+- `text-editor.theme`——文本、Markdown 和[富文本](../editing/rich-text.md)编辑器的样式。富文本样式可参考 [Pure 主题](https://github.com/vnotex/vnote/blob/v4.19.0/src/data/extra/themes/pure/text-editor.theme)中 `richtext-styles` 下的 `CodeBlock`、`InlineCode`、`Blockquote` 和 `Link`。
 - `web.css`——Markdown**阅读模式**的样式表。
 - 自 4.16.0 起，阅读模式和独立导出中的代码块语法高亮改用基于主题的原生 **KSyntax** 配色，取代了旧版的 Prism `highlight.css`。
 - `icons/`——可选的自定义图标文件夹。
@@ -120,7 +120,7 @@ vnotex--NotebookExplorer2 QListView { font-size: 12pt; }
 
 ## 自定义图标
 
-把图标文件放进主题的 `icons` 文件夹即可覆盖 VNote 的图标。图标文件名的完整列表参见 [VNote 4.17.1 源码中的 icons](https://github.com/vnotex/vnote/tree/v4.17.1/src/data/core/icons)。节点浏览器现使用基于上游 Tabler 图标的不同内置[文件类型图标](../managing-notes/file-types.md)。
+把图标文件放进主题的 `icons` 文件夹即可覆盖 VNote 的图标。图标文件名的完整列表参见 [VNote 4.19.0 源码中的 icons](https://github.com/vnotex/vnote/tree/v4.19.0/src/data/core/icons)。节点浏览器现使用基于上游 Tabler 图标的不同内置[文件类型图标](../managing-notes/file-types.md)。
 
 一个典型的主题目录：
 
@@ -146,7 +146,7 @@ vnotex--NotebookExplorer2 QListView { font-size: 12pt; }
 
 **Pure** 主题会在 `QTreeView` 控件（例如笔记本节点浏览器）中同时显示展开/折叠箭头与树形分支连接线。其他内置主题默认在 `QTreeView::branch` 上设置了 `border-image: none;`。要在其他主题中启用分支连接线（请先按[添加主题](#add-a-theme)的步骤将其复制到用户配置目录下的 `themes` 文件夹）：
 
-1. **复制三个分支 SVG 文件**：从 [Pure 主题](https://github.com/vnotex/vnote/tree/v4.17.1/src/data/extra/themes/pure)中将以下三个文件复制到目标主题文件夹的**根目录**（与 `interface.qss` 同级，不要放进 `icons/`）：
+1. **复制三个分支 SVG 文件**：从 [Pure 主题](https://github.com/vnotex/vnote/tree/v4.19.0/src/data/extra/themes/pure)中将以下三个文件复制到目标主题文件夹的**根目录**（与 `interface.qss` 同级，不要放进 `icons/`）：
    - `branch_line.svg`——用于下方仍有同级节点的祖先缩进列的竖向延续线（`|`）。
    - `branch_more.svg`——用于下方仍有同级节点的条目的 T 形连接线（`|-`）。
    - `branch_end.svg`——用于同级中最后一个子项的 L 形拐角线（`|_`）。

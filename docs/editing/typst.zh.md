@@ -37,7 +37,11 @@ Windows 上的 VNote 4.12，英文界面，使用上方的合成示例。
 
 ## PDF 导航 { #navigate-the-pdf }
 
-**大纲（Outline）**列出编译后的标题。选择标题会跳转至其位置，不会选中标题文字。当 PDF 窗格可见且已编译出页面时，可以使用翻页控件：
+**大纲（Outline）**列出编译后的标题。在**编辑模式**中点击标题会跳转至源码位置，不会选中标题文字。在**阅读模式**中点击则会直接跳转至编译后的 PDF 中对应的标题，无需切换模式。
+
+要链接到某个章节，待编译完成后，右键点击当前文件源码中的标题，选择**复制链接（Copy Link）**。地址包含文件路径和根据标题文字生成的 `#slug` 锚点。以上文示例为例，在同一笔记内使用 `#energy`；若文件名为 `notes.typst`，从其他笔记引用时可用 `notes.typst#energy`。也可以在[插入链接](editor-basics.md#insert-link)中选择标题，无需猜测锚点。跳转会等待编译后的标题就绪；只要源码未变，即使编译器重启也能继续跳转。参见 [4.18.0](https://github.com/vnotex/vnote/releases/tag/v4.18.0) 和 [4.19.0](https://github.com/vnotex/vnote/releases/tag/v4.19.0)。
+
+当 PDF 窗格可见且已编译出页面时，可以使用翻页控件：
 
 - **上一页（Previous Page）**、**页码（Page）**和**下一页（Next Page）**用于浏览编译后的文档；可在**页码**中输入页数。
 - 使用缩放控件选择比例或适应页面/宽度。PDF 右键菜单也提供 **Fit width** 和 **Fit page**，以及 **Copy**、**Select page text** 和 **Clear selection**。
@@ -65,7 +69,7 @@ Windows 上的 VNote 4.12，英文界面，使用上方的合成示例。
 
 ## 插入图片、链接与文件 { #insert-images-links-and-files }
 
-使用工具栏的**插入图片（Insert Image）**和[智能**插入链接（Insert Link）**](editor-basics.md#insert-link)，或向源码编辑器粘贴/拖放资源。根据内容，可选项包括**插入为图片（Insert As Image）**、**插入为相对图片链接（Insert As Relative Image Link）**、**插入为链接（Insert As Link）**、**插入为相对链接（Insert As Relative Link）**、**添加附件并插入链接（Attach And Insert Link）**、**插入为文本（Insert As Text）**和**插入文件内容（Insert File Content）**。文件内容插入要求本地纯文本文件；仅在笔记能够存储附件时提供附件插入。**粘贴为纯文本（Paste as Plain Text）**可以绕过资源插入选项。自 [4.17.0](https://github.com/vnotex/vnote/releases/tag/v4.17.0) 起，Typst 笔记链接同样支持基于元数据的链接跟踪与[关系图](editor-basics.md#links-graph)预览。
+使用工具栏的**插入图片（Insert Image）**和[智能**插入链接（Insert Link）**](editor-basics.md#insert-link)，或向源码编辑器粘贴/拖放资源。根据内容，可选项包括**插入为图片（Insert As Image）**、**插入为相对图片链接（Insert As Relative Image Link）**、**插入为链接（Insert As Link）**、**插入为相对链接（Insert As Relative Link）**、**添加附件并插入链接（Attach And Insert Link）**、**插入为文本（Insert As Text）**和**插入文件内容（Insert File Content）**。文件内容插入要求本地纯文本文件；仅在笔记能够存储附件时提供附件插入。**粘贴为纯文本（Paste as Plain Text）**可以绕过资源插入选项。自 [4.17.0](https://github.com/vnotex/vnote/releases/tag/v4.17.0) 起，Typst 笔记链接同样支持基于元数据的链接跟踪与[链接关系图](editor-basics.md#links-graph)预览。
 
 源码、原位预览和 PDF 中的图片右键操作可查看或复制图片，在地址可用时复制地址，并在能够安全编辑源码时调整尺寸。图片浮层支持缩放和平移，参见[图片与图床](images-and-image-host.md)。
 

@@ -1,15 +1,15 @@
 # TODO 规划器
 
-原生 **TODO 规划器**将 `.todo` 笔记呈现为待办清单，提供每日规划、截止日期、报告导出、Markdown 备注和检查步骤。它在 [4.15.0](https://github.com/vnotex/vnote/releases/tag/v4.15.0) 中引入，并持续扩展至 [4.17.0](https://github.com/vnotex/vnote/releases/tag/v4.17.0)；它与基于 JSON、用于运行程序和脚本的[任务](tasks.md)系统相互独立。
+原生 **TODO 规划器**将 `.todo` 笔记呈现为待办清单，提供每日规划、截止日期、报告导出、Markdown 备注和检查步骤。它在 [4.15.0](https://github.com/vnotex/vnote/releases/tag/v4.15.0) 中引入，与基于 JSON、用于运行程序和脚本的[任务](tasks.md)系统相互独立。
 
 ## 创建或打开规划器 { #create-or-open }
 
 1. 选择笔记本中的文件夹，执行**新建笔记**。
 2. 将**类型**设为 **TODO**，为笔记命名并创建。笔记使用 `.todo` 扩展名。
 3. 从笔记本树中打开笔记。已有 `.todo` 文件也会在原生规划器中打开。
-4. 选择**新建列表（New List）**，输入名称并选择分组，或选择**无分组（No group）**以创建顶层列表。选中列表，在**添加任务（Add a task）**中输入内容并按 `Enter`（[4.17.0](https://github.com/vnotex/vnote/releases/tag/v4.17.0) 移除了多余的添加按钮；向单行输入框粘贴多行文本时会将换行符替换为空格）。
+4. 选择**任务（Tasks）**即可使用默认列表，也可以选择**新建列表（New List）**，输入名称并选择分组，或选择**无分组（No group）**以创建顶层列表。在所选列表的**添加任务（Add a task）**中输入内容并按 `Enter`。向此输入框粘贴多行文本时，换行符会替换为空格。
 
-规划器提供**仅显示任务的全宽界面**，而非 Markdown 源码与预览的分栏界面。顶部精简工具栏提供**附件（Attachments）**和**关系图（Links Graph）**按钮（[4.17.0](https://github.com/vnotex/vnote/releases/tag/v4.17.0)）。底层文件基于 Markdown，但日常操作通过规划器控件完成。修改会自动保存，且**独立于全局保存策略**。TODO 笔记要求使用未加密文件，参见[文件类型](../managing-notes/file-types.md)。
+规划器提供**仅显示任务的全宽界面**，而非 Markdown 源码与预览的分栏界面。顶部精简工具栏提供**附件（Attachments）**和[**链接关系图（Links Graph）**](../editing/editor-basics.md#links-graph)按钮（[4.17.0](https://github.com/vnotex/vnote/releases/tag/v4.17.0)）。底层文件基于 Markdown，但日常操作通过规划器控件完成。修改会自动保存，且**独立于全局保存策略**。TODO 笔记要求使用未加密文件，参见[文件类型](../managing-notes/file-types.md)。
 
 若想从主页快速访问，可使用[仪表盘 TODOs 便签](../getting-started/dashboard.md#todos-sticker)，在便签的**设置**中选择同一个文件。
 
@@ -17,11 +17,14 @@
 
 用列表划分工作、家庭等领域或项目，用分组汇集相关列表。**新建列表**旁的**新建分组（New group）**图标可创建分组。单击分组标题即可展开或折叠。属于 **Default（默认）**的列表直接显示在顶层，不会放在 Default 标题下面；自定义分组排列在这些未分组列表之前。
 
+内置的**任务**入口只显示默认列表。首次向其中添加或移入任务时，若列表不存在，VNote 会自动创建。你自行命名为“任务”的列表仍然独立。无论使用哪种界面语言，VNote 在 `.todo` 文件中自动生成的默认分组和列表标题分别为 `Default` 和 `Tasks`。切换语言只会改变界面显示的名称，不会改写这些标题。
+
 - **重命名列表：**编辑任务区上方的标题，或使用列表菜单中的**重命名（Rename）**。编辑结束时会提交名称；切换列表或保存时，会保留尚未提交的名称。
 - **补充说明：**打开**更多（More）→ 编辑描述（Edit Description）**。描述显示在列表标题下方。
 - **选择图标：**点击列表标题旁的图标。在选择器中搜索表情名称或粘贴表情，再选择所需表情；**移除图标（Remove icon）**可清除列表图标。
 - **重新组织：**拖动列表可调整顺序或移入分组；拖动分组标题可调整分组顺序。列表菜单还提供**移动列表到分组（Move List To Group）**，已分组列表还可用**从分组中移除（Remove from Group）**。分组始终排列在未分组列表之前。
-- **复用列表：**在列表菜单中选择**复制（Duplicate）**。
+- **复用列表：**在列表菜单中选择**复制副本（Duplicate）**。
+- **将列表复制为纯文本：**右键点击列表，选择**复制（Copy）**。剪贴板内容包含完成标记、缩进显示的纯文本备注和检查步骤，去掉了备注中的 Markdown 格式。即使**已完成**区域已折叠，也会包含已完成的任务。若只想复制当前搜索结果或智能视图，请在相应视图中选择**更多 → 复制**。
 - **管理分组：**右键点击分组标题，可使用**重命名（Rename）**、**新建列表（New List）**或**取消列表分组（Ungroup Lists）**。
 
 删除列表也会删除其中的任务，请先阅读确认提示。若想保留已完成的工作，请使用下文的归档操作。
@@ -35,18 +38,29 @@
 | **我的一天（My Day）** | 安排在今天的任务 | 点击任务星标旁的太阳图标，或在右键菜单中使用**添加到我的一天（Add to My Day）** / **从我的一天中移除（Remove from My Day）**。 |
 | **重要（Important）** | 标记为重要的任务 | 切换重要性星标。 |
 | **计划（Planned）** | 设置了截止日期的任务 | 在任务详情或右键菜单中设置截止日期。 |
-| **所有任务（All Tasks）** | 此文件所有列表中的任务 | 无需选择单个列表，即可查看整个规划器。 |
+| **所有任务（All Tasks）** | 此文件所有列表中的任务 | 查看整个规划器。若要添加任务，请切换到列表或其他规划视图。 |
 | **报告（Report）** | 最近 7 个日历日内带完成日期的已完成任务 | 按日期范围查看近期已完成的任务，并通过**更多（More）**菜单将任务复制或导出为 **Markdown** 或 **HTML**（[4.17.0](https://github.com/vnotex/vnote/releases/tag/v4.17.0)）。 |
 
 **“我的一天”不是截止日期。**任务可以既重要、又在下周到期，但你仍想今天就开始处理。“我的一天”归属与日期绑定：过了午夜，昨天的任务不再属于今天的“我的一天”，但不会因此被删除或标记为完成。4.15.2 会刷新任务行标签与“我的一天”操作，反映新一天的状态，包括已过期的归属。若想继续放入今天的计划，请再次添加该任务。
 
-从智能视图添加任务时，请使用目标列表选择器。从**我的一天**添加的任务会加入今天的计划；从**重要**添加的任务会标记为重要。在**计划**中，需先启用并选择截止日期，才能添加任务。
+### 添加或移动任务 { #add-or-move-a-task }
 
-要修改已有任务的日期，请打开详情，点击**添加截止日期（Add Due Date）**或当前日期。按需选择**今天（Today）**、**明天（Tomorrow）**、**下周（Next Week）**、**选择日期（Pick A Date）**或**移除截止日期（Remove Due Date）**。任务右键菜单也提供常用日期操作——包括**下周截止（Due Next Week）**（[4.17.0](https://github.com/vnotex/vnote/releases/tag/v4.17.0)）——以及**移动任务到…（Move task to...）**，用于移至同一文件中的其他列表。
+1. 在列表、**我的一天**、**重要**或**计划**中，向**添加任务**输入框输入内容。**所有任务**、**报告**及搜索结果中不显示快速添加栏。
+2. 将鼠标悬停在**选择列表（Select List）**上查看目标列表。默认目标是当前打开的列表；在智能视图中则为**任务**。点击图标可另选列表。切换列表或视图会重置目标列表，但保留草稿文字和截止日期。在同一视图中搜索再清空搜索时，三者都会保留。
+3. 按需使用**添加截止日期（Add Due Date）**（在**计划**中必填），然后在任务输入框中按 `Enter`。从**我的一天**添加的任务会加入今天的计划；从**重要**添加的任务会标记为重要。
+
+要移动已有任务，请右键点击它并选择**将任务移至…（Move Task to...）**。此菜单与**选择列表**都按侧栏顺序排列：先是**任务**，然后是各分组内的列表（包括已折叠分组中的列表），最后是未分组列表。移动菜单不显示任务当前所在的列表。
+
+要修改已有任务的日期，请打开详情，点击**添加截止日期**或当前日期。按需选择**今天（Today）**、**明天（Tomorrow）**、**下周（Next Week）**、**选择日期（Pick A Date）**或**移除截止日期（Remove Due Date）**。任务右键菜单也提供常用日期操作，包括**下周截止（Due Next Week）**（[4.17.0](https://github.com/vnotex/vnote/releases/tag/v4.17.0)）。
 
 ## 完成任务与编辑详情 { #task-details }
 
 使用任务行上的圆形控件完成或重新打开任务，使用星标修改重要性，使用太阳图标修改“我的一天”归属，无需打开详情。完成的任务会进入可折叠的**已完成（Completed）**区域；展开后可查看或重新打开。计数徽章便于了解尚未完成的工作。
+
+较长的任务标题会随任务面板宽度自动换行。右键点击任务可选择以下操作：
+
+- **复制副本（Duplicate）**在同一列表中创建独立任务，在标题后加上“（副本）”，并记录新的创建时间。副本保留原任务的完成状态、重要性、“我的一天”日期、截止日期、备注和检查步骤。若要重做已完成的任务，请将副本改为未完成。
+- **复制任务标题（Copy Task Title）**只将标题放入剪贴板。阅读模式下也可使用，标题为空时不可用。
 
 点击任务正文可打开**任务详情（Task details）**。在 4.15.2 中，再次点击已选中的任务可切换详情面板的显示与隐藏。也可选中任务后按 `Enter` 打开详情，或用面板的关闭按钮返回任务列表。
 
@@ -63,7 +77,9 @@
 
 底层规划器支持标签筛选，但任务界面没有单独的标签编辑器或标签筛选控件。请用**搜索任务**查找已有标签文字；不要认为输入井号标签就会创建任务元数据。这与通过笔记本[标签](../managing-notes/tags.md)面板为整篇笔记添加标签是不同的功能。
 
-打开**更多（More）→ 排序方式（Sort by）**，可选择**重要性（Importance）**、**截止日期（Due Date）**、**加入我的一天（Added to My Day）**、**名称（Name）**或**创建日期（Creation Date）**，并可单独勾选针对已完成任务的**按完成日期排序（Sort by Completion Date）**（[4.17.0](https://github.com/vnotex/vnote/releases/tag/v4.17.0)）。所选任务排序方式会在不同 TODO 文件及应用重启后保留。选择**手动（Manual）**可恢复文档顺序。若要拖动任务行安排顺序，请选择实际列表、清空搜索并使用**手动**模式。排序视图不能替代列表与分组的组织。**更多**菜单还提供将当前视图任务复制或导出为 Markdown 或 HTML 的操作。
+打开**更多（More）→ 排序方式（Sort by）**，可选择**重要性（Importance）**、**截止日期（Due Date）**、**加入我的一天（Added to My Day）**、**名称（Name）**或**创建日期（Creation Date）**，并可单独勾选针对已完成任务的**按完成日期排序（Sort by Completion Date）**（[4.17.0](https://github.com/vnotex/vnote/releases/tag/v4.17.0)）。所选任务排序方式会在不同 TODO 文件及应用重启后保留。选择**手动（Manual）**可恢复文档顺序。若要拖动任务行安排顺序，请选择实际列表、清空搜索并使用**手动**模式。
+
+若要按当前排序分享视图，请打开**更多**，选择**复制**以获取纯文本，或复制、导出为 **Markdown** 或 **HTML**。**复制为 Markdown** 会转义标题中的标点，让 `*紧急*` 这样的文字按原样显示，同时保留任务备注中的 Markdown 格式。
 
 ## 调整布局 { #layout }
 
@@ -87,4 +103,4 @@ TODO 编辑器不支持整页文档缩放，以保持任务布局稳定；任务
 
 ## 来源 { #sources }
 
-以上操作依据 4.17.1 标签下的实现：[规划器控件与菜单](https://github.com/vnotex/vnote/blob/v4.17.1/src/widgets/editors/todoeditor.cpp)、[任务行](https://github.com/vnotex/vnote/blob/v4.17.1/src/widgets/editors/todotaskview.cpp)、[视图、筛选与排序](https://github.com/vnotex/vnote/blob/v4.17.1/src/models/todomodels.cpp)、[自动保存与全宽视图](https://github.com/vnotex/vnote/blob/v4.17.1/src/widgets/todoviewwindow.cpp)以及[归档处理](https://github.com/vnotex/vnote/blob/v4.17.1/src/controllers/todoviewwindowcontroller.cpp)。
+以上操作依据 4.19.0 标签下的实现：[规划器控件与菜单](https://github.com/vnotex/vnote/blob/v4.19.0/src/widgets/editors/todoeditor.cpp)、[任务行](https://github.com/vnotex/vnote/blob/v4.19.0/src/widgets/editors/todotaskview.cpp)、[视图、筛选与排序](https://github.com/vnotex/vnote/blob/v4.19.0/src/models/todomodels.cpp)、[自动保存与全宽视图](https://github.com/vnotex/vnote/blob/v4.19.0/src/widgets/todoviewwindow.cpp)以及[副本、复制与归档处理](https://github.com/vnotex/vnote/blob/v4.19.0/src/controllers/todoviewwindowcontroller.cpp)。

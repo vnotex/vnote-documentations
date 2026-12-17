@@ -23,6 +23,10 @@ Markdown 编辑器特有的功能。
 
 - [文本](text.md)
 
+## 富文本
+
+- [富文本](rich-text.md)
+
 ## Typst
 
 - [Typst](typst.md)

@@ -4,9 +4,9 @@
 
 ## 激活方式
 
-默认按 `Ctrl+G, G` 激活统一入口。你可以在配置文件中修改 `"UnitedEntry": "Ctrl+G, G"`（参见[设置](../customization/settings.md)），换成你习惯的快捷键。
+默认按 `Ctrl+G, G` 激活统一入口。如需更改快捷键，在[设置 → 快捷键](../customization/keyboard-shortcuts.md#customizing-a-shortcut)中找到**统一入口**，录入新按键，应用更改并重启 VNote。
 
-输入为空时会显示可用命令。输入 `>` 后跟命令名可进入命令模式；在命令后加一个**空格**会显示该命令的详细帮助。
+输入为空时会显示可用命令。输入 `>` 和命令名或别名可筛选建议项，再按**空格键**执行。例如，输入 `>find` 后按**空格键**会显示搜索帮助，而输入 `>f` 后按**空格键**则无需输入关键词即可列出当前文件夹中的文件。
 
 **设置 → 统一入口 → 全部展开（Expand All）**控制是否自动展开结果分组。新配置默认启用，已有配置则保留已保存的选择。自 [4.14.1](https://github.com/vnotex/vnote/releases/tag/v4.14.1) 起，此偏好位于独立的统一入口设置页面。
 
@@ -14,7 +14,7 @@
 
 ## 入口命令
 
-统一入口内置了五条命令，另外还提供了几个用于常见搜索的短别名。每条命令或别名都必须加上 `>` 前缀，再与关键词组合执行查询。
+统一入口内置了五条命令，另外还提供了几个用于常见搜索的短别名。每条命令或别名都必须以 `>` 开头，用空格隔开命令或别名与参数。
 
 内置命令：
 
@@ -39,7 +39,9 @@
 | `>G`  | 在所有笔记本中按内容搜索文件     | `>find --scope all_notebook --object content` |
 | `>T`  | 在所有笔记本中按标签搜索文件     | `>find --scope all_notebook --object tag` |
 | `>b`  | 在打开的缓冲区中按内容搜索文件   | `>find --scope buffer --object content`  |
-| `>f`  | 在当前文件夹中按名称搜索文件     | `>find --scope folder --object name`     |
+| `>f`  | 列出当前文件夹中的文件或按文件名筛选 | `>find --scope folder --object name`（`list_all: true`） |
+
+默认别名中只有 `>f` [启用了 `list_all`](https://github.com/vnotex/vnote/blob/v4.19.0/src/core/coreconfig.cpp)。列表达到**设置 → 笔记管理 → 搜索最大结果数**时，VNote 会提示结果已截断。继续输入文件名可缩小结果范围。
 
 你也可以直接调用 `>find` 并使用选项进行完全控制：
 
@@ -51,7 +53,9 @@
 
 ## 添加你自己的别名 {#adding-your-own-aliases}
 
-默认别名只覆盖了 `>find` 能做的一小部分。你可以在配置文件的 `core.unitedEntry.alias` 之下定义自己的单字母（或短）别名（参见[设置](../customization/settings.md)）。请使用未占用的名称，避免覆盖 `t` 等内置别名。每个别名包含 `name`、帮助列表中的 `description` 和存放命令展开内容的 `value`。**JSON 的 `name` 和 `value` 均不要包含 `>`**：VNote 会在解析展开内容时自行添加它。实际输入 `>q example`，但配置应保存为 `"name": "q"` 和 `"value": "find --scope all_notebook --object name"`；参见[该版本的别名解析器](https://github.com/vnotex/vnote/blob/v4.14.4/src/unitedentry/unitedentryalias.cpp)：
+通过[设置 → 编辑 JSON](../customization/settings.md)，在 `core.unitedEntry.alias` 下定义短别名。请使用未占用的名称，避免覆盖 `t` 等默认别名。每个别名包含 `name`、帮助列表中的 `description` 和存放命令展开内容的 `value`。**JSON 的 `name` 和 `value` 均不要包含 `>`**：[别名解析器](https://github.com/vnotex/vnote/blob/v4.19.0/src/unitedentry/unitedentryalias.cpp)会自行添加它。
+
+在 `find` 别名中加入 `"list_all": true` 后，按名称（`name`）、路径（`path`）或标签（`tag`）搜索时，无需输入关键词即可列出候选项。这是 JSON 字段，不是 `>find` 选项。省略该字段或设为 `false` 时，未输入关键词会显示帮助。[内容搜索](https://github.com/vnotex/vnote/blob/v4.19.0/src/unitedentry/findunitedentry.cpp)始终需要关键词。在下例中，输入 `>o` 后按**空格键**可列出打开的缓冲区，输入 `>o draft` 则按文件名筛选。
 
 !!! warning "自定义 `alias` 列表会整体替换默认列表"
     `core.unitedEntry.alias` 是 JSON 数组，在 `vnotex.json` 中定义它会整体替换内置默认别名。请把你仍需保留的默认别名一并写入数组——可合并到 `"core"` 的完整别名数组片段见[统一入口别名（v3 到 v4）](united-entry-aliases.md)。
@@ -88,7 +92,8 @@
             {
                 "name": "o",
                 "description": "Search for files by name in open buffers",
-                "value": "find --scope buffer --object name"
+                "value": "find --scope buffer --object name",
+                "list_all": true
             }
         ]
     }
@@ -107,7 +112,7 @@
 - `release plan`——跨所有已打开的笔记本搜索文件名，无需命令。
 - `>history`——列出最近打开的文件。
 - `>task Git`——按标签筛选可运行的任务。
-
+- 输入 `>f` 后按**空格键**——列出当前文件夹中的文件；继续输入可按文件名筛选，例如 `>f meeting`。
 - `>n 02`——在当前笔记本中查找名称包含 `02` 的文件。
 - `>g interface`——在当前笔记本中搜索内容包含 `interface` 的笔记。
 - `>G interface`——在所有笔记本中搜索内容包含 `interface` 的笔记。

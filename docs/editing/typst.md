@@ -37,7 +37,11 @@ VNote 4.12 on Windows, English interface, with the synthetic sample above.
 
 ## Navigate the PDF
 
-The **Outline** lists compiled headings. Selecting a heading navigates to its location without selecting the heading text. Page controls are available whenever the PDF pane is visible and compilation has produced pages:
+The **Outline** lists compiled headings. Click one in **Edit mode** to jump to the source without selecting the heading text. In **Read mode** the same click takes you directly to the heading in the compiled PDF, without switching modes.
+
+To link to a section, right-click a heading in the current file's source after compilation and choose **Copy Link**. The address includes the file path and a `#slug` generated from the heading title. For the example above, use `#energy` inside the same note or `notes.typst#energy` from another note if the file is named `notes.typst`. You can also pick a heading in [Insert Link](editor-basics.md#insert-link) instead of guessing the slug. A jump waits for the compiled headings and survives a compiler restart if the source is unchanged. See [4.18.0](https://github.com/vnotex/vnote/releases/tag/v4.18.0) and [4.19.0](https://github.com/vnotex/vnote/releases/tag/v4.19.0).
+
+Page controls are available whenever the PDF pane is visible and compilation has produced pages:
 
 - **Previous Page**, **Page**, and **Next Page** move through the compiled document; enter a page number in **Page**.
 - Use the zoom controls to choose a scale or fit the page/width. The PDF context menu also offers **Fit width** and **Fit page**, plus **Copy**, **Select page text**, and **Clear selection**.
