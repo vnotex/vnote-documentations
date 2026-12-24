@@ -191,6 +191,72 @@ Notice two details when adapting another theme's existing rules:
 
 3. **Reload the theme** by switching away and back under **Settings → Themes**, or launch VNote with `--watch-themes` (see [Command Line](../getting-started/command-line.md)) to preview edits live.
 
+## Customizing code-block syntax highlighting { #code-block-syntax-highlighting }
+
+Code-block syntax highlighting in Markdown edit mode, Markdown read mode, standalone exports, and the plain-text editor is driven by **KSyntaxHighlighting** themes. Start by copying a theme into your user `themes` folder (see [Add a theme](#add-a-theme)), then either pick a different built-in syntax theme or supply a custom `.theme` file.
+
+### Resolution order
+
+For a given VNote theme folder, VNote resolves syntax highlighting in this order:
+
+1. **Markdown notes (edit mode, read mode, and exports):** `markdown-editor-highlight.theme` inside the theme folder → `metadata.markdown-editor-highlight-theme` in `palette.json` → the text-editor fallback below.
+2. **Plain-text / source editor:** `editor-highlight.theme` inside the theme folder → `metadata.editor-highlight-theme` in `palette.json` → KSyntaxHighlighting's default light or dark theme.
+
+If a `markdown-editor-highlight.theme` or `editor-highlight.theme` file exists in the theme folder, it takes precedence and the corresponding `palette.json` metadata key is ignored.
+
+### Option 1: Switch to a built-in KSyntaxHighlighting theme
+
+To switch without writing a color file, edit `palette.json` in your custom theme folder and set `editor-highlight-theme` and/or `markdown-editor-highlight-theme` under `metadata` (leave `markdown-editor-highlight-theme` empty to reuse `editor-highlight-theme`). Remove any `editor-highlight.theme` or `markdown-editor-highlight.theme` file in the same folder so it does not override `palette.json`:
+
+```json
+{
+    "metadata": {
+        "editor-highlight-theme": "Catppuccin Latte",
+        "markdown-editor-highlight-theme": "Catppuccin Latte"
+    }
+}
+```
+
+Bundled KSyntaxHighlighting theme names include `Breeze Light`, `Breeze Dark`, `Catppuccin Latte`, `Catppuccin Frappe`, `Catppuccin Macchiato`, `Catppuccin Mocha`, `Atom One Light`, `Atom One Dark`, `GitHub Light`, `GitHub Dark`, `Gruvbox Light`, `Gruvbox Dark`, `Solarized Light`, `Solarized Dark`, `Dracula`, `Ayu Light`, `Ayu Dark`, and `Ayu Mirage` (see the full list in [vnotex/syntax-highlighting](https://github.com/vnotex/syntax-highlighting/tree/master/data/themes)).
+
+### Option 2: Customize token colors with a `.theme` file
+
+To fine-tune individual token colors (keywords, strings, comments, numbers, functions, etc.), place a KSyntaxHighlighting JSON file named `editor-highlight.theme` (for both editors unless overridden) or `markdown-editor-highlight.theme` (Markdown only) in the root of your theme folder. Use an existing bundled file such as [Dreamy's `editor-highlight.theme`](https://github.com/vnotex/vnote/blob/v4.19.0/src/data/extra/themes/dreamy/editor-highlight.theme) as a starting point:
+
+```json
+{
+    "metadata": {
+        "revision": 1,
+        "name": "My Custom Syntax"
+    },
+    "text-styles": {
+        "Normal": { "text-color": "#333333", "selected-text-color": "#4a235a" },
+        "Keyword": { "text-color": "#6a3f7a", "bold": true },
+        "ControlFlow": { "text-color": "#6a3f7a", "bold": true },
+        "Function": { "text-color": "#805700" },
+        "Variable": { "text-color": "#365f91" },
+        "String": { "text-color": "#326c4c" },
+        "DecVal": { "text-color": "#96501b" },
+        "Comment": { "text-color": "#6f6077", "italic": true }
+    },
+    "editor-colors": {
+        "background-color": "#f5f5f5",
+        "line-numbers": "#6f6077",
+        "icon-border": "#f5f5f5",
+        "separator": "#d0d0d0",
+        "selection": "#c5cae9"
+    }
+}
+```
+
+Each entry under `text-styles` supports `text-color`, `selected-text-color`, `background-color`, `selected-background-color`, `bold`, `italic`, `underline`, and `strike-through`. Unlike `palette.json` or `text-editor.theme`, `.theme` highlight files are read directly by KSyntaxHighlighting and use literal hex colors (`#rrggbb`), not `@palette#...` references.
+
+### Code-block background, gutter, and fonts
+
+- **Read mode & export background:** Set `--vx-code-block-bg` on `body` in `web.css` (for example `--vx-code-block-bg: @palette#bg3_5;`). If unset, read mode falls back to `editor-colors.background-color` from the active syntax theme. The line-number gutter uses `editor-colors.line-numbers`, `icon-border`, and `separator`.
+- **Markdown edit-mode fallback & font:** Unhighlighted code fences and code-block fonts in edit mode come from `markdown-syntax-styles.FENCEDCODEBLOCK` in `text-editor.theme`.
+- **Reloading changes:** Switch away and back under **Settings → Themes**, or launch VNote with `--watch-themes` (see [Command Line](../getting-started/command-line.md)) to reload edits live.
+
 ## Applying export styles { #applying-export-styles }
 
 Markdown read-mode rendering and syntax styles also drive [export](../productivity/export.md); select different styles in the export dialog or use **Follow Theme** to choose the active theme's styles. Available controls depend on the source type: native Typst and mind-map output do not use the Markdown rendering-style controls.

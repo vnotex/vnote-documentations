@@ -191,6 +191,72 @@ QTreeView::branch:open:has-children:has-siblings {
 
 3. **重新加载主题**：在**设置 → 主题**中先切换到其他主题再切回，或使用 `--watch-themes` 启动 VNote（参见[命令行](../getting-started/command-line.md)）以实时预览修改效果。
 
+## 自定义代码块语法高亮 { #code-block-syntax-highlighting }
+
+Markdown 编辑模式、Markdown 阅读模式、独立导出以及纯文本编辑器中的代码块语法高亮均由 **KSyntaxHighlighting** 主题驱动。先按[添加主题](#add-a-theme)的步骤将一个主题复制到用户配置目录下的 `themes` 文件夹，再选择其他内置语法主题或提供自定义的 `.theme` 文件。
+
+### 解析优先级
+
+对于某个 VNote 主题文件夹，VNote 按以下顺序解析语法高亮主题：
+
+1. **Markdown 笔记（编辑模式、阅读模式与导出）：**主题文件夹中的 `markdown-editor-highlight.theme` → `palette.json` 中的 `metadata.markdown-editor-highlight-theme` → 下方的文本编辑器回退项。
+2. **纯文本 / 源码编辑器：**主题文件夹中的 `editor-highlight.theme` → `palette.json` 中的 `metadata.editor-highlight-theme` → KSyntaxHighlighting 默认的浅色或深色主题。
+
+如果主题文件夹中存在 `markdown-editor-highlight.theme` 或 `editor-highlight.theme` 文件，它将优先生效，`palette.json` 中对应的元数据键会被忽略。
+
+### 方式一：切换为其他内置 KSyntaxHighlighting 主题
+
+如果不想自己编写配色文件，只需编辑自定义主题文件夹中的 `palette.json`，在 `metadata` 下设置 `editor-highlight-theme` 和/或 `markdown-editor-highlight-theme`（将 `markdown-editor-highlight-theme` 留空即可复用 `editor-highlight-theme`）。同时删除同一文件夹内的 `editor-highlight.theme` 或 `markdown-editor-highlight.theme`，以免覆盖 `palette.json` 的设置：
+
+```json
+{
+    "metadata": {
+        "editor-highlight-theme": "Catppuccin Latte",
+        "markdown-editor-highlight-theme": "Catppuccin Latte"
+    }
+}
+```
+
+内置的 KSyntaxHighlighting 主题名称包括 `Breeze Light`、`Breeze Dark`、`Catppuccin Latte`、`Catppuccin Frappe`、`Catppuccin Macchiato`、`Catppuccin Mocha`、`Atom One Light`、`Atom One Dark`、`GitHub Light`、`GitHub Dark`、`Gruvbox Light`、`Gruvbox Dark`、`Solarized Light`、`Solarized Dark`、`Dracula`、`Ayu Light`、`Ayu Dark` 和 `Ayu Mirage`（完整列表参见 [vnotex/syntax-highlighting](https://github.com/vnotex/syntax-highlighting/tree/master/data/themes)）。
+
+### 方式二：使用 `.theme` 文件自定义词法配色
+
+若要精细调整各类语法词元（关键字、字符串、注释、数字、函数等）的颜色，可在主题文件夹根目录放置一份 KSyntaxHighlighting JSON 文件：`editor-highlight.theme`（同时作用于纯文本和 Markdown 编辑器，除非被后者覆盖）或 `markdown-editor-highlight.theme`（仅作用于 Markdown）。建议以现有内置文件作为模板，例如 [Dreamy 的 `editor-highlight.theme`](https://github.com/vnotex/vnote/blob/v4.19.0/src/data/extra/themes/dreamy/editor-highlight.theme)：
+
+```json
+{
+    "metadata": {
+        "revision": 1,
+        "name": "My Custom Syntax"
+    },
+    "text-styles": {
+        "Normal": { "text-color": "#333333", "selected-text-color": "#4a235a" },
+        "Keyword": { "text-color": "#6a3f7a", "bold": true },
+        "ControlFlow": { "text-color": "#6a3f7a", "bold": true },
+        "Function": { "text-color": "#805700" },
+        "Variable": { "text-color": "#365f91" },
+        "String": { "text-color": "#326c4c" },
+        "DecVal": { "text-color": "#96501b" },
+        "Comment": { "text-color": "#6f6077", "italic": true }
+    },
+    "editor-colors": {
+        "background-color": "#f5f5f5",
+        "line-numbers": "#6f6077",
+        "icon-border": "#f5f5f5",
+        "separator": "#d0d0d0",
+        "selection": "#c5cae9"
+    }
+}
+```
+
+`text-styles` 下的每一项都支持 `text-color`、`selected-text-color`、`background-color`、`selected-background-color`、`bold`、`italic`、`underline` 和 `strike-through`。与 `palette.json` 或 `text-editor.theme` 不同，高亮 `.theme` 文件由 KSyntaxHighlighting 直接读取，必须使用十六进制颜色值（`#rrggbb`），不支持 `@palette#...` 引用。
+
+### 代码块背景、行号栏与字体
+
+- **阅读模式与导出背景：**在 `web.css` 的 `body` 上设置 `--vx-code-block-bg`（例如 `--vx-code-block-bg: @palette#bg3_5;`）。未设置时，阅读模式会回退到当前语法主题中的 `editor-colors.background-color`。行号栏使用 `editor-colors.line-numbers`、`icon-border` 和 `separator`。
+- **Markdown 编辑模式回退颜色与字体：**编辑模式下未指定语言的代码块颜色以及代码块字体来自 `text-editor.theme` 中的 `markdown-syntax-styles.FENCEDCODEBLOCK`。
+- **重新加载修改：**在**设置 → 主题**中先切换到其他主题再切回，或使用 `--watch-themes` 启动 VNote（参见[命令行](../getting-started/command-line.md)）以实时预览修改效果。
+
 ## 应用导出样式 { #applying-export-styles }
 
 Markdown 阅读模式的渲染与语法样式也驱动[导出](../productivity/export.md)；可在导出对话框中选择其他样式，或使用**跟随主题（Follow Theme）**选用当前主题的样式。可用控件取决于源类型：原生 Typst 和思维导图输出不使用 Markdown 渲染样式控件。
