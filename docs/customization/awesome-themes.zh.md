@@ -4,7 +4,7 @@
 
 要在 VNote 中安装此列表中的主题，请打开**设置 → 主题（Theme）**，点击**添加（Add）**，选择**远程（Remote）**，选择 **GitHub** 或 **Gitee**，然后按 `user/repo` 格式输入仓库地址。安装、更新与删除远程主题的详细步骤参见[添加、更新与删除主题](themes-and-styles.md#add-a-theme)。
 
-<div class="grid cards" markdown>
+<div class="grid cards theme-grid" markdown>
 
 -   [![vx-latex-theme 主题预览图，展示 VNote 中的 LaTeX 风格排版](https://raw.githubusercontent.com/vnotex/vx-latex-theme/main/preview.png){ .screenshot loading=lazy }](https://raw.githubusercontent.com/vnotex/vx-latex-theme/main/preview.png)
 

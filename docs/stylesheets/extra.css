@@ -14,3 +14,22 @@
   border: 1px solid var(--md-default-fg-color--lightest);
   border-radius: 0.2rem;
 }
+
+.md-typeset .grid.cards.theme-grid {
+  grid-template-columns: 1fr;
+}
+
+@media screen and (min-width: 36rem) {
+  .md-typeset .grid.cards.theme-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.md-typeset .grid.cards.theme-grid img.screenshot {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  max-height: 14rem;
+  object-fit: contain;
+  background: var(--md-code-bg-color);
+}

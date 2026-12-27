@@ -4,7 +4,7 @@ A curated directory of registered online themes for VNote. Each entry shows its 
 
 To install a theme from this list in VNote, open **Settings → Theme**, click **Add**, choose **Remote**, select **GitHub** or **Gitee**, and enter the repository in `user/repo` format. See [Add, update, and delete themes](themes-and-styles.md#add-a-theme) for details on installing, updating, and removing remote themes.
 
-<div class="grid cards" markdown>
+<div class="grid cards theme-grid" markdown>
 
 -   [![Preview of vx-latex-theme showing LaTeX-inspired typography in VNote](https://raw.githubusercontent.com/vnotex/vx-latex-theme/main/preview.png){ .screenshot loading=lazy }](https://raw.githubusercontent.com/vnotex/vx-latex-theme/main/preview.png)
 
