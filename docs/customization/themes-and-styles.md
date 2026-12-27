@@ -33,7 +33,7 @@ In VNote 4.22.0 and earlier, **LaTeX Light** and **LaTeX Dark** were bundled for
 Since [4.21.0](https://github.com/vnotex/vnote/releases/tag/v4.21.0), you can install and manage custom themes directly in **Settings → Theme**:
 
 - **Add (Local):** choose **Local** and browse to a local theme folder to copy it into your user `themes` folder.
-- **Add (Remote):** choose **Remote**, select **Gitee** or **GitHub**, and enter a repository in `user/repo` format. VNote downloads the theme with a progress dialog and prompts before overwriting existing custom themes.
+- **Add (Remote):** choose **Remote**, select **Gitee** or **GitHub**, and enter a repository in `user/repo` format (see [Awesome Themes](awesome-themes.md) for registered online themes). VNote downloads the theme with a progress dialog and prompts before overwriting existing custom themes.
 - **Update:** updates the selected remote theme repository (skipping downloads when the installed commit is already up to date since 4.22.0).
 - **Delete:** removes a selected custom theme (bundled themes cannot be deleted; deleting the active theme falls back to **Aurora Light**). For a remote theme installation, deleting removes the repository registration and all locally owned themes installed from that repository — review the confirmation list before proceeding.
 

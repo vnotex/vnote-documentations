@@ -126,6 +126,7 @@ plugins:
             Customization: 自定义
             Settings: 设置
             Themes & Styles: 主题与样式
+            Awesome Themes: 精选主题
             Keyboard Shortcuts: 键盘快捷键
             Help: 帮助
             FAQ: 常见问题
@@ -185,6 +186,7 @@ nav:
       - customization/index.md
       - Settings: customization/settings.md
       - Themes & Styles: customization/themes-and-styles.md
+      - Awesome Themes: customization/awesome-themes.md
       - Keyboard Shortcuts: customization/keyboard-shortcuts.md
   - Help:
       - help/index.md
