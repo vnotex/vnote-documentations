@@ -1,6 +1,6 @@
 # Awesome Themes
 
-A curated directory of registered online themes for VNote. Each entry shows its root `preview.png` screenshot along with its GitHub and/or Gitee repository links.
+A curated directory of registered online themes for VNote.
 
 To install a theme from this list in VNote, open **Settings → Theme**, click **Add**, choose **Remote**, select **GitHub** or **Gitee**, and enter the repository in `user/repo` format. See [Add, update, and delete themes](themes-and-styles.md#add-a-theme) for details on installing, updating, and removing remote themes.
 

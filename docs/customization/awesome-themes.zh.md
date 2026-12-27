@@ -1,6 +1,6 @@
 # 精选主题
 
-这里汇总 VNote 已登记的在线主题。每个主题卡片都会展示仓库根目录下的 `preview.png` 预览图，以及对应的 GitHub 和/或 Gitee 仓库链接。
+这里汇总 VNote 已登记的在线主题。
 
 要在 VNote 中安装此列表中的主题，请打开**设置 → 主题（Theme）**，点击**添加（Add）**，选择**远程（Remote）**，选择 **GitHub** 或 **Gitee**，然后按 `user/repo` 格式输入仓库地址。安装、更新与删除远程主题的详细步骤参见[添加、更新与删除主题](themes-and-styles.md#add-a-theme)。
 
