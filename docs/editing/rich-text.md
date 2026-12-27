@@ -6,8 +6,8 @@ Choose **Rich Text** if you want to format a note directly without writing Markd
 
 1. Select a notebook folder, choose **New Note**, set **Type** to **Rich Text**, and name the note.
 2. Type a section title and use the heading control on the toolbar to set its level. Use headings rather than just increasing the font size if you want the sections to appear in the outline.
-3. Select text and choose **Fonts** to change its typeface, size, or style. Use **Text Color** (`Ctrl+Shift+C`) or **Background Color** (`Ctrl+Shift+B`) to open a palette. Clear the color in the palette to return to the theme default.
-4. Use the toolbar to add a task list, insert a table by selecting its dimensions, or start a code block. Hover over a code block to choose its syntax highlighting language.
+3. Select text and choose **Fonts** to change its typeface, size, or style. Use **Text Color** (`Ctrl+Shift+C`) or **Background Color** (`Ctrl+Shift+B`) to open a palette; clear the color in the palette to return to the theme default, or click **Clear Format** (4.20.0) to clear all text formatting without removing embedded objects. Custom text styling is disabled inside code blocks (4.22.0). Use **Paste as Plain Text** (4.21.0) to paste without incoming formatting.
+4. Use the toolbar to add a task list, insert a table by selecting its dimensions, or start a code block. Tables support moving, copying, cutting, and pasting rows and columns as well as **Resize Table** (4.21.0), and pasted HTML tables normalize font sizes so zooming stays consistent (4.22.0). Hover over a code block to choose its syntax highlighting language.
 
 Switching [themes](../customization/themes-and-styles.md) changes the editor's default colors without saving them into the note. Colors you apply yourself are part of the note.
 
@@ -17,11 +17,11 @@ Paste or drag an image or file into the editor. The choices depend on what you d
 
 You can resize a picture in the note. If an image won't load, try a PNG or JPEG: the [Rich Text image loader](https://github.com/vnotex/vnote/blob/v4.19.0/src/controllers/richtextviewwindowcontroller.cpp) excludes SVG and SVGZ and limits image files to 32 MiB and 16,384 pixels per side.
 
-To turn existing text into a link, select it and choose **Insert Link**. Hover over the link to see its full destination in the status bar. Right-click it to **Edit Link** or **Copy Link**. `Ctrl+Click` previews supported targets when [link previews](editor-basics.md#link-previews) are enabled; **Open Link** bypasses the preview.
+To turn existing text into a link, select it and choose **Insert Link** (which supports `#` heading search for Rich Text headings since 4.22.0, stripping section numbers from self-file heading titles). Hover over the link to see its full destination in the status bar. Right-click a heading to copy its heading link (4.20.0), or right-click a link to **Edit Link** or **Copy Link**. `Ctrl+Click` previews supported targets when [link previews](editor-basics.md#link-previews) are enabled, and `Ctrl+Click` on an image opens the image viewer (4.22.0); **Open Link** bypasses the preview.
 
 ## Navigate and reorganize sections
 
-Use **Outline** to jump to a heading. For a visual overview, choose **Mind Map** (`Ctrl+G, F`). In a writable note, you can rename a heading, add a heading, or move a section from this [outline mind map](mind-maps.md#outline-mind-maps). These edits change the source note, not a separate mind-map file.
+Use **Outline** to jump to a heading. Automatic heading section numbers are supported for Rich Text notes since [4.20.0](https://github.com/vnotex/vnote/releases/tag/v4.20.0). For a visual overview, choose **Mind Map** (`Ctrl+G, F`). In a writable note, you can rename a heading, add a heading, or move a section from this [outline mind map](mind-maps.md#outline-mind-maps). These edits change the source note, not a separate mind-map file.
 
 Use [Links Graph](editor-basics.md#links-graph) to explore links between notes rather than headings within one note.
 

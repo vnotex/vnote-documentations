@@ -2,6 +2,9 @@
 
 VNote can be launched from a terminal, a script, or your desktop's "Open with" menu. Passing file paths opens them directly, and a few options change how VNote starts up.
 
+!!! tip "Programmatic notebook and note CLI (`vnote-cli`)"
+    To browse, search, edit notes, or manage notebooks, folders, and tags from a terminal or script (either connected to the running desktop or offline), use the standalone [`vnote-cli`](../productivity/vnote-cli.md) client introduced in VNote 4.21.0.
+
 ```bash
 vnote [options] [paths...]
 ```

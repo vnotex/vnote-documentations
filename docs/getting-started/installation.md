@@ -9,7 +9,7 @@ Standalone packages for every platform are published on the project's release pa
 - [GitHub Releases](https://github.com/vnotex/vnote/releases)
 - [Gitee Releases](https://gitee.com/vnotex/vnote/releases)
 
-We recommend the latest stable release, [**v4.19.0**](https://github.com/vnotex/vnote/releases/tag/v4.19.0), for everyday use. If you want the newest features before they are released, you can try the latest continuous build from the `master` branch, at the cost of some stability.
+We recommend the latest stable release, [**v4.22.0**](https://github.com/vnotex/vnote/releases/tag/v4.22.0), for everyday use. If you want the newest features before they are released, you can try the latest continuous build from the `master` branch, at the cost of some stability.
 
 ## Requirements
 
@@ -24,13 +24,13 @@ VNote is built with Qt 6 and published for these platforms:
 | **macOS** | Universal build for Intel and Apple Silicon. The regular package requires macOS 13 or newer. |
 | **macOS 12 (`-macos12`)** | Separate universal package targeting macOS 12.1 or newer. |
 
-Choose the [v4.19.0 package](https://github.com/vnotex/vnote/releases/expanded_assets/v4.19.0) for your platform and architecture. The [macOS](https://github.com/vnotex/vnote/blob/v4.19.0/.github/workflows/ci-macos.yml) and [Linux](https://github.com/vnotex/vnote/blob/v4.19.0/.github/workflows/ci-linux.yml) build configurations specify the targets above.
+Choose the [v4.22.0 package](https://github.com/vnotex/vnote/releases/expanded_assets/v4.22.0) for your platform and architecture. The [macOS](https://github.com/vnotex/vnote/blob/v4.22.0/.github/workflows/ci-macos.yml) and [Linux](https://github.com/vnotex/vnote/blob/v4.22.0/.github/workflows/ci-linux.yml) build configurations specify the targets above.
 
 VNote 4.11 and later no longer support Windows 7 or older Windows 10 releases. Both [Windows builds](https://github.com/vnotex/vnote/blob/v4.19.0/.github/workflows/ci-win.yml) use Qt 6.10.3. [Qt 6.10's supported platforms](https://doc.qt.io/qt-6.10/supported-platforms.html#windows) list Windows 10 version 1809 or later and Windows 11 for x64, and Windows on Arm for ARM64. This is Qt's baseline, not a separately tested VNote minimum: the [VNote 4.11 release notes](https://github.com/vnotex/vnote/releases/tag/v4.11.0) do not name an exact Windows 10 version. Since [4.17.1](https://github.com/vnotex/vnote/releases/tag/v4.17.1), the Windows package no longer bundles Windows inbox ICU stub DLLs (`icuuc.dll`, `icuin.dll`, `icu.dll`), allowing Windows 10 releases earlier than 1903 (such as LTSC 2019) to start cleanly. There is no current Windows 7/8 package.
 
 ## Windows
 
-1. Download `VNote-4.19.0-win64.zip` for **x64** or `VNote-4.19.0-win64-arm64.zip` for **ARM64**. The `.delta.zip`, manifest, and signature files are for the x64 updater, not standalone installations.
+1. Download `VNote-4.22.0-win64.zip` for **x64** or `VNote-4.22.0-win64-arm64.zip` for **ARM64**. The `.delta.zip`, manifest, and signature files are for the x64 updater, not standalone installations.
 2. Extract the archive and run `VNote.exe`. The installation folder does not need to be writable for normal use, so `C:\Program Files` is fine; updating a protected installation requires a manual update.
 
 If you use [Scoop](https://scoop.sh/), VNote is available in the `extras` bucket:
@@ -46,7 +46,7 @@ In **Settings → File Associations → System Context Menu**, choose **Add to C
 
 ## macOS
 
-1. Download `VNote-4.19.0-mac-universal.dmg` for macOS 13 or newer, or `VNote-4.19.0-mac-universal-macos12.dmg` for macOS 12.1–12.x. Open it and drag **VNote** into your `Applications` folder.
+1. Download `VNote-4.22.0-mac-universal.dmg` for macOS 13 or newer, or `VNote-4.22.0-mac-universal-macos12.dmg` for macOS 12.1–12.x. Open it and drag **VNote** into your `Applications` folder.
 2. The first time you launch it, macOS may warn that the app is from an unidentified developer. Right-click the app and choose **Open**, then confirm.
 
 A community-maintained **Homebrew Cask** may also be available:
@@ -63,7 +63,7 @@ Since [4.17.0](https://github.com/vnotex/vnote/releases/tag/v4.17.0), VNote also
 
 VNote is provided as an **AppImage** for both **x64** (built on Ubuntu 22.04) and **ARM64** (built on Ubuntu 24.04):
 
-1. Download `VNote-4.19.0-linux-x64.AppImage` for **x64** or `VNote-4.19.0-linux-arm64.AppImage` for **ARM64**.
+1. Download `VNote-4.22.0-linux-x64.AppImage` for **x64** or `VNote-4.22.0-linux-arm64.AppImage` for **ARM64**.
 2. Make it executable: `chmod +x VNote-*.AppImage`.
 3. Run it: `./VNote-*.AppImage`.
 

@@ -75,7 +75,7 @@ Notebooks you have created or opened appear in the notebook selector on the left
 
 ## Folders
 
-Right-click a notebook or an existing folder in the Notebooks panel to create a **New Folder**. Because nesting is unlimited, you can model anything from a flat list of notes to a deep, structured knowledge base. Folders can be renamed, moved, and deleted from the same context menu. Since [4.17.0](https://github.com/vnotex/vnote/releases/tag/v4.17.0), single-click activation also applies to folder nodes, and explorer tree expansion state is preserved across reloads (including nested folders in [4.17.1](https://github.com/vnotex/vnote/releases/tag/v4.17.1)).
+Right-click a notebook or an existing folder in the Notebooks panel to create a **New Folder**. Because nesting is unlimited, you can model anything from a flat list of notes to a deep, structured knowledge base. Folders can be renamed, moved, and deleted from the same context menu (including case-only renames on Windows since 4.20.0). Use the **Collapse All** button in the Notebook Explorer title bar (4.22.0) to collapse every expanded folder at once. Since [4.17.0](https://github.com/vnotex/vnote/releases/tag/v4.17.0), single-click activation also applies to folder nodes, and explorer tree expansion state is preserved across reloads (including nested folders in [4.17.1](https://github.com/vnotex/vnote/releases/tag/v4.17.1)).
 
 **Share Folder** creates a portable copy of a folder, metadata included, that another notebook can import without losing note ids, dates or tags — see [Importing & Migrating](importing-migrating.md#share-a-folder).
 
@@ -89,7 +89,7 @@ Use [Share Folder and Import Folder](importing-migrating.md#share-a-folder) when
 
 ## Ordering
 
-Items are shown in the order you arrange them. Drag a note or folder to move it, or choose **Sort** to reorder a whole level in one dialog. The dialog lists the items with **Name**, **Created** and **Modified** columns:
+Items are shown in the order you arrange them. Drag a note or folder to move it, or choose **Sort** to reorder the clicked folder or level in one dialog (since 4.20.0, **Sort** opens directly for the clicked explorer node). The dialog lists the items with **Name**, **Created** and **Modified** columns:
 
 - Click a column header for a one-shot reorder by that column; clicking it again reverses the direction. It is a one-shot operation, not a live sort, so the result becomes your manual order.
 - **Move to Top**, **Move Up**, **Move Down** and **Move to Bottom** adjust individual rows, and rows can be dragged.
@@ -99,7 +99,7 @@ When a name is too long for the panel, the tree scrolls horizontally rather than
 
 ## Notes
 
-Select a notebook or folder and choose **New Note**. Under **Type**, choose **Markdown** (`.md`) or [**Rich Text**](../editing/rich-text.md) (`.vhtml`) to write with visual formatting. Rich Text notes do not support [note-body encryption](encrypted-notes.md). VNote proposes an unused name and remembers the [template](../editing/templates.md) you last used for that file type.
+Select a notebook or folder and choose **New Note**. Under **Type**, choose **Markdown** (`.md`), [**AsciiDoc**](../editing/asciidoc.md) (`.adoc`), [**Rich Text**](../editing/rich-text.md) (`.vhtml`), **Mind Map**, **Typst**, **TODO**, or **Text**. AsciiDoc, Rich Text, Typst, and TODO notes do not support [note-body encryption](encrypted-notes.md). VNote proposes an unused name and remembers the [template](../editing/templates.md) you last used for that file type.
 
 To browse several notes, select one in the notebook explorer or file list and press `Shift+Enter`. The note opens, but the keyboard focus stays in the list so you can move to the next note with the arrow keys. To keep a note open while browsing, right-click its tab and choose **Pin Tab**. VNote will not reuse that tab for another note or close it in bulk. Choose **Unpin Tab** to restore normal behavior. See the [4.19.0 release notes](https://github.com/vnotex/vnote/releases/tag/v4.19.0).
 

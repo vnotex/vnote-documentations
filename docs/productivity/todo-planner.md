@@ -47,11 +47,11 @@ Every task belongs to a real list. The sidebar's smart views collect tasks from 
 
 1. In a list, **My Day**, **Important** or **Planned**, type in **Add a task**. Quick add is hidden in **All Tasks**, **Report** and search results.
 2. Hover over **Select List** to check the destination. It defaults to the open list or, in a smart view, **Tasks**. Click the icon to choose another list. Switching lists or views resets the destination but keeps your draft text and due date. Searching and clearing the search within the same view keeps all three.
-3. Use **Add Due Date** if needed (required in **Planned**), then press `Enter` in the task field. Adding from **My Day** puts the task in today's plan; adding from **Important** stars it.
+3. Use **Add Due Date** if needed (in **Planned**, quick-add defaults to **Today** since 4.21.0), then press `Enter` in the task field. Adding from **My Day** puts the task in today's plan; adding from **Important** stars it.
 
 To move an existing task, right-click it and choose **Move Task to...**. This menu and **Select List** follow sidebar order: **Tasks**, grouped lists (including those in collapsed groups), then ungrouped lists. The move menu omits the task's current list.
 
-To change an existing task's date, open its details and click **Add Due Date** or the current date. Choose **Today**, **Tomorrow**, **Next Week**, **Pick A Date** or **Remove Due Date** as appropriate. The task context menu also provides common date actions, including **Due Next Week** ([4.17.0](https://github.com/vnotex/vnote/releases/tag/v4.17.0)).
+To change an existing task's date, open its details and click **Add Due Date** or the current date. Choose **Today**, **Tomorrow**, **Next Week**, **Pick A Date** or **Remove Due Date** as appropriate (due-date presets are grouped as radio actions since 4.21.0). The task context menu also provides common date actions, including **Due Next Week** ([4.17.0](https://github.com/vnotex/vnote/releases/tag/v4.17.0)).
 
 ## Complete tasks and edit details { #task-details }
 
@@ -69,7 +69,7 @@ In the details pane:
 - Edit the task title and its completion, importance and My Day controls.
 - Type into **Add a step** and press `Enter` to add a checklist step nested under the task. Edit step titles and check them off independently; completed steps use strikethrough. A step's options menu can mark it complete or incomplete, or **Delete** it; an incomplete step also offers **Promote to Task**.
 - Use the due-date control to plan a deadline.
-- Write supporting information in **Add note (markdown supported)**. This embedded Markdown editor fills the available notes area, supports the shared formatting toolbar, configurable editing shortcuts, per-instance font sizing, smart [Insert Link](../editing/editor-basics.md#insert-link) with document context, **Open Link** / **Copy Link**, and `Ctrl+Click` link previews ([4.16.0–4.17.0](https://github.com/vnotex/vnote/releases/tag/v4.17.0)), so you can format and link from task notes without leaving the planner.
+- Write supporting information in **Add note (markdown supported)**. This embedded Markdown editor fills the available notes area, supports the shared formatting toolbar (including the **Image** button to paste or insert asset-backed images with in-place previews and automatic unused-image cleanup since 4.20.0), configurable editing shortcuts, per-instance font sizing, smart [Insert Link](../editing/editor-basics.md#insert-link) with document context, **Open Link** / **Copy Link**, and `Ctrl+Click` link previews ([4.16.0–4.20.0](https://github.com/vnotex/vnote/releases/tag/v4.20.0)), so you can format and link from task notes without leaving the planner.
 
 ## Search and sorting { #search-and-sorting }
 
@@ -96,7 +96,7 @@ Archiving moves completed tasks out of the active planner without throwing away 
 3. Read the confirmation: the operation covers **all completed tasks in this file**, not just the currently visible list or search results.
 4. Confirm to move them into a new sibling `.archived.todo` file. VNote reports the archive destination when the operation finishes.
 
-The archive retains the tasks' Markdown notes, nested steps and metadata, together with their containing group/list hierarchy. The original file keeps **all its groups and lists**, even those left empty. Open the reported archive file in the planner to review it.
+The archive retains the tasks' Markdown notes, nested steps, metadata, and referenced attachments and images (copied into the archive's assets with rewritten links since 4.20.0; files still referenced by remaining tasks stay in the original note, and Undo restores the tasks without deleting the archive), together with their containing group/list hierarchy. The original file keeps **all its groups and lists**, even those left empty. Open the reported archive file in the planner to review it.
 
 !!! warning "If the move is incomplete"
     Keep the archive file and read the error message. If VNote could not save the original before archiving, it reports that no tasks were archived. If the archive was written but the original changed, the tasks remain in the original. If the archive was written but the final source save failed, save the original document to finish the move. Check the reported archive and original before retrying or deleting anything; an incomplete move is not a reason to discard the archive.

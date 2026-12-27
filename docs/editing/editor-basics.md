@@ -2,7 +2,7 @@
 
 VNote's editor is where you spend most of your time, so it is built to make Markdown feel natural: you keep track of your content while you write, and see a beautiful rendering when you read. This page covers the editing modes, the outline, tabs and splits, and the everyday actions that make up a writing session.
 
-Tabs, splits, and note navigation are shared across editors. For typeset documents, see [Typst](typst.md); to format text directly without writing markup, see [Rich Text](rich-text.md). The modes and previews below describe Markdown.
+Tabs, splits, and note navigation are shared across editors. For native AsciiDoc documents, see [AsciiDoc](asciidoc.md); for typeset documents, see [Typst](typst.md); to format text directly without writing markup, see [Rich Text](rich-text.md). The modes and previews below describe Markdown.
 
 ## Edit mode and read mode { #edit-mode-and-read-mode }
 
@@ -11,7 +11,7 @@ A Markdown note opens in one of two modes:
 - **Edit mode** shows your Markdown source with rich **syntax highlighting**. Headings, emphasis, links, code, and other elements are styled in place, so the text stays readable without a separate preview. This is VNote's answer to the usual "edit vs. preview" split — see [Why VNote](../getting-started/why-vnote.md).
 - **Read mode** renders the note to its final, formatted form for comfortable reading and sharing.
 
-In read mode, scroll past the last line to bring it toward the middle of the pane. This [extra half-screen of space](https://github.com/vnotex/vnote/blob/v4.19.0/src/data/extra/web/css/globalstyles.css) adds no blank lines to your note or to printed or PDF output.
+In read mode, scroll past the last line to bring it toward the middle of the pane. This [extra half-screen of space](https://github.com/vnotex/vnote/blob/v4.22.0/src/data/extra/web/css/globalstyles.css) adds no blank lines to your note or to printed or PDF output. Since [4.22.0](https://github.com/vnotex/vnote/releases/tag/v4.22.0), switching between Edit and Read modes keeps Markdown content visible without an initial scrollbar flash, reuses settled readers, keeps the two most recent hidden readers warm, and releases hidden Qt Quick scene graphs to save memory.
 
 Toggle between the two from the editor toolbar or with the mode shortcut. Read mode is also what export is based on — see [Export](../productivity/export.md).
 
@@ -57,13 +57,17 @@ Use whichever fits the note; toggle **Live Preview** in the Markdown editor tool
 
 ![Markdown Tour with source on the left and the same note rendered in Live Preview on the right](../assets/screenshots/demo-preview.webp){ .screenshot loading=lazy }
 
-The **interactive table preview** is enabled by default: a Markdown table is previewed as a real editable sheet with syntax-highlighted cells, row, column, alignment, and **Delete Table** operations from its **Table** menu, **Copy as HTML** with table borders ([4.17.0](https://github.com/vnotex/vnote/releases/tag/v4.17.0)), and `Enter` in the last cell appending a row. Edits go straight back into the Markdown source.
+The **interactive table preview** is enabled by default: a Markdown table is previewed as a real editable sheet with syntax-highlighted cells, row, column, alignment, and **Delete Table** operations from its **Table** menu, **Copy as HTML** with table borders ([4.17.0](https://github.com/vnotex/vnote/releases/tag/v4.17.0)), and `Enter` in the last cell appending a row. Since 4.20.0–4.22.0, you can also paste or drop images into table cells (with full image context actions in 4.22.0), insert links and follow them with `Ctrl+Click`, insert `<br>` line breaks with `Alt+Enter`, move, copy, cut, and paste rows and columns, and resize the whole table while preserving scroll position in tall tables. Selecting text in either the editor or a preview highlights matching text across both (4.21.0). Edits go straight back into the Markdown source.
 
 Two options under **Settings → Markdown Editor** control how that write-back looks and how previews affect the source. **Align table source** formats directly edited tables and changes made through the preview as column-aligned pipe tables; it never reformats existing tables until you edit them. **Auto fold previewed blocks** folds a block's source when its in-place preview appears; it requires text folding, and turning it off does not unfold blocks already folded.
 
 When inserting a new line after a collapsed block, the line goes after the **entire block**, including in Vi and VSCode input modes, rather than into hidden source. VNote 4.15.2 also fixes cursor jumps when folded content reaches the document tail, and [4.17.1](https://github.com/vnotex/vnote/releases/tag/v4.17.1) collapses folded previewed block headers in folding layout and renders them as three middle dots (`···`). See the [4.15.0](https://github.com/vnotex/vnote/releases/tag/v4.15.0), [4.15.2](https://github.com/vnotex/vnote/releases/tag/v4.15.2), and [4.17.1 release notes](https://github.com/vnotex/vnote/releases/tag/v4.17.1).
 
 Large notes render previews incrementally. Off-screen tables keep their layout space and are built only when needed, visible graph previews take priority, and read-mode diagrams appear progressively. Table cell syntax highlighting is capped at 5000 cells in extreme documents; the remaining cells and table content still render.
+
+## Highlight comments { #highlight-comments }
+
+Since [4.20.0](https://github.com/vnotex/vnote/releases/tag/v4.20.0), you can highlight text and attach comments in Markdown Edit mode, Read mode, and split preview (and in [AsciiDoc](asciidoc.md) since 4.21.0). Select text and use the toolbar **Highlight** split button or right-click **Highlight** (4.21.0) to create a comment-backed highlight. Highlights track edits without modifying the note's Markdown source or exported output; this is separate from Markdown's inline `==mark==` syntax. If edits detach a comment from its anchor, select the corresponding text in the note and click **Reattach** on the detached comment. The **Comments** dock stays hidden automatically when a note has no comments.
 
 ## The outline
 
@@ -121,7 +125,7 @@ Right-click a regular tab in the main window and choose **Pin Tab**. Pinned tabs
 
 **Settings → Note Management → Always open notes in new tabs** controls ordinary note opening. Disable it to reuse the current unpinned tab, or hold `Ctrl` when activating a note to request a new tab. Compatible editors retain their zoom/layout preferences on replacement, but the new document has its own editing history; unsaved changes and comments still require confirmation. Detached and link-preview opens do not replace the main tab.
 
-Reopen a file to resume where you left off. Each restored split keeps its own position, even for two views of the same file. Otherwise VNote uses the file's last active position. Markdown and Typst remember source and reading positions separately. A link to a heading or a search result takes priority. Positions are not saved for protected notes, temporary previews, or virtual or in-memory documents. See [position restoration](https://github.com/vnotex/vnote/commit/9fb725f) in [4.19.0](https://github.com/vnotex/vnote/releases/tag/v4.19.0).
+Reopen a file to resume where you left off. Each restored split keeps its own position, even for two views of the same file. Otherwise VNote uses the file's last active position. Markdown and Typst remember source and reading positions separately. A link to a heading or a search result takes priority. Positions are not saved for protected notes, temporary previews, or virtual or in-memory documents. Since [4.22.0](https://github.com/vnotex/vnote/releases/tag/v4.22.0), use `Alt+Left` and `Alt+Right` to navigate per-window position history, and `Ctrl+Up` / `Ctrl+Down` to scroll across any view window.
 
 Hidden Markdown web views are released after **5 minutes** by default. **Settings → Markdown Editor → Read → Unload inactive web view after** accepts **0–1440 min**, with **0 / Never** disabling unloading. Returning reloads the current preview without losing unsaved source or Undo history.
 
@@ -153,19 +157,19 @@ Since [4.17.0](https://github.com/vnotex/vnote/releases/tag/v4.17.0), the **Inse
 
 - Type a keyword in **Url** to search notes and folders in the current notebook, or type `@` to search another open notebook.
 - Type `!` to search the current note's attachments, or enter a new filename when there is no match to create and link a new attachment.
-- Enter a non-existent note path to create the note and any missing parent folders upon confirmation.
+- Enter a non-existent note path to create the note and any missing parent folders upon confirmation; newly created link targets open in an editable preview (4.20.0).
 - Press `Tab` on a candidate to auto-complete it in place; completing a folder lists its children. Link **Text** stays synchronized with auto-completed URL changes until you edit it manually.
 
 To link to a section rather than the top of a note, use [heading search](https://github.com/vnotex/vnote/releases/tag/v4.18.0) in **Url**:
 
 1. Type `#` for the current note. For another note, select or complete the file first, then append `#` (for example, `guide.md#`).
-2. Type part of the heading or topic after `#` to filter the list. Choose the result to fill in the anchor and, unless you edited **Text**, the title. For example, choosing **Beta Details** for `guide.md#beta` gives `guide.md#beta-details`.
+2. Type part of the heading or topic after `#` to filter the list. Choose the result to fill in the anchor and, unless you edited **Text**, the title (leading section numbers are stripped automatically for self-file heading links since 4.22.0). For example, choosing **Beta Details** for `guide.md#beta` gives `guide.md#beta-details`.
 
-The [supported targets](https://github.com/vnotex/vnote/blob/v4.19.0/src/utils/fileoutlineextractor.h) are Markdown headings, [Typst](typst.md) headings, and [mind-map](mind-maps.md) nodes. A map uses the node ID, not the topic text. Protected notes do not offer heading search. When a Markdown note opens in edit mode, VNote waits for its headings before jumping to the anchor.
+Supported heading-search targets include Markdown headings, [AsciiDoc](asciidoc.md) headings, [Rich Text](rich-text.md) headings (4.22.0), [Typst](typst.md) headings, and [mind-map](mind-maps.md) nodes (using the node ID rather than topic text). Protected notes do not offer heading search. When a Markdown note opens in edit mode, VNote waits for its headings before jumping to the anchor.
 
 ## Links Graph and note links { #links-graph }
 
-Open **Links Graph** to explore connections between notes without changing them. VNote tracks links in notebook metadata for Markdown, Mind Map, Typst, TODO, and [Rich Text](rich-text.md) notes. See the [4.17.0](https://github.com/vnotex/vnote/releases/tag/v4.17.0) and [4.19.0](https://github.com/vnotex/vnote/releases/tag/v4.19.0) release notes.
+Open **Links Graph** to explore connections between notes without changing them. VNote tracks links in notebook metadata for Markdown, [AsciiDoc](asciidoc.md) (4.20.0), Mind Map, Typst, TODO, and [Rich Text](rich-text.md) notes. You can assign a custom keyboard shortcut to `LinksGraph` in **Settings → Shortcuts** (4.20.0).
 
 - Open **Links Graph** from the view toolbar to inspect incoming and outgoing references around the active note. Selecting a node reveals its neighbors one hop at a time, and selecting a link arrow loads source snippets and lets you jump to the exact source occurrence.
 - If a graph contains unresolved targets, the unavailable-targets banner offers **Details** and **Close** actions ([4.17.0](https://github.com/vnotex/vnote/releases/tag/v4.17.0)).
@@ -179,7 +183,7 @@ Beyond plain copy and paste, the Markdown editor has several helpers for moving 
 - **Cross Copy** — in **read mode**, select the rendered content and use **Cross Copy** from the context menu to copy it as rich text tuned for a specific target application. VNote rewrites the underlying HTML per target — options include **No Background**, **Evernote**, **OneNote**, **Microsoft Word**, **WeChat Public Account Editor**, and **Raw HTML** — so the formatting survives when you paste into that app.
 - **Parse to Markdown and Paste** — when the clipboard contains HTML (for example content copied from a web page), use **Parse to Markdown and Paste** from the editor's context menu (default `Ctrl+G, Ctrl+P`) to convert that HTML to Markdown and insert it. If **Fetch images to local in Parse To Markdown And Paste** is enabled in [Settings](../customization/settings.md), remote images in the pasted content are downloaded into the note's assets and their links rewritten.
 
-HTML-to-Markdown paste preserves preformatted and class-hinted code blocks, including indentation, language hints, and embedded fences, without copying code-block controls or swallowing surrounding prose (4.13). Formula paste prefers annotated TeX in KaTeX/MathML HTML, falls back to supported MathML when annotations are missing, and preserves inline/display placement without duplicate rendered text (4.14.x). Later fixes improve named functions, limits, upright identifiers, spacing, trailing TeX commands, and identifier font variants. See [Math & Diagrams](math-and-diagrams.md#pasting-formulas) for the formula workflow.
+HTML-to-Markdown paste preserves preformatted and class-hinted code blocks, including indentation, language hints, and embedded fences, without copying code-block controls or swallowing surrounding prose (4.13). Merged-cell HTML tables are kept as HTML when pasted into Markdown (4.21.0), adjacent inline formatting runs are merged cleanly, and a status bar indicator appears while **Parse to Markdown and Paste** runs (4.22.0). Formula paste prefers annotated TeX in KaTeX/MathML HTML, recovers supported MathML when annotations are missing, converts Microsoft Word **OMML** formulas to TeX (4.22.0), and preserves inline/display placement without duplicate rendered text. See [Math & Diagrams](math-and-diagrams.md#pasting-formulas) for the formula workflow.
 
 ![The Insert From Clipboard popup, offering Insert As Link or Insert As Text](../assets/screenshots/link-insert.webp){ .screenshot loading=lazy }
 

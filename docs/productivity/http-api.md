@@ -1,6 +1,6 @@
 # HTTP API
 
-VNote 4.14 introduced an optional **HTTP API** for local automation clients and agents. It runs inside the normal primary VNote application, not as a headless service or an MCP server. This guide targets VNote 4.14.4; the [upstream API guide](https://github.com/vnotex/vnote/blob/v4.14.4/docs/http-api.md) and [OpenAPI contract](https://github.com/vnotex/vnote/blob/v4.14.4/docs/http-api.openapi.yaml) describe the full protocol.
+VNote 4.14 introduced an optional **HTTP API** for local automation clients and agents (and VNote 4.21.0 added the companion [`vnote-cli`](vnote-cli.md) client). It runs inside the normal primary VNote application, not as a headless service or an MCP server. See the [upstream API guide](https://github.com/vnotex/vnote/blob/v4.22.0/docs/http-api.md) and [OpenAPI contract](https://github.com/vnotex/vnote/blob/v4.22.0/docs/http-api.openapi.yaml) for the full protocol.
 
 ## Enable a client
 
@@ -23,6 +23,8 @@ Tokens can be issued while the listener is disabled. A **Never** expiry does not
 | `notes:read-live` | Additionally read the active editor's live content with `view=live`; also requires `notes:read`. |
 | `notes:write` | Create an empty Markdown/text note, replace or append content, and rename supported notes. |
 | `notes:trash` | Move supported ordinary notes to reversible trash; separate from write permission. |
+| `notes:offline` | Allow [`vnote-cli`](vnote-cli.md) to read saved notes and search while VNote is closed; also requires `notes:read` (4.21.0). |
+| `notes:offline-write` | Allow `vnote-cli` to create, replace, append, and rename notes while VNote is closed; requires `notes:offline`, `notes:read`, and `notes:write` (4.21.0). |
 
 Grants name specific notebooks, not arbitrary filesystem paths. Both **raw** and **bundled** notebooks support authorized reads and supported Markdown/text mutations, but only while open. Use the stable notebook/node IDs returned by the API, not a path constructed from a displayed name. Removing and re-adding a raw notebook is not identity-preserving.
 
@@ -31,6 +33,10 @@ Grants name specific notebooks, not arbitrary filesystem paths. Both **raw** and
 - **Saved reads and search** use persisted content, not unsaved editor text. A live read needs the additional permission, returns `dirty`, and does not save the editor. If no active writer is available, the response explicitly falls back to `view=saved`.
 - **Dirty editors** are not silently saved or overwritten by API mutations. Resolve `unsaved_changes` with the note's owner before attempting a new change.
 - **Trash is reversible only**. Raw notebooks report `capabilities.trash=false`; an otherwise valid DELETE can be accepted with `202` and later fail with `unsupported_trash` (`422`), `committed=false`, and `saved=false`. There is no permanent-delete fallback.
+
+### Offline client grants { #offline-client-grants }
+
+The two offline permissions (`notes:offline` and `notes:offline-write`) apply only to the local [`vnote-cli`](vnote-cli.md) client when VNote is closed; neither enables additional HTTP routes. Both start unchecked when issuing a token, and existing tokens do not gain offline writes merely by having `notes:offline` and `notes:write`. Exit VNote normally before running `vnote-cli --auth client --backend local`. While offline grants exist, the token registry uses a versioned format rejected by older VNote releases — revoke offline grants before downgrading, and never delete `tokens.pending` or restore an older `tokens.json`.
 
 ## Read-only PowerShell example
 

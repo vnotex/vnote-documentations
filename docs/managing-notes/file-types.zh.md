@@ -7,13 +7,14 @@ VNote 的笔记就是磁盘上的文件，而 VNote 会根据扩展名识别若�
 | 类型 | 扩展名 | 打开方式 | 能否新建笔记？ |
 |------|--------|----------|----------------|
 | **Markdown** | `.md`、`.mkd`、`.rmd`、`.markdown` | Markdown 编辑器 | 可以 |
+| **AsciiDoc** | `.adoc`、`.asciidoc`、`.asc` | [原生 AsciiDoc 编辑器与阅读视图](../editing/asciidoc.md) | 可以 |
 | **Text（文本）** | `.txt`、`.text`、`.log`、许多源代码与配置文件后缀，以及任何被识别为纯文本的文件 | 文本编辑器 | 可以 |
 | **Rich Text（富文本）** | `.vhtml` | [富文本编辑器](../editing/rich-text.md) | 可以 |
 | **Mind Map（思维导图）** | `.mmm`（首选）、`.emind` | 原生思维导图编辑器 | 可以 |
 | **Typst** | `.typst` | [原生 Typst 编辑器与 PDF 预览](../editing/typst.md) | 可以 |
 | **TODO** | `.todo` | [原生 TODO 规划器](../productivity/todo-planner.md) | 可以 |
 | **PDF** | `.pdf` | [内置 PDF 阅读器](pdf-viewer.md) | 不可以——仅供查看 |
-| **Image（图片）** | 文件关联中配置的图片后缀，如 `.png`、`.jpg` 和 `.webp` | 只读图片查看器 | 不可以——仅供查看 |
+| **Image（图片）** | 文件关联中配置的图片后缀，如 `.png`、`.jpg`、`.webp` 和 `.gif` | 只读图片查看器（自 4.22.0 起支持 GIF 动图播放） | 不可以——仅供查看 |
 | **Others（其他）** | 其余任何文件 | 系统应用 | 可以——不会添加扩展名 |
 
 Markdown 是核心笔记类型，享有 VNote 完整的编辑体验——参见[编辑](../editing/index.md)。文本与源代码文件在[文本编辑器](../editing/text.md)中打开；思维导图则是一种独立的可视化笔记类型，详见[思维导图](../editing/mind-maps.md)。
@@ -34,10 +35,10 @@ TODO 笔记提供基于 Markdown 的任务规划界面，自动保存独立于�
 
 ### 加密笔记的例外
 
-捆绑笔记本可保护 Markdown、文本和思维导图笔记的正文。[VNote 4.19.0](https://github.com/vnotex/vnote/blob/v4.19.0/src/controllers/newnotecontroller.cpp) 不支持加密富文本、Typst 和 TODO 笔记。受保护的笔记不是供外部程序直接处理的普通明文文件：VNote 会先解锁，再根据受保护笔记的类型选择编辑器。不要通过重命名加密文件的扩展名来转换类型，也不要期待外部编辑器能读取其正文。支持的操作与保护范围参见[加密笔记](encrypted-notes.md)。
+捆绑笔记本可保护 Markdown、文本和思维导图笔记的正文。VNote 不支持加密 AsciiDoc、富文本、Typst 和 TODO 笔记。受保护的笔记不是供外部程序直接处理的普通明文文件：VNote 会先解锁，再根据受保护笔记的类型选择编辑器。不要通过重命名加密文件的扩展名来转换类型，也不要期待外部编辑器能读取其正文。支持的操作与保护范围参见[加密笔记](encrypted-notes.md)。
 
 ## 新建笔记
 
-在**新建笔记**的**类型**下拉框中，可选择 **Markdown**、**Text**、**Rich Text**、**Mind Map**、**Typst**、**TODO** 或 **Others**。选择 **Others** 会创建一个不添加扩展名的文件。PDF 和 Image 是只读类型：请打开已有文件，而非新建这些类型的笔记。VNote 仍可将支持的笔记*导出*为 PDF——参见[导出](../productivity/export.md)与 [Typst](../editing/typst.md)。
+在**新建笔记**的**类型**下拉框中，可选择 **Markdown**、**AsciiDoc**、**Text**、**Rich Text**、**Mind Map**、**Typst**、**TODO** 或 **Others**。选择 **Others** 会创建一个不添加扩展名的文件。PDF 和 Image 是只读类型：请打开已有文件，而非新建这些类型的笔记。VNote 仍可将支持的笔记*导出*为 PDF——参见[导出](../productivity/export.md)与 [Typst](../editing/typst.md)。
 
 由于一切皆为文件，你也可以把上述任意类型的文件放入磁盘上的笔记本文件夹中，VNote 会用对应的编辑器或查看器打开受支持的类型，并将 **Others（其他）**交给系统应用。

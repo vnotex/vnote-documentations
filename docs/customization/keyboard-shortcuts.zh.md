@@ -66,6 +66,12 @@ VNote 的部分快捷键是组合序列，写作以逗号分隔的两部分。�
 
 在 Markdown 中，`Ctrl+8` 插入未完成任务列表项，`Ctrl+9` 插入已完成任务列表项。这两个默认按键在 4.13 取代了无序/有序列表绑定。
 
+## 窗口内导航、滚动与链接关系图 { #per-window-navigation }
+
+- **位置历史（`NavigateBack` / `NavigateForward`）：**自 [4.22.0](https://github.com/vnotex/vnote/releases/tag/v4.22.0) 起，按 `Alt+Left` 与 `Alt+Right` 可在当前窗口的编辑与阅读位置历史中后退或前进。
+- **键盘滚动：**自 4.22.0 起，所有笔记视图窗口均支持使用 `Ctrl+Up` 与 `Ctrl+Down` 滚动内容。
+- **链接关系图（`LinksGraph`）：**自 [4.20.0](https://github.com/vnotex/vnote/releases/tag/v4.20.0) 起，**链接关系图**在 `editor.core.shortcuts.LinksGraph` 下提供可配置的编辑器快捷键（默认未绑定，可在**设置 → 快捷键**中指定）。
+
 ## 调色板 { #color-palettes }
 
 在[富文本](../editing/rich-text.md)笔记和[思维导图](../editing/mind-maps.md)中，按 `Ctrl+Shift+C` 打开**文字颜色**调色板（`TypeTextColor`），按 `Ctrl+Shift+B` 打开**背景色**调色板（`TypeBackgroundColor`，在思维导图中为所选节点的填充色）。输入色块上的两位数字即可应用该颜色，输入 `11` 选择**自动**，按 `Esc` 取消。在**编辑器**范围下可更改这两个共用快捷键；思维导图属性面板的 `C` 和 `F` 快捷键与它们相互独立。

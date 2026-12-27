@@ -10,13 +10,16 @@ VNote 是一款免费、开源的笔记应用，致力于让记录、整理和�
 
 ![VNote 主窗口](assets/screenshots/main.webp){ .screenshot }
 
-!!! info "适用于 VNote 4.19.0 的文档"
-    本指南适用于 [VNote 4.19.0](https://github.com/vnotex/vnote/releases/tag/v4.19.0)，并保留自 4.13.0 起的升级说明。升级时，请查看[平台要求](getting-started/installation.md#requirements)、[默认打开模式重置](editing/editor-basics.md#edit-mode-and-read-mode)、[剪贴板图片默认格式](editing/images-and-image-host.md)、[笔记本任务信任](productivity/tasks.md)和[加密笔记格式变化](managing-notes/encrypted-notes.md)。持续构建的行为可能与本指南不同。
+!!! info "适用于 VNote 4.22.0 的文档"
+    本指南适用于 [VNote 4.22.0](https://github.com/vnotex/vnote/releases/tag/v4.22.0)（后续 `master` 持续构建的差异会在相关章节单独注明），并保留自 4.13.0 起的升级说明。升级时，请查看[平台要求](getting-started/installation.md#requirements)、[Aurora Light 默认主题迁移](customization/themes-and-styles.md#themes)、[默认打开模式重置](editing/editor-basics.md#edit-mode-and-read-mode)、[剪贴板图片默认格式](editing/images-and-image-host.md)、[笔记本任务信任](productivity/tasks.md)和[加密笔记格式变化](managing-notes/encrypted-notes.md)。
 
 ## 近期版本 { #recent-releases }
 
 | 稳定版本 | 主要变化与使用指南 |
 | --- | --- |
+| [4.22.0](https://github.com/vnotex/vnote/releases/tag/v4.22.0) · 2026-12-27 | 新增 [Aurora Light 与 Aurora Dark](customization/themes-and-styles.md#themes) 主题并将 Aurora Light 设为默认主题，更快更流畅的 Markdown 读写切换，统一的 [ImageViewer 图片浮层](editing/images-and-image-host.md#viewing-images)（支持 GIF 动图与 `Ctrl+Click` 查看），Word OMML 公式粘贴，VB.NET/VBA 代码高亮，富文本 `#` 标题搜索，`Alt+Left`/`Alt+Right` [位置历史导航](customization/keyboard-shortcuts.md)，`Ctrl+Up`/`Ctrl+Down` 滚动，以及笔记本资源管理器**全部收起**按钮。 |
+| [4.21.0](https://github.com/vnotex/vnote/releases/tag/v4.21.0) · 2026-12-24 | 在[标签](managing-notes/tags.md)面板与搜索中支持 Markdown 行内 `#标签` 与 YAML frontmatter 标签及 `Ctrl+N` 标签补全，推出独立命令行客户端 [`vnote-cli`](productivity/vnote-cli.md)（支持 IPC、HTTP、离线本地访问与 JSON RPC），支持从本地目录或 GitHub/Gitee [安装与更新主题](customization/themes-and-styles.md#add-a-theme)，表格行列移动/复制/剪切/粘贴与调整表格大小，AsciiDoc 高亮评论，Vi `:s` 替换，以及“计划”视图快速添加默认今天截止。 |
+| [4.20.0](https://github.com/vnotex/vnote/releases/tag/v4.20.0) · 2026-12-20 | 新增原生 [AsciiDoc](editing/asciidoc.md) 笔记（含独立四档标记隐藏预设、图表与原生导出）、Markdown [高亮评论](editing/editor-basics.md#highlight-comments)、交互式表格图片与链接编辑、[TODO 规划器](productivity/todo-planner.md)任务备注图片与归档资源迁移、富文本标题编号与**清除格式**、Typst 格式化工具栏以及可自定义的链接关系图快捷键。 |
 | [4.19.0](https://github.com/vnotex/vnote/releases/tag/v4.19.0) · 2026-12-17 | 新建[富文本笔记](editing/rich-text.md)、[自定义快捷键](customization/keyboard-shortcuts.md)、[固定标签页与恢复阅读位置](editing/editor-basics.md#tabs-splits-and-navigation)，以及通过[统一入口](search/united-entry.md)浏览当前文件夹。另有 [TODO 规划器](productivity/todo-planner.md)和[思维导图](editing/mind-maps.md)改进、WaveDrom 安全修复及 [Windows ARM64 压缩包](getting-started/installation.md)。 |
 | [4.18.0](https://github.com/vnotex/vnote/releases/tag/v4.18.0) · 2026-12-13 | [插入链接时搜索标题](editing/editor-basics.md#insert-link)、跳转到 Typst 标题和思维导图节点、配置 [WebDAV 集合接管与 TLS 选项](managing-notes/notebook-sync.md)、在[笔记本路径](managing-notes/notebooks-folders-notes.md)中使用变量，以及在 Windows 上下载[导出工具](productivity/export.md#windows-tools)。 |
 | [4.17.1](https://github.com/vnotex/vnote/releases/tag/v4.17.1) · 2026-12-10 | 折叠预览块标题行收起并以 `···` 显示，选中内部文本输入格式标记时自动去除外层行内标记并保留表格单元格选区，修复围栏代码块高亮越界和资源管理器嵌套文件夹重载问题，并改善 Windows 10 1903 以下版本的打包兼容性。 |
@@ -37,7 +40,7 @@ VNote 是一款免费、开源的笔记应用，致力于让记录、整理和�
 
 无论是记录生活、构建个人知识库、整理学习笔记、撰写文档，还是梳理灵感与想法，VNote 都能为你提供一个舒适、统一的工作空间。
 
-VNote 尤其擅长 **Markdown**，将强大的编辑体验与实用的笔记管理功能结合在一起。你还可以直接为[**富文本笔记**](editing/rich-text.md)排版，编辑**思维导图**、**Typst 文档**和**纯文本文件**，并使用 [**TODO 规划器**](productivity/todo-planner.md)管理任务。
+VNote 尤其擅长 **Markdown**，将强大的编辑体验与实用的笔记管理功能结合在一起。你还可以编写原生 [**AsciiDoc**](editing/asciidoc.md) 与 [**Typst**](editing/typst.md) 文档，直接为[**富文本笔记**](editing/rich-text.md)排版，编辑**思维导图**和**纯文本文件**，使用 [**TODO 规划器**](productivity/todo-planner.md)管理任务，并通过 [`vnote-cli`](productivity/vnote-cli.md) 在终端自动化管理笔记本。
 
 ## 为什么选择 VNote
 

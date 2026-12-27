@@ -29,7 +29,7 @@ Look in:
 
 Combining these lets you go from a broad "find this phrase anywhere" to a narrow "find this name in this folder."
 
-With the file pattern left empty, content search includes **Markdown**, **Text** (including supported source/configuration suffixes), [**Rich Text**](../editing/rich-text.md), **Mind Map**, **Typst**, and **TODO** by default. **PDF**, **Image**, and **Others** are excluded. An explicit file pattern overrides this type filter: use `*.vhtml` for Rich Text notes or `*` or `*.*` for all types. This does not turn binary formats into searchable rendered text. See [File Types](../managing-notes/file-types.md), the [registry pinned by VNote 4.19.0](https://github.com/vnotex/vxcore/blob/e562030967a8514063dcdd5129afa118427ffc04/src/core/filetype_config.cpp), and [image-type handling](https://github.com/vnotex/vnote/blob/v4.19.0/src/core/services/filetypecoreservice.cpp).
+With the file pattern left empty, content search includes **Markdown**, **AsciiDoc**, **Text** (including supported source/configuration suffixes), [**Rich Text**](../editing/rich-text.md), **Mind Map**, **Typst**, and **TODO** by default. **PDF**, **Image**, and **Others** are excluded. An explicit file pattern overrides this type filter: use `*.vhtml` for Rich Text notes, `*.adoc` for AsciiDoc notes, or `*` or `*.*` for all types. This does not turn binary formats into searchable rendered text. See [File Types](../managing-notes/file-types.md).
 
 Content search skips [encrypted note bodies](../managing-notes/encrypted-notes.md), even when a protected view is unlocked, and reports how many protected notes were excluded. File patterns do not bypass this protection. Names, folders, and tags remain searchable.
 

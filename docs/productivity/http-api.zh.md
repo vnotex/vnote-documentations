@@ -1,6 +1,6 @@
 # HTTP 接口
 
-VNote 4.14 引入了可选的 **HTTP API**，供本机自动化客户端与智能体使用。它运行在正常的主 VNote 应用中，并非无界面服务或 MCP 服务器。本指南适用于 VNote 4.14.4；完整协议参见[上游 API 指南](https://github.com/vnotex/vnote/blob/v4.14.4/docs/http-api.md)及 [OpenAPI 契约](https://github.com/vnotex/vnote/blob/v4.14.4/docs/http-api.openapi.yaml)。
+VNote 4.14 引入了可选的 **HTTP API**，供本机自动化客户端与智能体使用（VNote 4.21.0 进一步推出了配套的 [`vnote-cli`](vnote-cli.md) 命令行客户端）。它运行在正常的主 VNote 应用中，并非无界面服务或 MCP 服务器。完整协议参见[上游 API 指南](https://github.com/vnotex/vnote/blob/v4.22.0/docs/http-api.md)及 [OpenAPI 契约](https://github.com/vnotex/vnote/blob/v4.22.0/docs/http-api.openapi.yaml)。
 
 ## 启用客户端 { #enable-a-client }
 
@@ -23,6 +23,8 @@ VNote 4.14 引入了可选的 **HTTP API**，供本机自动化客户端与智�
 | `notes:read-live` | 额外允许通过 `view=live` 读取活动编辑器的实时内容；同时需要 `notes:read`。 |
 | `notes:write` | 创建空白 Markdown/文本笔记、替换或追加内容，以及重命名受支持的笔记。 |
 | `notes:trash` | 将受支持的普通笔记移入可恢复的回收站；独立于写入权限。 |
+| `notes:offline` | 允许 [`vnote-cli`](vnote-cli.md) 在 VNote 关闭时离线读取已保存笔记与搜索；同时需要 `notes:read`（4.21.0）。 |
+| `notes:offline-write` | 允许 `vnote-cli` 在 VNote 关闭时离线创建、替换、追加和重命名笔记；需要 `notes:offline`、`notes:read` 与 `notes:write`（4.21.0）。 |
 
 授权指向特定笔记本，而非任意文件系统路径。**原始笔记本**和**捆绑笔记本**都支持授权读取及受支持的 Markdown/文本修改，但笔记本必须处于打开状态。请使用 API 返回的稳定笔记本/节点 ID，而非根据显示名称拼接路径。移除原始笔记本后重新添加，不会保留原来的身份标识。
 
@@ -31,6 +33,10 @@ VNote 4.14 引入了可选的 **HTTP API**，供本机自动化客户端与智�
 - **已保存内容读取和搜索**使用已持久化的内容，而非编辑器中的未保存文本。实时读取需要额外权限，会返回 `dirty`，但不会保存编辑器。如果没有活动写入视图，响应会明确回退到 `view=saved`。
 - **有未保存修改的编辑器**不会被 API 修改操作静默保存或覆盖。遇到 `unsaved_changes` 时，请先由笔记所有者处理，再考虑新的修改。
 - **移入回收站必须可恢复**。原始笔记本报告 `capabilities.trash=false`；其他条件合法的 DELETE 可能先收到 `202`，随后以 `unsupported_trash`（`422`）、`committed=false` 和 `saved=false` 失败。不会回退到永久删除。
+
+### 离线客户端授权 { #offline-client-grants }
+
+两项离线权限（`notes:offline` 与 `notes:offline-write`）仅在 VNote 关闭时供本地 [`vnote-cli`](vnote-cli.md) 使用，不会开放额外的 HTTP 接口。签发令牌时两项默认均不勾选；已有令牌即使同时具备 `notes:offline` 和 `notes:write`，也不会自动获得离线写入权限。运行 `vnote-cli --auth client --backend local` 前请正常退出 VNote。存在离线授权时，令牌注册表会使用旧版 VNote 拒绝的版本化格式——降级前请先撤销离线授权，切勿删除 `tokens.pending` 或恢复旧版 `tokens.json`。
 
 ## 只读 PowerShell 示例 { #read-only-powershell-example }
 

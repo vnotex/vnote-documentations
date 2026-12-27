@@ -7,13 +7,14 @@ A VNote note is just a file on disk, and VNote recognizes a handful of built-in 
 | Type | Extensions | Opens in | Create as a new note? |
 |------|------------|----------|-----------------------|
 | **Markdown** | `.md`, `.mkd`, `.rmd`, `.markdown` | Markdown editor | Yes |
+| **AsciiDoc** | `.adoc`, `.asciidoc`, `.asc` | [Native AsciiDoc editor and reader](../editing/asciidoc.md) | Yes |
 | **Text** | `.txt`, `.text`, `.log`, many source and configuration suffixes, and any other file detected as plain text | Text editor | Yes |
 | **Rich Text** | `.vhtml` | [Rich Text editor](../editing/rich-text.md) | Yes |
 | **Mind Map** | `.mmm` (preferred), `.emind` | Native mind-map editor | Yes |
 | **Typst** | `.typst` | [Native Typst editor and PDF preview](../editing/typst.md) | Yes |
 | **TODO** | `.todo` | [Native TODO Planner](../productivity/todo-planner.md) | Yes |
 | **PDF** | `.pdf` | [Built-in PDF viewer](pdf-viewer.md) | No — view only |
-| **Image** | image suffixes configured in File Associations, such as `.png`, `.jpg`, and `.webp` | Read-only image viewer | No — view only |
+| **Image** | image suffixes configured in File Associations, such as `.png`, `.jpg`, `.webp`, and `.gif` | Read-only image viewer (with animated GIF support since 4.22.0) | No — view only |
 | **Others** | anything else | System application | Yes — no extension is added |
 
 Markdown is the core note type and gets VNote's full editing experience — see [Editing](../editing/index.md). Text and source files open in the [text editor](../editing/text.md), and mind maps are a distinct visual note type covered in [Mind Maps](../editing/mind-maps.md).
@@ -34,10 +35,10 @@ On Windows, the same page also manages per-user **Read in VNote** and **Edit in 
 
 ### Encrypted-note exception
 
-Bundled notebooks can protect the bodies of Markdown, text, and mind-map notes. [VNote 4.19.0](https://github.com/vnotex/vnote/blob/v4.19.0/src/controllers/newnotecontroller.cpp) does not offer encryption for Rich Text, Typst, or TODO notes. Protected notes are not ordinary plaintext files for external programs: VNote unlocks them and uses their protected note type to choose the editor. Do not rename an encrypted file's extension to convert it or expect an external editor to read it. See [Encrypted Notes](encrypted-notes.md) for supported operations and protection limits.
+Bundled notebooks can protect the bodies of Markdown, text, and mind-map notes. VNote does not offer encryption for AsciiDoc, Rich Text, Typst, or TODO notes. Protected notes are not ordinary plaintext files for external programs: VNote unlocks them and uses their protected note type to choose the editor. Do not rename an encrypted file's extension to convert it or expect an external editor to read it. See [Encrypted Notes](encrypted-notes.md) for supported operations and protection limits.
 
 ## Creating notes
 
-In **New Note**, the **Type** dropdown offers **Markdown**, **Text**, **Rich Text**, **Mind Map**, **Typst**, **TODO**, and **Others**. Choose **Others** to create a file without adding an extension. PDF and Image are view-only types: open existing files rather than creating new notes of those types. VNote can still *export* supported notes to PDF — see [Export](../productivity/export.md) and [Typst](../editing/typst.md).
+In **New Note**, the **Type** dropdown offers **Markdown**, **AsciiDoc**, **Text**, **Rich Text**, **Mind Map**, **Typst**, **TODO**, and **Others**. Choose **Others** to create a file without adding an extension. PDF and Image are view-only types: open existing files rather than creating new notes of those types. VNote can still *export* supported notes to PDF — see [Export](../productivity/export.md) and [Typst](../editing/typst.md).
 
 Because everything is just files, you can also drop files of any of these types into a notebook folder on disk, and VNote opens supported types in the matching editor or viewer and hands **Others** to the system application.

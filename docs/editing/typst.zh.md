@@ -69,9 +69,9 @@ Windows 上的 VNote 4.12，英文界面，使用上方的合成示例。
 
 ## 插入图片、链接与文件 { #insert-images-links-and-files }
 
-使用工具栏的**插入图片（Insert Image）**和[智能**插入链接（Insert Link）**](editor-basics.md#insert-link)，或向源码编辑器粘贴/拖放资源。根据内容，可选项包括**插入为图片（Insert As Image）**、**插入为相对图片链接（Insert As Relative Image Link）**、**插入为链接（Insert As Link）**、**插入为相对链接（Insert As Relative Link）**、**添加附件并插入链接（Attach And Insert Link）**、**插入为文本（Insert As Text）**和**插入文件内容（Insert File Content）**。文件内容插入要求本地纯文本文件；仅在笔记能够存储附件时提供附件插入。**粘贴为纯文本（Paste as Plain Text）**可以绕过资源插入选项。自 [4.17.0](https://github.com/vnotex/vnote/releases/tag/v4.17.0) 起，Typst 笔记链接同样支持基于元数据的链接跟踪与[链接关系图](editor-basics.md#links-graph)预览。
+自 [4.20.0](https://github.com/vnotex/vnote/releases/tag/v4.20.0) 起，Typst 编辑工具栏与 Markdown 对齐，支持文本格式化与表格插入。使用工具栏的**插入图片（Insert Image）**和[智能**插入链接（Insert Link）**](editor-basics.md#insert-link)，或向源码编辑器粘贴/拖放资源。根据内容，可选项包括**插入为图片（Insert As Image）**、**插入为相对图片链接（Insert As Relative Image Link）**、**插入为链接（Insert As Link）**、**插入为相对链接（Insert As Relative Link）**、**添加附件并插入链接（Attach And Insert Link）**、**插入为文本（Insert As Text）**和**插入文件内容（Insert File Content）**。文件内容插入要求本地纯文本文件；仅在笔记能够存储附件时提供附件插入。**粘贴为纯文本（Paste as Plain Text）**可以绕过资源插入选项。自 [4.17.0](https://github.com/vnotex/vnote/releases/tag/v4.17.0) 起，Typst 笔记链接同样支持基于元数据的链接跟踪与[链接关系图](editor-basics.md#links-graph)预览。
 
-源码、原位预览和 PDF 中的图片右键操作可查看或复制图片，在地址可用时复制地址，并在能够安全编辑源码时调整尺寸。图片浮层支持缩放和平移，参见[图片与图床](images-and-image-host.md)。
+源码、原位预览和 PDF 中的图片右键操作可查看（自 4.22.0 起亦支持 `Ctrl+Click`）或复制图片、复制渲染预览（**复制原地预览 / Copy In-Place Preview**）、在地址可用时复制地址，并在能够安全编辑源码时调整尺寸。图片浮层支持缩放、平移与 GIF 动图播放，参见[图片与图床](images-and-image-host.md)。
 
 ### 项目边界 { #project-boundaries }
 

@@ -2,17 +2,19 @@
 
 **主题**控制 VNote 的外观——界面、编辑器与阅读模式，以及代码块的语法高亮。VNote 自带若干主题，而且由于主题只是一个装着文件的文件夹，你可以复制一份并加以调整，把 VNote 变成你自己的样子。
 
-## 主题
+## 主题 { #themes }
 
 一个主题对应 `themes` 文件夹内的一个文件夹。通过主工具栏的**设置 → 主题**切换主题，也可以在设置标签页中管理外观。配置文件夹与主题文件夹的位置参见[设置](settings.md)。
 
 ![应用了 Pure 主题的主界面](../assets/screenshots/main-pure.webp){ .screenshot loading=lazy }
 
-### 浅色主题与即时切换
+### 内置主题、Aurora 默认主题与即时切换 { #light-themes-and-live-switching }
 
-内置浅色主题包括 **Pink Shock**、**Lucius**、**Dreamy（梦幻）**和 **Jadeite（翡翠）**。Lucius 采用柔和克制的浅色调，Jadeite 结合亚麻色与青绿色。Dreamy 现采用受 Phycat Mauve 启发的浅色调色板，搭配淡紫背景、梅紫强调色与圆角渐变标题；编辑器和阅读视图的语法颜色也与界面协调一致。
+自 [4.22.0](https://github.com/vnotex/vnote/releases/tag/v4.22.0) 起，VNote 内置了 **Aurora Light** 与 **Aurora Dark** 主题，并将 **Aurora Light** 设为新的默认主题。从低于 4.21.1 的版本升级且原先使用 **Pure** 主题的配置会自动迁移至 **Aurora Light**；其他已保存的主题选择保持不变。4.22.0 同时改善了 **Pure** 与 **Moonlight** 的 WCAG 对比度、焦点环和阅读模式 CSS。
 
-**Native** 主题的内容区域使用系统文字颜色，思维导图也不例外。切换主题会直接刷新已打开 Markdown 笔记的代码块和数学公式语法颜色，无需重新打开，也不会丢失草稿、选区或撤销/重做历史。加密 Markdown 预览同样使用内置主题样式；其限制参见[加密笔记](../managing-notes/encrypted-notes.md)。
+其他内置浅色主题包括 **Pure**、**Pink Shock**、**Lucius**、**Dreamy（梦幻）**、**Jadeite（翡翠）**、**Solarized Light**、**Vue Light** 和 **VX Idea**；内置深色主题包括 **Aurora Dark**、**Moonlight**、**Everforest Dark**、**Solarized Dark**、**VSCode Dark** 和 **Vue Dark**。Lucius 采用柔和克制的浅色调，Jadeite 结合亚麻色与青绿色，Dreamy 采用受 Phycat Mauve 启发的浅色调色板，搭配淡紫背景、梅紫强调色与圆角渐变标题。
+
+**Native** 主题的内容区域使用系统文字颜色，思维导图也不例外。切换主题会直接刷新已打开 Markdown 笔记的代码块、数学公式语法颜色及工具栏布局，无需重新打开，也不会丢失草稿、选区或撤销/重做历史。加密 Markdown 预览同样使用内置主题样式；其限制参见[加密笔记](../managing-notes/encrypted-notes.md)。
 
 VNote 4.14.4 中，除 **Native** 外的内置主题使用更小的树形缩进和水平间距，同时保留行高。切回 Native 会恢复树形视图原有的间距。任务、搜索结果、设置和统一入口也采用了与笔记本、标签及大纲一致的展开/折叠动画。
 
@@ -22,21 +24,20 @@ VNote 4.14.4 中，除 **Native** 外的内置主题使用更小的树形缩进�
 
 要为笔记本导航中的笔记或文件夹着色，请使用其右键菜单中的**标记 → 文字色（Mark → Text）**或**标记 → 背景色（Mark → Background）**。这些菜单替代旧版的标记对话框，各提供 12 种色块。**自动（Auto）**仅清除所选的文字色或背景色覆盖，不重置另一种颜色。这里设置的是笔记本项目颜色，而非思维导图画布中主题的格式。
 
-### LaTeX Light 与 LaTeX Dark
+### LaTeX Light 与 LaTeX Dark（4.22.0 之后的持续构建已移除内置） { #latex-light-and-latex-dark }
 
-内置主题中的 **LaTeX Light** 和 **LaTeX Dark** 追求纸墨般的观感：衬线正文并限制每行宽度、以字重而非仅靠字号区分标题、booktabs 风格的表格（没有竖线也没有斑马纹），以及带边框的块引用。它们覆盖 Markdown 阅读视图、编辑器与导出，因此笔记在屏幕上和纸上看起来一致。
+在 VNote 4.22.0 及更早版本中，**LaTeX Light** 和 **LaTeX Dark** 作为内置主题提供纸墨衬线观感。它们不附带任何字体，会回退到系统中已有的字体；可选安装 **Latin Modern**（书写中文时加上 **Noto Serif CJK**）可获得预期效果。在 4.22.0 之后的持续构建（`master`）中，这两个主题已从内置主题包中移除，可通过 [`vnotex/vx-latex-theme`](https://github.com/vnotex/vx-latex-theme) 作为自定义主题安装。
 
-这两个主题不附带任何字体。它们会回退到你系统中已有的字体；安装 **Latin Modern**——若你书写中文，再加上 **Noto Serif CJK**——即可获得预期效果。
+### 添加、更新与删除主题 { #add-a-theme }
 
-### 添加主题 { #add-a-theme }
+自 [4.21.0](https://github.com/vnotex/vnote/releases/tag/v4.21.0) 起，你可以直接在**设置 → 主题（Theme）**中安装和管理自定义主题：
 
-最简单的起步方式是基于现有主题：
+- **添加（本地）：**选择**本地（Local）**并选取本地主题文件夹，将其复制到用户 `themes` 目录中。
+- **添加（远程）：**选择**远程（Remote）**，选择 **Gitee** 或 **GitHub**，并按 `user/repo` 格式输入仓库。VNote 会显示下载进度对话框，覆盖已有自定义主题前会弹出确认。
+- **更新（Update）：**更新所选远程主题仓库（自 4.22.0 起，若已安装提交已是最新则自动跳过下载）。
+- **删除（Delete）：**删除所选自定义主题（内置主题不可删除；删除当前正在使用的主题时会回退至 **Aurora Light**）。对于远程安装的主题，删除操作会移除该仓库登记及该仓库安装的所有本地自定义主题——确认前请仔细核对确认列表。
 
-1. 复制一个你喜欢的主题的文件夹。
-2. 把它粘贴到**用户配置**文件夹下的 `themes` 文件夹中。
-3. 重命名该文件夹——这将成为主题的名称。
-
-然后按喜好编辑其中的文件。
+如需手动基于现有主题制作自定义主题，可将主题文件夹复制到**用户配置**文件夹下的 `themes` 目录，重命名后按需编辑其中的文件。
 
 ### 主题里有什么
 
@@ -44,7 +45,7 @@ VNote 4.14.4 中，除 **Native** 外的内置主题使用更小的树形缩进�
 
 - `palette.json`——主题的调色板；定义在整个主题中复用的颜色。
 - `interface.qss`——一份 [Qt 样式表](http://doc.qt.io/qt-5/stylesheet-reference.html)，为每个控件设置样式；它使用 `palette.json` 中的颜色。
-- `text-editor.theme`——文本、Markdown 和[富文本](../editing/rich-text.md)编辑器的样式。富文本样式可参考 [Pure 主题](https://github.com/vnotex/vnote/blob/v4.19.0/src/data/extra/themes/pure/text-editor.theme)中 `richtext-styles` 下的 `CodeBlock`、`InlineCode`、`Blockquote` 和 `Link`。
+- `text-editor.theme`——文本、Markdown、[AsciiDoc](../editing/asciidoc.md) 和[富文本](../editing/rich-text.md)编辑器的样式（自 4.20.0 起包含独立 AsciiDoc 样式，自 4.21.0 起包含 `TableHeader` 样式）。富文本样式可参考 [Pure 主题](https://github.com/vnotex/vnote/blob/v4.22.0/src/data/extra/themes/pure/text-editor.theme)中 `richtext-styles` 下的 `CodeBlock`、`InlineCode`、`Blockquote` 和 `Link`。
 - `web.css`——Markdown**阅读模式**的样式表。
 - 自 4.16.0 起，阅读模式和独立导出中的代码块语法高亮改用基于主题的原生 **KSyntax** 配色，取代了旧版的 Prism `highlight.css`。
 - `icons/`——可选的自定义图标文件夹。

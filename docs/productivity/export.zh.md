@@ -1,6 +1,6 @@
 # 导出
 
-VNote 可将 Markdown、纯文本、[富文本](../editing/rich-text.md)、思维导图和原生 Typst 笔记导出为便于分享的格式。自 [VNote 4.13](https://github.com/vnotex/vnote/releases/tag/v4.13.0) 起，导出目标和选项随所选源类型变化。**自定义（Custom）**命令（例如 **Pandoc**）可提供其他格式。
+VNote 可将 Markdown、[AsciiDoc](../editing/asciidoc.md)、纯文本、[富文本](../editing/rich-text.md)、思维导图和原生 Typst 笔记导出为便于分享的格式。自 [VNote 4.13](https://github.com/vnotex/vnote/releases/tag/v4.13.0) 起，导出目标和选项随所选源类型变化。对于受支持的类型，**自定义（Custom）**命令（例如 **Pandoc**）可提供其他格式。
 
 ## 发起导出 { #starting-an-export }
 
@@ -19,11 +19,12 @@ VNote 可将 Markdown、纯文本、[富文本](../editing/rich-text.md)、思�
 | 源类型 | 可用目标 |
 | --- | --- |
 | Markdown 或纯文本 | Markdown、HTML、PDF、自定义 |
+| AsciiDoc（`.adoc`、`.asciidoc`、`.asc`） | AsciiDoc（原生源文件）、HTML、PDF |
 | 富文本（`.vhtml`） | Markdown（转换为 `.md`）、HTML、PDF、自定义 |
 | 思维导图 | MindMap（`.mmm` 源文件）、Markdown、HTML、PDF、自定义 |
 | Typst | Typst（`.typst` 源文件）、HTML、PDF、自定义 |
 
-因此，混合选择 Markdown/Typst 时提供 HTML、PDF 和自定义，不提供 Markdown 或 Typst 源文件输出。不支持的选项会隐藏；混合选择中，可见选项可能仅对兼容的源类型生效。参见 [4.19.0 导出目标与选项](https://github.com/vnotex/vnote/blob/v4.19.0/src/export/exportbuiltinrenderers.cpp)。
+因此，混合选择 Markdown/Typst 时提供 HTML、PDF 和自定义，而混合选择 Markdown/AsciiDoc 时仅提供 HTML 和 PDF（AsciiDoc 不支持**自定义**目标）。不支持的选项会隐藏；混合选择中，可见选项可能仅对兼容的源类型生效。参见 [4.22.0 导出目标与选项](https://github.com/vnotex/vnote/blob/v4.22.0/src/export/exportbuiltinrenderers.cpp)。
 
 ## 在 Windows 上下载导出工具 { #windows-tools }
 
@@ -34,7 +35,7 @@ VNote 可将 Markdown、纯文本、[富文本](../editing/rich-text.md)、思�
 
 ## 源文件副本 { #source-copies }
 
-选择 **Typst** 或 **MindMap** 可保留原生源码，而不是转换成 Markdown。内部相对路径图片会连同其目录结构一起复制。绝对路径、远程资源及越出源目录的路径不会被打包。Typst 导入文件和动态图片引用同样不会被打包；请检查导出日志，并自行提供所需依赖。勾选**导出附件（Export attachments）**可另外复制笔记的附件文件夹；源文件导出不是通用的项目打包器。
+选择 **AsciiDoc**、**Typst** 或 **MindMap** 可保留原生源码，而不是转换成 Markdown。内部相对路径图片会连同其目录结构一起复制。绝对路径、远程资源及越出源目录的路径不会被打包。Typst 导入文件和动态图片引用同样不会被打包；请检查导出日志，并自行提供所需依赖。勾选**导出附件（Export attachments）**可另外复制笔记的附件文件夹；源文件导出不是通用的项目打包器。
 
 ## Markdown
 
@@ -50,7 +51,7 @@ HTML 使用所选主题的配色，包括表格边框等主题颜色。**添加�
 
 ## PDF
 
-**Typst** 使用内置的原生编译器，保留作者指定的页面布局。它不使用网页渲染/语法样式、基于 HTML 的 PDF 页面布局控件、`wkhtmltopdf` 或 PDF **合并为单个文件（All-in-one）**。参见 [Typst PDF 输出](../editing/typst.md#pdf-output-and-printing)。
+**Typst** 使用内置的原生编译器，保留作者指定的页面布局；它不使用网页渲染/语法样式、基于 HTML 的 PDF **页面布局（Page layout）**控件、`wkhtmltopdf`、自定义导出样式或 PDF **合并为单个文件（All-in-one）**（参见 [Typst PDF 输出](../editing/typst.md#pdf-output-and-printing)）。**AsciiDoc** 使用各自的原生 PDF 导出路径并支持**页面布局**设置，但同样不使用 `wkhtmltopdf`、自定义导出样式或 PDF **合并为单个文件**（参见 [AsciiDoc](../editing/asciidoc.md#export)）。
 
 **Markdown、文本、富文本和思维导图**可设置**页面布局（Page layout）**，直接导出为 `PDF` 或通过 `wkhtmltopdf` 工具导出。勾选**使用 wkhtmltopdf（支持大纲）**可获得文档**大纲**（书签）支持；仅对它生效的 **Wkhtmltopdf 路径**和 **Wkhtmltopdf 参数**两个字段在该选项关闭时呈灰色不可用。
 

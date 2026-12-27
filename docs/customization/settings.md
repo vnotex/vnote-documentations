@@ -41,6 +41,8 @@ The Markdown view's toolbar menu offers **Markers Concealment** presets: **None*
 
 **Settings → Markdown Editor → Read → Auto Section Number** is off by default for new or missing settings since 4.15.0; saved preferences are preserved. Edit-mode numbering remains off by default, while the Outline default and each window's **Allow Auto Section Number** remain on. See [Heading numbering](../editing/editor-basics.md#heading-numbering) for these separate controls.
 
+Under **Settings → Markdown Editor**, **Suggest tags when typing #** (enabled by default since 4.21.0) controls automatic hashtag completion in the `Ctrl+N` popup; turn it off to keep manual completion only. [AsciiDoc](../editing/asciidoc.md) saves its own independent **Markers Concealment**, **Live Preview**, and **In-Place Preview** preferences.
+
 ## Markdown safety and math
 
 **Settings → Markdown Editor → Read → Protect Markdown from XSS** blocks unsafe HTML and URLs in Markdown readers, live previews, and exports. Keep it enabled; disable it only for trusted notes. Filtering is always enforced for [encrypted notes](../managing-notes/encrypted-notes.md), even if you turn this option off.

@@ -66,6 +66,12 @@ In the notebook explorer or file list, press `Shift+Enter` to open the selected 
 
 In Markdown, `Ctrl+8` inserts an unchecked task-list item and `Ctrl+9` inserts a checked one. These defaults replaced the unordered/ordered-list bindings in 4.13.
 
+## Per-window navigation, scrolling, and Links Graph { #per-window-navigation }
+
+- **Position history (`NavigateBack` / `NavigateForward`):** Since [4.22.0](https://github.com/vnotex/vnote/releases/tag/v4.22.0), press `Alt+Left` and `Alt+Right` to jump backward and forward through your per-window editing and reading position history.
+- **Keyboard scrolling:** Since 4.22.0, `Ctrl+Up` and `Ctrl+Down` scroll the active view across all note view windows.
+- **Links Graph (`LinksGraph`):** Since [4.20.0](https://github.com/vnotex/vnote/releases/tag/v4.20.0), **Links Graph** is a configurable editor shortcut under `editor.core.shortcuts.LinksGraph` (unbound by default; assign one in **Settings → Shortcuts**).
+
 ## Color palettes
 
 In [Rich Text](../editing/rich-text.md) notes and [mind maps](../editing/mind-maps.md), press `Ctrl+Shift+C` for **Text Color** (`TypeTextColor`) or `Ctrl+Shift+B` for **Background Color** (`TypeBackgroundColor`, the selected node's fill on a mind map). Type a swatch's two digits to apply it, `11` for **Auto**, or `Esc` to cancel. Remap these shared palettes under **Editor**; the mind map properties shortcuts `C` and `F` are separate.

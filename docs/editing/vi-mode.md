@@ -22,8 +22,8 @@ Vi mode implements the motions and operators you reach for most:
 - **Motions** — `h j k l`, `w b e`, `0 ^ $`, `gg G`, paragraph and search motions, and counts like `3w`.
 - **Operators** — `d` (delete), `c` (change), `y` (yank), combined with motions and text objects (`diw`, `ci"`, `dd`, `yy`).
 - **Editing** — `x`, `r`, `p`/`P`, `u` (undo) and redo, `.` to repeat.
-- **Search** — `/` and `?` to search, `n`/`N` to repeat.
-- **Registers and marks** for yanking and jumping.
+- **Search and substitution** — `/` and `?` to search (with persistent match highlights, match count, and status messages that keep the search prompt visible since 4.20.0), `n`/`N` to repeat, and `:s` substitution (4.21.0).
+- **Registers, marks, and visual objects** — yanking, jumping back with <code>&#96;&#96;</code> or `''`, and improved Visual-mode paragraph and sentence selection (4.21.0).
 
 It aims to cover everyday editing rather than every corner of Vim; deeply specialized plugins and Ex features are outside its scope.
 

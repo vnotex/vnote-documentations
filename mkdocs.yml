@@ -108,6 +108,7 @@ plugins:
             Rich Text: 富文本
             Mind Maps: 思维导图
             Typst: Typst
+            AsciiDoc: AsciiDoc
             Vi Mode: Vi 模式
             Markdown: Markdown
             Search: 搜索
@@ -120,6 +121,7 @@ plugins:
             Tasks: 任务
             TODO Planner: TODO 规划器
             HTTP API: HTTP 接口
+            Command-Line Client (vnote-cli): 命令行客户端（vnote-cli）
             Export: 导出
             Customization: 自定义
             Settings: 设置
@@ -163,6 +165,7 @@ nav:
       - Text: editing/text.md
       - Rich Text: editing/rich-text.md
       - Typst: editing/typst.md
+      - AsciiDoc: editing/asciidoc.md
       - Mind Maps: editing/mind-maps.md
   - Search:
       - search/index.md
@@ -176,6 +179,7 @@ nav:
       - Tasks: productivity/tasks.md
       - TODO Planner: productivity/todo-planner.md
       - HTTP API: productivity/http-api.md
+      - Command-Line Client (vnote-cli): productivity/vnote-cli.md
       - Export: productivity/export.md
   - Customization:
       - customization/index.md

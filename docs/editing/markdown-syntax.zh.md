@@ -143,7 +143,7 @@ def hello():
 ```
 
 - `lang` 可选；如果不指定，VNote 不会尝试高亮代码。自 4.16.0 起，阅读模式和独立导出改用与编辑器共享的内置 **KSyntax** 语法高亮，取代了旧版的 Prism。
-- PHP 片段使用 `php` 语言标识。即使没有起始标签 `<?php`，`echo "Hello";` 这样的代码也会高亮（[4.18.0](https://github.com/vnotex/vnote/releases/tag/v4.18.0)）。
+- PHP 片段使用 `php` 语言标识，即使没有起始标签 `<?php`，`echo "Hello";` 这样的代码也会高亮（[4.18.0](https://github.com/vnotex/vnote/releases/tag/v4.18.0)）。围栏代码块也内置支持原生 **VB.NET** 与 **VBA** 语法高亮（[4.22.0](https://github.com/vnotex/vnote/releases/tag/v4.22.0)）。
 - 总是在一个代码块前面添加一个空行是一个不错的实践。
 
 在**阅读模式**中，右键点击代码块，在**导出（Export）**下方选择**折叠（Collapse）**或**展开（Expand）**来控制显示。选中文本时，这两个操作会隐藏；取消文本选择后即可使用。这与编辑模式中的源码折叠相互独立，不会改写代码。从网页导入代码时，[解析为 Markdown 并粘贴](editor-basics.md#rich-text-and-html-paste)会保留受支持的 HTML 代码块、缩进、语言提示和内嵌围栏。
@@ -196,6 +196,8 @@ This is the H~2~O subscript.
 ```md
 Let's mark the ==word==.
 ```
+
+`==word==` 会将行内 Markdown 标记语法直接写入笔记源码。若需要不修改源码与导出结果的评论式高亮，参见[高亮评论](editor-basics.md#highlight-comments)。
 
 ## 警告框
 

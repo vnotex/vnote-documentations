@@ -31,6 +31,10 @@ Features specific to the Markdown editor.
 
 - [Typst](typst.md)
 
+## AsciiDoc
+
+- [AsciiDoc](asciidoc.md)
+
 ## Mind Maps
 
 - [Mind Maps](mind-maps.md)

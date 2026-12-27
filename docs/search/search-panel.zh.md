@@ -29,7 +29,7 @@
 
 将这些组合起来，你就能从宽泛的「在任何地方找到这个短语」精确到「在这个文件夹里找到这个名称」。
 
-文件模式留空时，内容搜索默认包括 **Markdown**、**文本**（含受支持的源代码和配置文件后缀）、[**富文本**](../editing/rich-text.md)、**思维导图**、**Typst** 和 **TODO**，不包括 **PDF**、**图片**和**其他**。显式填写文件模式会覆盖此类型筛选：使用 `*.vhtml` 只搜索富文本笔记，使用 `*` 或 `*.*` 搜索所有类型。这不会把二进制格式转换为可搜索的渲染文本。参见[文件类型](../managing-notes/file-types.md)、[VNote 4.19.0 锁定的类型注册表](https://github.com/vnotex/vxcore/blob/e562030967a8514063dcdd5129afa118427ffc04/src/core/filetype_config.cpp)及[图片类型处理](https://github.com/vnotex/vnote/blob/v4.19.0/src/core/services/filetypecoreservice.cpp)。
+文件模式留空时，内容搜索默认包括 **Markdown**、**AsciiDoc**、**文本**（含受支持的源代码和配置文件后缀）、[**富文本**](../editing/rich-text.md)、**思维导图**、**Typst** 和 **TODO**，不包括 **PDF**、**图片**和**其他**。显式填写文件模式会覆盖此类型筛选：使用 `*.vhtml` 只搜索富文本笔记，使用 `*.adoc` 只搜索 AsciiDoc 笔记，使用 `*` 或 `*.*` 搜索所有类型。这不会把二进制格式转换为可搜索的渲染文本。参见[文件类型](../managing-notes/file-types.md)。
 
 内容搜索会跳过[加密笔记正文](../managing-notes/encrypted-notes.md)，即使受保护的视图已解锁，也会报告排除了多少篇受保护笔记。文件模式不能绕过此保护。名称、文件夹和标签仍可搜索。
 

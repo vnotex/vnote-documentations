@@ -1,6 +1,6 @@
 # Export
 
-VNote exports Markdown, plain text, [Rich Text](../editing/rich-text.md), mind maps and native Typst notes to shareable formats. Since [VNote 4.13](https://github.com/vnotex/vnote/releases/tag/v4.13.0), export targets and options follow the selected source types. **Custom** commands, such as **Pandoc**, provide additional formats.
+VNote exports Markdown, [AsciiDoc](../editing/asciidoc.md), plain text, [Rich Text](../editing/rich-text.md), mind maps and native Typst notes to shareable formats. Since [VNote 4.13](https://github.com/vnotex/vnote/releases/tag/v4.13.0), export targets and options follow the selected source types. **Custom** commands, such as **Pandoc**, provide additional formats for supported types.
 
 ## Starting an export
 
@@ -19,11 +19,12 @@ In the export dialog you choose the scope and the target:
 | Source type | Available targets |
 | --- | --- |
 | Markdown or plain text | Markdown, HTML, PDF, Custom |
+| AsciiDoc (`.adoc`, `.asciidoc`, `.asc`) | AsciiDoc (native source), HTML, PDF |
 | Rich Text (`.vhtml`) | Markdown (`.md` conversion), HTML, PDF, Custom |
 | Mind map | MindMap (`.mmm` source), Markdown, HTML, PDF, Custom |
 | Typst | Typst (`.typst` source), HTML, PDF, Custom |
 
-A mixed Markdown/Typst selection therefore offers HTML, PDF, and Custom, not Markdown or Typst source output. Unsupported options are hidden; in mixed selections, visible options may apply only to compatible source types. See the [4.19.0 export targets and options](https://github.com/vnotex/vnote/blob/v4.19.0/src/export/exportbuiltinrenderers.cpp).
+A mixed Markdown/Typst selection therefore offers HTML, PDF, and Custom, while a mixed Markdown/AsciiDoc selection offers only HTML and PDF (AsciiDoc does not offer **Custom**). Unsupported options are hidden; in mixed selections, visible options may apply only to compatible source types. See the [4.22.0 export targets and options](https://github.com/vnotex/vnote/blob/v4.22.0/src/export/exportbuiltinrenderers.cpp).
 
 ## Download export tools on Windows { #windows-tools }
 
@@ -34,7 +35,7 @@ On Windows, the [export dialog](https://github.com/vnotex/vnote/blob/v4.19.0/src
 
 ## Source copies { #source-copies }
 
-Choose **Typst** or **MindMap** to preserve the native source, rather than converting it to Markdown. Internal relative images are copied with their directory layout. Absolute paths, remote resources, and paths escaping the source directory are not bundled. Typst imports and dynamic image references are not bundled either; check the export log and supply needed dependencies yourself. **Export attachments** separately copies the note's attachment folder when selected; source export is not a general project packager.
+Choose **AsciiDoc**, **Typst**, or **MindMap** to preserve the native source, rather than converting it to Markdown. Internal relative images are copied with their directory layout. Absolute paths, remote resources, and paths escaping the source directory are not bundled. Typst imports and dynamic image references are not bundled either; check the export log and supply needed dependencies yourself. **Export attachments** separately copies the note's attachment folder when selected; source export is not a general project packager.
 
 ## Markdown
 
@@ -50,7 +51,7 @@ Following a relative `.md` link in an exported page offers the corresponding `.h
 
 ## PDF
 
-**Typst** uses its bundled native compiler, preserving authored page layout. It does not use web rendering/syntax styles, the HTML-based PDF page-layout controls, `wkhtmltopdf`, or PDF **All-in-one**. See [Typst PDF output](../editing/typst.md#pdf-output-and-printing).
+**Typst** uses its bundled native compiler, preserving authored page layout; it does not use web rendering/syntax styles, HTML-based PDF **Page layout** controls, `wkhtmltopdf`, custom export styles, or PDF **All-in-one** (see [Typst PDF output](../editing/typst.md#pdf-output-and-printing)). **AsciiDoc** uses its own native PDF path with **Page layout** support, but likewise does not use `wkhtmltopdf`, custom export styles, or PDF **All-in-one** (see [AsciiDoc](../editing/asciidoc.md#export)).
 
 **Markdown, text, Rich Text and mind maps** use **Page layout** and export to `PDF` either directly or via `wkhtmltopdf`. **Use wkhtmltopdf (outline supported)** adds support for a document **outline** (bookmarks); the fields that only apply to it, **Wkhtmltopdf path** and **Wkhtmltopdf arguments**, are greyed out while the option is off.
 

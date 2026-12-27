@@ -143,7 +143,7 @@ def hello():
 ```
 
 - `lang` is optional; if not specified, VNote won't highlight the code. Since 4.16.0, read mode and standalone exports use VNote's built-in **KSyntax** highlighting (shared with the editor) instead of Prism.
-- Use `php` for PHP snippets. Even a line such as `echo "Hello";` is highlighted without an opening `<?php` tag ([4.18.0](https://github.com/vnotex/vnote/releases/tag/v4.18.0)).
+- Use `php` for PHP snippets — even a line such as `echo "Hello";` is highlighted without an opening `<?php` tag ([4.18.0](https://github.com/vnotex/vnote/releases/tag/v4.18.0)). Native **VB.NET** and **VBA** syntax highlighting are also bundled for fenced code blocks ([4.22.0](https://github.com/vnotex/vnote/releases/tag/v4.22.0)).
 - It is good practice to add one empty line before the whole fenced code block.
 
 In **read mode**, right-click a code block and choose **Collapse** or **Expand** below **Export** to control its display. These actions are hidden while text is selected; clear the selection to use them. This is separate from edit-mode source folding and does not rewrite the code. When importing code from a web page, [Parse to Markdown and Paste](editor-basics.md#rich-text-and-html-paste) preserves supported HTML code blocks, indentation, language hints, and embedded fences.
@@ -196,6 +196,8 @@ This is the H~2~O subscript.
 ```md
 Let's mark the ==word==.
 ```
+
+`==word==` writes inline Markdown mark syntax into the note source. For non-intrusive, comment-backed highlights that do not alter the Markdown source or exported output, see [Highlight comments](editor-basics.md#highlight-comments).
 
 ## Alert boxes
 

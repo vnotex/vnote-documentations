@@ -9,7 +9,7 @@ VNote 提供 **Linux**、**Windows** 和 **macOS** 版本。它免费且开源�
 - [GitHub Releases](https://github.com/vnotex/vnote/releases)
 - [Gitee Releases](https://gitee.com/vnotex/vnote/releases)
 
-日常使用推荐最新稳定版 [**v4.19.0**](https://github.com/vnotex/vnote/releases/tag/v4.19.0)。如果你想在正式发布前体验最新功能，可以尝试 `master` 分支的最新持续构建，但需要承担一定的稳定性风险。
+日常使用推荐最新稳定版 [**v4.22.0**](https://github.com/vnotex/vnote/releases/tag/v4.22.0)。如果你想在正式发布前体验最新功能，可以尝试 `master` 分支的最新持续构建，但需要承担一定的稳定性风险。
 
 ## 系统要求 { #requirements }
 
@@ -24,13 +24,13 @@ VNote 基于 Qt 6 构建，提供以下平台的安装包：
 | **macOS** | 面向 Intel 与 Apple Silicon 的通用（universal）版本。常规安装包需要 macOS 13 或更高版本。 |
 | **macOS 12（`-macos12`）** | 独立的通用安装包，目标系统为 macOS 12.1 或更高版本。 |
 
-请根据平台与架构选择对应的 [v4.19.0 安装包](https://github.com/vnotex/vnote/releases/expanded_assets/v4.19.0)。[macOS](https://github.com/vnotex/vnote/blob/v4.19.0/.github/workflows/ci-macos.yml) 和 [Linux](https://github.com/vnotex/vnote/blob/v4.19.0/.github/workflows/ci-linux.yml) 构建配置指定了上表所述目标。
+请根据平台与架构选择对应的 [v4.22.0 安装包](https://github.com/vnotex/vnote/releases/expanded_assets/v4.22.0)。[macOS](https://github.com/vnotex/vnote/blob/v4.22.0/.github/workflows/ci-macos.yml) 和 [Linux](https://github.com/vnotex/vnote/blob/v4.22.0/.github/workflows/ci-linux.yml) 构建配置指定了上表所述目标。
 
 VNote 4.11 及后续版本不再支持 Windows 7 和较旧的 Windows 10 版本。两种 [Windows 构建](https://github.com/vnotex/vnote/blob/v4.19.0/.github/workflows/ci-win.yml)均使用 Qt 6.10.3。[Qt 6.10 支持的平台](https://doc.qt.io/qt-6.10/supported-platforms.html#windows)列出的 x64 系统为 Windows 10 1809 或更高版本，以及 Windows 11；ARM64 系统为 Windows on Arm。这是 Qt 的支持基线，而不是经过单独测试的 VNote 最低要求：[VNote 4.11 发布说明](https://github.com/vnotex/vnote/releases/tag/v4.11.0)未指定准确的 Windows 10 版本。自 [4.17.1](https://github.com/vnotex/vnote/releases/tag/v4.17.1) 起，Windows 安装包不再打包系统内置的 ICU 存根 DLL（`icuuc.dll`、`icuin.dll`、`icu.dll`），确保低于 1903 版本的 Windows 10（如 LTSC 2019）正常启动。目前不再提供 Windows 7/8 安装包。
 
 ## Windows
 
-1. **x64** 设备下载 `VNote-4.19.0-win64.zip`，**ARM64** 设备下载 `VNote-4.19.0-win64-arm64.zip`。`.delta.zip` 和清单、签名文件供 x64 更新器使用，不是独立安装包。
+1. **x64** 设备下载 `VNote-4.22.0-win64.zip`，**ARM64** 设备下载 `VNote-4.22.0-win64-arm64.zip`。`.delta.zip` 和清单、签名文件供 x64 更新器使用，不是独立安装包。
 2. 解压压缩包，然后运行 `VNote.exe`。正常使用时安装目录无需可写，因此可以放在 `C:\Program Files`；但受保护的安装目录需要手动更新。
 
 如果你使用 [Scoop](https://scoop.sh/)，VNote 已收录在 `extras` bucket 中：
@@ -46,7 +46,7 @@ scoop install extras/vnote
 
 ## macOS
 
-1. macOS 13 或更高版本下载 `VNote-4.19.0-mac-universal.dmg`，macOS 12.1–12.x 下载 `VNote-4.19.0-mac-universal-macos12.dmg`。打开后将 **VNote** 拖入 `Applications` 文件夹。
+1. macOS 13 或更高版本下载 `VNote-4.22.0-mac-universal.dmg`，macOS 12.1–12.x 下载 `VNote-4.22.0-mac-universal-macos12.dmg`。打开后将 **VNote** 拖入 `Applications` 文件夹。
 2. 首次启动时，macOS 可能提示该应用来自身份不明的开发者。右键点击应用并选择**打开**，然后确认。
 
 此外也可能有社区维护的 **Homebrew Cask** 可供使用：
@@ -63,7 +63,7 @@ VNote 会注册一个系统**服务**：在任意应用中选中文本，然后�
 
 VNote 以 **AppImage** 形式提供，同时支持 **x64**（基于 Ubuntu 22.04 构建）和 **ARM64**（基于 Ubuntu 24.04 构建）：
 
-1. **x64** 设备下载 `VNote-4.19.0-linux-x64.AppImage`，**ARM64** 设备下载 `VNote-4.19.0-linux-arm64.AppImage`。
+1. **x64** 设备下载 `VNote-4.22.0-linux-x64.AppImage`，**ARM64** 设备下载 `VNote-4.22.0-linux-arm64.AppImage`。
 2. 赋予可执行权限：`chmod +x VNote-*.AppImage`。
 3. 运行：`./VNote-*.AppImage`。
 

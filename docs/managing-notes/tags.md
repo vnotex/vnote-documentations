@@ -23,6 +23,15 @@ Select several notes in the notebook explorer, right-click one of the selected n
 
 Click a partial or unselected tag to add it to every selected file; click a tag that is already on every file to remove it from all of them. Leaving a partial tag untouched preserves each file's existing state. Only eligible files from the clicked writable bundled notebook are included; folders and the notebook root are ignored.
 
+## Markdown inline `#hashtags` and YAML tags { #markdown-inline-and-yaml-tags }
+
+Since [4.21.0](https://github.com/vnotex/vnote/releases/tag/v4.21.0), Markdown notes also support **inline `#tags`** (including nested paths such as `#project/topic`) and **YAML frontmatter `tags`**:
+
+- Inline hashtags are styled distinctly in both Edit and Read modes.
+- Notes carrying inline or YAML tags appear in the **Tags** explorer (displayed without the `#` prefix) and in tag search alongside manual index tags.
+- The toolbar tag popup and batch tag picker show dedicated icons indicating whether each tag comes from inline hashtags, YAML frontmatter, or manual index tags. Edit inline and YAML tags directly in the note, or apply tags from other notes as manual tags.
+- While typing `#` in a Markdown note, VNote suggests matching notebook tags in the `Ctrl+N` completion popup. Press `Enter` or `Tab` to insert a tag, or `Esc` to keep typing. Disable **Settings → Markdown Editor → Suggest tags when typing #** if you prefer manual `Ctrl+N` completion only.
+
 ## Browse notes by tag
 
 The **Tags** dock widget lists all tags in the current notebook. Select a tag to see every note that carries it, then open a note directly from the list. This turns a scattered set of notes into a focused, topic-based view. Long tag names are not truncated: the explorer scrolls horizontally when a label overflows.

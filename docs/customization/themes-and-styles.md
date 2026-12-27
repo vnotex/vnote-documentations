@@ -8,11 +8,13 @@ A theme corresponds to a folder inside the `themes` folder. Switch themes throug
 
 ![The main interface with the Pure theme applied](../assets/screenshots/main-pure.webp){ .screenshot loading=lazy }
 
-### Light themes and live switching
+### Built-in themes, Aurora default, and live switching { #light-themes-and-live-switching }
 
-The built-in light themes include **Pink Shock**, **Lucius**, **Dreamy**, and **Jadeite**. Lucius uses a restrained light palette, while Jadeite combines linen and teal. Dreamy now uses a Phycat Mauve-inspired light palette with lavender surfaces, plum accents, and rounded gradient headings; its editor and reader syntax colors are coordinated with the interface.
+Since [4.22.0](https://github.com/vnotex/vnote/releases/tag/v4.22.0), **Aurora Light** and **Aurora Dark** are bundled, and **Aurora Light** is the new default theme. Profiles upgrading from versions below 4.21.1 that used **Pure** migrate automatically to **Aurora Light**; any other saved theme choice is preserved. **Pure** and **Moonlight** also received improved WCAG contrast, focus rings, and reader CSS in 4.22.0.
 
-The **Native** theme follows system text colors for content, including mind maps. Switching themes refreshes Markdown code-block and math syntax colors in already-open notes without reopening them or discarding drafts, selection, or Undo/Redo history. Encrypted Markdown previews also follow the bundled theme styles; see [Encrypted Notes](../managing-notes/encrypted-notes.md) for their restrictions.
+Other built-in light themes include **Pure**, **Pink Shock**, **Lucius**, **Dreamy**, **Jadeite**, **Solarized Light**, **Vue Light**, and **VX Idea**; built-in dark themes include **Aurora Dark**, **Moonlight**, **Everforest Dark**, **Solarized Dark**, **VSCode Dark**, and **Vue Dark**. Lucius uses a restrained light palette, Jadeite combines linen and teal, and Dreamy uses a Phycat Mauve-inspired light palette with lavender surfaces, plum accents, and rounded gradient headings.
+
+The **Native** theme follows system text colors for content, including mind maps. Switching themes refreshes Markdown code-block and math syntax colors and toolbar layouts in already-open notes without reopening them or discarding drafts, selection, or Undo/Redo history. Encrypted Markdown previews also follow the bundled theme styles; see [Encrypted Notes](../managing-notes/encrypted-notes.md) for their restrictions.
 
 In VNote 4.14.4, bundled themes other than **Native** use smaller tree indentation and horizontal spacing while preserving row height. Returning to Native restores the trees' original spacing. Tasks, search results, Settings, and United Entry now use expansion/collapse animations consistent with Notebooks, Tags, and Outline.
 
@@ -22,21 +24,20 @@ Since 4.15.0, explorer-tree count badges stay at the visible right edge, web scr
 
 To color a note or folder in notebook navigation, use its context menu **Mark → Text** or **Mark → Background**. These menus replace the old Mark dialog and each offer 12 color swatches. **Auto** clears only the selected text or background override; it does not reset the other color. These are notebook-item colors, not formatting for topics on a mind-map canvas.
 
-### LaTeX Light and LaTeX Dark
+### LaTeX Light and LaTeX Dark (removed in continuous builds after 4.22.0) { #latex-light-and-latex-dark }
 
-Two of the built-in themes, **LaTeX Light** and **LaTeX Dark**, aim for a paper-and-ink look: serif body text with a capped line measure, headings distinguished by weight rather than size alone, booktabs-style tables with no vertical rules or zebra stripes, and boxed blockquotes. They cover the Markdown viewer, the editor and export, so a note looks the same on screen and on paper.
+In VNote 4.22.0 and earlier, **LaTeX Light** and **LaTeX Dark** were bundled for a serif paper-and-ink look. No fonts are bundled with them: they fall back to system fonts you already have, and optionally installing **Latin Modern** (plus **Noto Serif CJK** for Chinese) gives the intended result. In continuous builds after 4.22.0 (`master`), both themes were removed from the built-in bundle and can be installed as custom themes from [`vnotex/vx-latex-theme`](https://github.com/vnotex/vx-latex-theme).
 
-No fonts are bundled with them. They fall back to fonts you already have, and installing **Latin Modern** — plus **Noto Serif CJK** if you write Chinese — gives the intended result.
+### Add, update, and delete themes { #add-a-theme }
 
-### Add a theme { #add-a-theme }
+Since [4.21.0](https://github.com/vnotex/vnote/releases/tag/v4.21.0), you can install and manage custom themes directly in **Settings → Theme**:
 
-The easiest way to start is from an existing theme:
+- **Add (Local):** choose **Local** and browse to a local theme folder to copy it into your user `themes` folder.
+- **Add (Remote):** choose **Remote**, select **Gitee** or **GitHub**, and enter a repository in `user/repo` format. VNote downloads the theme with a progress dialog and prompts before overwriting existing custom themes.
+- **Update:** updates the selected remote theme repository (skipping downloads when the installed commit is already up to date since 4.22.0).
+- **Delete:** removes a selected custom theme (bundled themes cannot be deleted; deleting the active theme falls back to **Aurora Light**). For a remote theme installation, deleting removes the repository registration and all locally owned themes installed from that repository — review the confirmation list before proceeding.
 
-1. Copy the folder of a theme you like.
-2. Paste it into the `themes` folder under your **user configuration** folder.
-3. Rename the folder — this becomes the theme's name.
-
-Then edit the files inside to taste.
+To create your own theme from an existing one manually, copy a theme folder into the `themes` folder under your **user configuration** folder, rename it, and edit the files inside.
 
 ### What's in a theme
 
@@ -44,7 +45,7 @@ Key files of a theme:
 
 - `palette.json` — the theme's palette; defines colors reused throughout the theme.
 - `interface.qss` — a [Qt Style Sheet](http://doc.qt.io/qt-5/stylesheet-reference.html) that styles every widget; it uses the colors from `palette.json`.
-- `text-editor.theme` — styles for the text, Markdown, and [Rich Text](../editing/rich-text.md) editors. For Rich Text, see `CodeBlock`, `InlineCode`, `Blockquote`, and `Link` under `richtext-styles` in the [Pure theme](https://github.com/vnotex/vnote/blob/v4.19.0/src/data/extra/themes/pure/text-editor.theme).
+- `text-editor.theme` — styles for the text, Markdown, [AsciiDoc](../editing/asciidoc.md), and [Rich Text](../editing/rich-text.md) editors (including `TableHeader` styles since 4.21.0 and dedicated AsciiDoc styles since 4.20.0). For Rich Text, see `CodeBlock`, `InlineCode`, `Blockquote`, and `Link` under `richtext-styles` in the [Pure theme](https://github.com/vnotex/vnote/blob/v4.22.0/src/data/extra/themes/pure/text-editor.theme).
 - `web.css` — the style sheet for Markdown **read mode**.
 - Code-block syntax highlighting in read mode and standalone exports uses native **KSyntax** tokens derived from the theme since 4.16.0 (replacing the legacy Prism `highlight.css` asset).
 - `icons/` — optional folder of custom icons.

@@ -41,6 +41,8 @@ Markdown 视图的工具栏菜单提供**标记隐藏（Markers Concealment）**
 
 从 4.15.0 起，**设置 → Markdown 编辑器 → 阅读 → 自动章节编号（Auto Section Number）**在新配置或设置缺失时默认关闭，已保存的偏好不变。编辑模式的编号仍默认关闭，大纲默认值及每个窗口的**允许自动章节编号（Allow Auto Section Number）**仍为开启。各项独立控制的说明参见[标题编号](../editing/editor-basics.md#heading-numbering)。
 
+在**设置 → Markdown 编辑器**下，**输入 # 时建议标签（Suggest tags when typing #）**（自 4.21.0 起默认开启）控制输入 `#` 时是否自动弹出 `Ctrl+N` 标签补全；关闭后仅保留手动触发补全。[AsciiDoc](../editing/asciidoc.md) 独立保存其**标记隐藏**、**实时预览**和**原地预览**偏好。
+
 ## Markdown 安全与数学公式 { #markdown-safety-and-math }
 
 **设置 → Markdown 编辑器 → 阅读 → 保护 Markdown 免受 XSS 攻击（Protect Markdown from XSS）**会阻止 Markdown 阅读器、实时预览和导出中的不安全 HTML 与 URL。请保持启用，仅在笔记完全可信时才关闭。[加密笔记](../managing-notes/encrypted-notes.md)始终强制过滤，不受此开关影响。
