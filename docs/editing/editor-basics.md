@@ -53,7 +53,7 @@ While in edit mode, VNote can preview rich elements without sending you to read 
 - **In-place preview** renders elements such as images, math, diagrams, and tables directly inside the editor, right where they appear in the text. In-place previews zoom together with the editor, and the source block is folded automatically when its preview appears — if you unfold it by hand, VNote leaves it unfolded.
 - **Side-by-side preview** opens a rendered pane next to the editor that scrolls in sync as you type, when you prefer to see the full result while writing.
 
-Use whichever fits the note; toggle **Live Preview** in the Markdown editor toolbar’s three-dot **Menu** to show or hide the side-by-side pane. This is a preview of the current note, not a second editor group.
+Use whichever fits the note; toggle **Live Preview** or **In-Place Preview** in the Markdown editor toolbar’s three-dot **Menu** to show or hide each preview (both toggle states are persisted across sessions since [5.0.0](https://github.com/vnotex/vnote/releases/tag/v5.0.0)). This is a preview of the current note, not a second editor group.
 
 ![Markdown Tour with source on the left and the same note rendered in Live Preview on the right](../assets/screenshots/demo-preview.webp){ .screenshot loading=lazy }
 
@@ -186,6 +186,13 @@ Beyond plain copy and paste, the Markdown editor has several helpers for moving 
 HTML-to-Markdown paste preserves preformatted and class-hinted code blocks, including indentation, language hints, and embedded fences, without copying code-block controls or swallowing surrounding prose (4.13). Merged-cell HTML tables are kept as HTML when pasted into Markdown (4.21.0), adjacent inline formatting runs are merged cleanly, and a status bar indicator appears while **Parse to Markdown and Paste** runs (4.22.0). Formula paste prefers annotated TeX in KaTeX/MathML HTML, recovers supported MathML when annotations are missing, converts Microsoft Word **OMML** formulas to TeX (4.22.0), and preserves inline/display placement without duplicate rendered text. See [Math & Diagrams](math-and-diagrams.md#pasting-formulas) for the formula workflow.
 
 ![The Insert From Clipboard popup, offering Insert As Link or Insert As Text](../assets/screenshots/link-insert.webp){ .screenshot loading=lazy }
+
+## Selection actions { #selection-actions }
+
+Since [5.0.0](https://github.com/vnotex/vnote/releases/tag/v5.0.0), right-clicking selected text in Markdown, [AsciiDoc](asciidoc.md), [Typst](typst.md), [Rich Text](rich-text.md), or [Plain Text](text.md) editors offers two quick extraction actions:
+
+- **Promote as Attachment** — available in writable buffers that support attachments. Enter a filename (prefilled with the current file's suffix and rejecting reserved names such as `comments.json`) to save the selected text as a note attachment and replace the selection with a link to it. In [encrypted notes](../managing-notes/encrypted-notes.md), the dialog warns that attachments are stored unencrypted.
+- **Add as TODO** — creates one or more tasks in the [TODOs dashboard sticker's](../getting-started/dashboard.md#todos-sticker) configured `.todo` file (resolving the default `My TODOs.todo` when none is configured) without deleting the selected text. Review or edit the proposed task titles (multi-line selections prompt whether to create one task per line or a single task), choose the destination list and optional due date, and confirm; each created task receives an automatic `Source: [file](link)` back-link note. Tasks created from encrypted notes are stored as plain text in the `.todo` file, including the source link.
 
 ## Embedded Markdown editing { #embedded-markdown-editing }
 

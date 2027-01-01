@@ -53,7 +53,7 @@ Markdown 笔记以两种模式之一打开：
 - **原位预览**把图片、数学公式、图表和表格等元素直接渲染在编辑器内、它们在文本中出现的位置。原位预览会随编辑器一同缩放；预览出现时其源码块会自动折叠——如果你手动展开，VNote 会尊重这一选择，不再自动折叠。
 - **并排预览**在编辑器旁打开一个渲染面板，随你输入同步滚动，适合你希望一边写作一边看到完整结果时使用。
 
-按笔记的需要选用；在 Markdown 编辑器工具栏的三点**菜单（Menu）**中切换**实时预览（Live Preview）**，即可显示或隐藏并排预览窗格。这是当前笔记的预览，并非第二个编辑器分组。
+按笔记的需要选用；在 Markdown 编辑器工具栏的三点**菜单（Menu）**中切换**实时预览（Live Preview）**或**原地预览（In-Place Preview）**，即可分别显示或隐藏对应预览（自 [5.0.0](https://github.com/vnotex/vnote/releases/tag/v5.0.0) 起，两项开关状态均会跨会话持久化保存）。这是当前笔记的预览，并非第二个编辑器分组。
 
 ![Markdown 导览的源码位于左侧，右侧实时预览显示同一篇笔记的渲染效果](../assets/screenshots/demo-preview.webp){ .screenshot loading=lazy }
 
@@ -186,6 +186,13 @@ Markdown、Typst 和思维导图的各个链接打开路径共用已记住的警
 HTML 转 Markdown 粘贴会保留预格式化及带类名提示的代码块，包括缩进、语言提示和内嵌围栏，不复制代码块控件，也不吞掉周围正文（4.13）。粘贴到 Markdown 时会以 HTML 形式保留包含合并单元格的表格（4.21.0），自动合并相邻行内格式片段，并在执行**解析为 Markdown 并粘贴**期间于状态栏显示进度提示（4.22.0）。公式粘贴优先使用 KaTeX/MathML HTML 中注解的 TeX，缺少注解时从受支持的 MathML 恢复，支持将 Microsoft Word 的 **OMML** 公式转换为 TeX（4.22.0），并保留行内/独立显示方式，不重复插入渲染文本。公式粘贴方法参见[数学与图表](math-and-diagrams.md#pasting-formulas)。
 
 ![「从剪切板插入」弹窗，可选择插入为链接或插入为文本](../assets/screenshots/link-insert.webp){ .screenshot loading=lazy }
+
+## 选区快捷操作 { #selection-actions }
+
+自 [5.0.0](https://github.com/vnotex/vnote/releases/tag/v5.0.0) 起，在 Markdown、[AsciiDoc](asciidoc.md)、[Typst](typst.md)、[富文本](rich-text.md)或[纯文本](text.md)编辑器中选中文字并右键点击，可使用两项快速提取操作：
+
+- **提升为附件（Promote as Attachment）**——在支持附件的可写缓冲区中可用。输入附件文件名（默认预填当前文件后缀，且拒绝 `comments.json` 等保留名称），即可将选中内容保存为笔记附件，并用指向该附件的链接替换原选区。在[加密笔记](../managing-notes/encrypted-notes.md)中，对话框会提示附件将以未加密方式保存。
+- **添加为 TODO（Add as TODO）**——在不删除原选区的前提下，向[仪表盘 TODOs 便签](../getting-started/dashboard.md#todos-sticker)配置的 `.todo` 文件（未配置时自动解析默认 `My TODOs.todo`）创建一条或多条任务。可在确认前编辑任务标题（多行选区会询问按行创建多条任务还是合并为一条），选择目标列表与可选截止日期；每条新建任务会自动附带 `来源：[file](link)`（英文界面为 `Source: [file](link)`）回链备注。从加密笔记创建的任务（含来源链接）会以明文存储在 `.todo` 文件中。
 
 ## 嵌入式 Markdown 编辑 { #embedded-markdown-editing }
 

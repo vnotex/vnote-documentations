@@ -30,7 +30,7 @@ VNote 4.12 on Windows, English interface, with the synthetic sample above.
 
 - **Edit mode** keeps the source available, with syntax highlighting and compiler diagnostics. Fix errors in the source when compilation fails; an earlier successful preview is not proof that the current source compiled.
 - **Menu → Live Preview** shows or hides the compiled PDF pane beside the source.
-- **Menu → In-Place Preview** separately controls previews within the source editor. Turning off Live Preview does not turn off In-Place Preview, or vice versa; both start enabled.
+- **Menu → In-Place Preview** separately controls previews within the source editor. Turning off Live Preview does not turn off In-Place Preview, or vice versa; both start enabled and are persisted across sessions since [5.0.0](https://github.com/vnotex/vnote/releases/tag/v5.0.0).
 - **Read mode** shows only the compiled PDF. Switching back to Edit mode preserves the source editing session rather than reopening the note.
 
 **Find And Replace** searches source text in Edit mode. In Read mode it searches the compiled PDF's text instead, without source replacement. Switch modes deliberately if a word exists in your source but not in the visible document, or vice versa.

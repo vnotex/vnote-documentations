@@ -99,7 +99,7 @@ When a name is too long for the panel, the tree scrolls horizontally rather than
 
 ## Notes
 
-Select a notebook or folder and choose **New Note**. Under **Type**, choose **Markdown** (`.md`), [**AsciiDoc**](../editing/asciidoc.md) (`.adoc`), [**Rich Text**](../editing/rich-text.md) (`.vhtml`), **Mind Map**, **Typst**, **TODO**, or **Text**. AsciiDoc, Rich Text, Typst, and TODO notes do not support [note-body encryption](encrypted-notes.md). VNote proposes an unused name and remembers the [template](../editing/templates.md) you last used for that file type.
+Select a notebook or folder and choose **New Note**. Under **Type**, choose **Markdown** (`.md`), [**AsciiDoc**](../editing/asciidoc.md) (`.adoc`), [**Rich Text**](../editing/rich-text.md) (`.vhtml`), **Mind Map**, **Typst**, **TODO**, [**Momo**](../productivity/momo.md) (`.momo`), or **Text**. AsciiDoc, Rich Text, Typst, TODO, and Momo notes do not support [note-body encryption](encrypted-notes.md). VNote proposes an unused name and remembers the [template](../editing/templates.md) you last used for that file type.
 
 To browse several notes, select one in the notebook explorer or file list and press `Shift+Enter`. The note opens, but the keyboard focus stays in the list so you can move to the next note with the arrow keys. To keep a note open while browsing, right-click its tab and choose **Pin Tab**. VNote will not reuse that tab for another note or close it in bulk. Choose **Unpin Tab** to restore normal behavior. See the [4.19.0 release notes](https://github.com/vnotex/vnote/releases/tag/v4.19.0).
 

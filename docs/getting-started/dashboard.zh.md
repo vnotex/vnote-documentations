@@ -35,7 +35,7 @@ VNote 的窗口分为三部分：两侧的停靠部件、中间的内容区，�
 
 ## 便签（Stickers）
 
-主页标签页本身由**便签**组成——它们是排布在网格上的小面板。全新配置默认包含**问候（Greeting）**、**日历（Calendar）**、**活动（Activity）**、**历史（History）**和 **TODOs**。使用**添加便签（Add Sticker）**可以添加更多，**重置仪表盘（Reset Dashboard）**可恢复默认布局；便签标题栏上有**移除（Remove）**按钮。升级会保留已有布局：若已自定义面板，请通过**添加便签**添加 **TODOs**，无需重置。
+主页标签页本身由**便签**组成——它们是排布在网格上的小面板。全新配置默认包含**问候（Greeting）**、**日历（Calendar）**、**活动（Activity）**、**历史（History）**、**TODOs** 以及（自 [5.0.0](https://github.com/vnotex/vnote/releases/tag/v5.0.0) 起）**Momo**。使用**添加便签（Add Sticker）**可以添加更多，**重置仪表盘（Reset Dashboard）**可恢复默认布局；便签标题栏上有**移除（Remove）**按钮。升级会保留已有布局：若已自定义面板，请通过**添加便签**添加 **TODOs** 或 **Momo**，无需重置。
 
 面板默认处于**锁定**状态，以免误拖打乱布局。选择**解锁仪表盘（Unlock Dashboard）**即可重新排布：
 
@@ -63,15 +63,21 @@ VNote 的窗口分为三部分：两侧的停靠部件、中间的内容区，�
 
 这些控件在仪表盘锁定、供正常使用时可用。“我的一天”与截止日期的区别参见[规划视图](../productivity/todo-planner.md#planning-views)。来源：[4.15.0](https://github.com/vnotex/vnote/releases/tag/v4.15.0)、[4.15.1](https://github.com/vnotex/vnote/releases/tag/v4.15.1)、[便签控件](https://github.com/vnotex/vnote/blob/v4.19.0/src/widgets/dashboard/todosticker.cpp)及[默认文件通知](https://github.com/vnotex/vnote/blob/v4.19.0/src/controllers/todostickercontroller.cpp)。
 
+### Momo 便签 { #momo-sticker }
+
+自 [5.0.0](https://github.com/vnotex/vnote/releases/tag/v5.0.0) 起新增的 **Momo** 便签支持在主页直接快速记录闪念，底层与 [Momo](../productivity/momo.md) 共用真实的 `.momo` 文件。若尚未配置文件，VNote 会自动查找或创建 `My Momos.momo`——若默认笔记本已打开则优先使用，否则使用当前或首个已打开的笔记本（仅在没有任何已打开笔记本时尝试打开默认笔记本）——随后通过通知显示所选完整路径并记入会话设置。点击便签上的**设置（Settings）**图标可改选其他已有的 `.momo` 文件。
+
+在输入框中写下想法并按 `Ctrl+Enter` 即可追加为带时间戳的速记。通过便签记录会保留完整 Momo 视图中未提交的尾部草稿，并能在同步或外部文件更新后可靠恢复。
+
 ## 通知
 
 工具栏中的通知按钮会在有需要你留意的事情时显示角标。点击它会打开通知中心，这是一个最新在前的列表，条目可以提供**详情（Details）**或各自的操作，**全部清除（Clear All）**可清空列表。重要消息还会以浮层提示出现在窗口之上——若主窗口已隐藏，则显示为托盘气泡。上文的每日提示停用选项不会禁用其他通知。
 
-## 工具栏与菜单
+## 工具栏与菜单 { #toolbar-and-menus }
 
 窗口顶部提供常用操作的快捷入口——新建笔记、导入、导出、[快速访问](../managing-notes/quick-access-history.md)、[任务](../productivity/tasks.md)、[统一入口](../search/united-entry.md)、[设置](../customization/settings.md)等。**新建 → 快速笔记**让你在还没决定归属之前就能立即记下想法——参见[快速笔记](../productivity/quick-note.md)。
 
-纯文字的**视图**菜单包含窗口、布局控制以及**窗口列表**。纯文字的**设置**菜单包含**设置**、**主题**、**打开配置文件夹**，以及 **Markdown 指南（Markdown Guide）**、**快捷键帮助（Shortcuts Help）**等帮助入口。其中的**全部锁定（Lock All）**操作参见[加密笔记](../managing-notes/encrypted-notes.md)。
+纯文字的**视图**菜单包含窗口、布局控制以及**窗口列表**。纯文字的**设置**菜单包含**设置**、**主题**、**打开配置文件夹**，以及 **Markdown 指南（Markdown Guide）**、**快捷键帮助（Shortcuts Help）**和 **2026 年度回顾（2026 Year in Review）**等帮助入口（自 [5.0.0](https://github.com/vnotex/vnote/releases/tag/v5.0.0) 起提供，可本地动态生成包含 Mermaid 图表的只读 Markdown 年度报告，汇总你的活动、笔记本与标签；若存在符合条件的 2026 年活动或笔记且尚未自动展示过，升级后也会自动打开一次）。其中的**全部锁定（Lock All）**操作参见[加密笔记](../managing-notes/encrypted-notes.md)。
 
 ## 键盘优先的导航 { #keyboard-first-navigation }
 

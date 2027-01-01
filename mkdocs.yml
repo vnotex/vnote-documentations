@@ -117,6 +117,7 @@ plugins:
             United Entry Aliases (v3 to v4): 统一入口别名（v3 到 v4）
             Multi-Word Search: 多词搜索
             Productivity: 效率
+            Momo: Momo
             Quick Note: 快速笔记
             Tasks: 任务
             TODO Planner: TODO 规划器
@@ -176,6 +177,7 @@ nav:
       - Multi-Word Search: search/multi-word-search.md
   - Productivity:
       - productivity/index.md
+      - Momo: productivity/momo.md
       - Quick Note: productivity/quick-note.md
       - Tasks: productivity/tasks.md
       - TODO Planner: productivity/todo-planner.md

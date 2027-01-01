@@ -11,13 +11,13 @@ Choose **Rich Text** if you want to format a note directly without writing Markd
 
 Switching [themes](../customization/themes-and-styles.md) changes the editor's default colors without saving them into the note. Colors you apply yourself are part of the note.
 
-## Insert images and links
+## Insert images and links { #insert-images-and-links }
 
 Paste or drag an image or file into the editor. The choices depend on what you dropped: for example, **Insert As Image** displays a picture, **Insert as Base64** embeds the image data in the note, and **Insert As Relative Link** points to a file instead of copying it. When backing up a note, include any separate image files it uses.
 
 You can resize a picture in the note. If an image won't load, try a PNG or JPEG: the [Rich Text image loader](https://github.com/vnotex/vnote/blob/v4.19.0/src/controllers/richtextviewwindowcontroller.cpp) excludes SVG and SVGZ and limits image files to 32 MiB and 16,384 pixels per side.
 
-To turn existing text into a link, select it and choose **Insert Link** (which supports `#` heading search for Rich Text headings since 4.22.0, stripping section numbers from self-file heading titles). Hover over the link to see its full destination in the status bar. Right-click a heading to copy its heading link (4.20.0), or right-click a link to **Edit Link** or **Copy Link**. `Ctrl+Click` previews supported targets when [link previews](editor-basics.md#link-previews) are enabled, and `Ctrl+Click` on an image opens the image viewer (4.22.0); **Open Link** bypasses the preview.
+To turn existing text into a link, select it and choose **Insert Link** (which supports `#` heading search for Rich Text headings since 4.22.0, stripping section numbers from self-file heading titles). Hover over the link to see its full destination in the status bar. Right-click a heading to copy its heading link (4.20.0), or right-click a link to **Edit Link**, **Copy Link**, or **Remove Link** (since [5.0.0](https://github.com/vnotex/vnote/releases/tag/v5.0.0)). `Ctrl+Click` previews supported targets when [link previews](editor-basics.md#link-previews) are enabled, and `Ctrl+Click` on an image opens the image viewer (4.22.0); **Open Link** bypasses the preview.
 
 ## Navigate and reorganize sections
 

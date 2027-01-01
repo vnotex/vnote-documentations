@@ -25,7 +25,7 @@ You can also insert an image from a file, or drag and drop one into the editor. 
 
 Open an image file directly to view it in a **read-only tab** (with animated GIF playback since 4.22.0); image file associations are configurable in **Settings**. This is separate from inserting an image into a note.
 
-In Markdown, [AsciiDoc](asciidoc.md), [Rich Text](rich-text.md), and [Typst](typst.md), **View Image** (or `Ctrl+Click` on an image since [4.22.0](https://github.com/vnotex/vnote/releases/tag/v4.22.0)) opens the unified native **ImageViewer** overlay with zoom, pan, reset-to-fit controls, and animated GIF playback (animated GIFs in Rich Text's preview overlay are fixed in continuous builds after 4.22.0). In [mind maps](mind-maps.md) (including read-only maps), use **View Image** or double-click an image to open the static image viewer overlay. Close the overlay to return to the note; locking a protected note also closes its protected image previews.
+In Markdown, [AsciiDoc](asciidoc.md), [Rich Text](rich-text.md), and [Typst](typst.md), **View Image** (or `Ctrl+Click` on an image since [4.22.0](https://github.com/vnotex/vnote/releases/tag/v4.22.0)) opens the unified native **ImageViewer** overlay with zoom, pan, reset-to-fit controls, and animated GIF playback (including animated GIFs in Rich Text previews since [5.0.0](https://github.com/vnotex/vnote/releases/tag/v5.0.0)). In [mind maps](mind-maps.md) (including read-only maps), use **View Image** or double-click an image to open the static image viewer overlay. Close the overlay to return to the note; locking a protected note also closes its protected image previews.
 
 ## Image size
 
@@ -34,7 +34,7 @@ Images are inserted at their natural size, but you can give them an explicit one
 For an image that is already in the note, right-click it in edit mode; image actions now appear directly in the context menu:
 
 - **View Image** opens a zoomable image overlay.
-- **Copy Image** copies a local image to the clipboard; for an online image or rendered preview, **Copy In-Place Preview** copies what the in-place preview shows (aligned across Markdown, AsciiDoc, and Typst in continuous builds after 4.22.0). Image context actions also work inside Markdown table cells (4.22.0).
+- **Copy Image** copies a local image to the clipboard; for an online image or rendered preview, **Copy In-Place Preview** copies what the in-place preview shows (aligned across Markdown, AsciiDoc, and Typst since [5.0.0](https://github.com/vnotex/vnote/releases/tag/v5.0.0)). Image context actions also work inside Markdown table cells (4.22.0).
 - **Copy Image Address** copies the link target.
 - **Resize Image** opens the width/height dialog with a **Scale (%)** slider. `100%` is the current size; moving the slider scales both dimensions proportionally. Manually changing dimensions establishes a new baseline. If dimensions are unavailable, enter both width and height to enable scaling; VNote does not fetch a remote image merely to resize it.
 

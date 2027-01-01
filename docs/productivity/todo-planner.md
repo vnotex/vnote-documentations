@@ -7,7 +7,7 @@ The native **TODO Planner** turns a `.todo` note into lists of actionable tasks,
 1. Select a notebook folder and choose **New Note**.
 2. Set **Type** to **TODO**, name the note and create it. The note uses the `.todo` extension.
 3. Open the note from the notebook tree. Existing `.todo` files also open in the native planner.
-4. Select **Tasks** to start with the default list, or choose **New List**, enter a name and choose a group or **No group** for a top-level list. In the selected list, type in **Add a task** and press `Enter`. Pasting multiple lines into this field replaces line breaks with spaces.
+4. Select **Tasks** to start with the default list, or choose **New List**, enter a name and choose a group or **No group** for a top-level list. In the selected list, type in **Add a task** and press `Enter`. Since [5.0.0](https://github.com/vnotex/vnote/releases/tag/v5.0.0), pasting two or more non-empty lines into **Add a task** prompts whether to immediately **Add N Tasks** (one per line, using the current destination list, due date, and view defaults) or paste as **One Task** (flattening line breaks into spaces in the input for you to edit and submit).
 
 The planner is a **Tasks-only**, full-width interface, not a Markdown source/preview split. Its minimal toolbar provides **Attachments** and **Links Graph** buttons ([4.17.0](https://github.com/vnotex/vnote/releases/tag/v4.17.0)). Its underlying file is Markdown-backed, but you work through the planner controls. Changes save automatically **independently of the global save policy**. TODO notes require unencrypted files; see [File Types](../managing-notes/file-types.md).
 
@@ -49,9 +49,11 @@ Every task belongs to a real list. The sidebar's smart views collect tasks from 
 2. Hover over **Select List** to check the destination. It defaults to the open list or, in a smart view, **Tasks**. Click the icon to choose another list. Switching lists or views resets the destination but keeps your draft text and due date. Searching and clearing the search within the same view keeps all three.
 3. Use **Add Due Date** if needed (in **Planned**, quick-add defaults to **Today** since 4.21.0), then press `Enter` in the task field. Adding from **My Day** puts the task in today's plan; adding from **Important** stars it.
 
+You can also select text in Markdown, AsciiDoc, Typst, Rich Text, or Plain Text editors and right-click [**Add as TODO**](../editing/editor-basics.md#selection-actions) to create tasks with an automatic source back-link note.
+
 To move an existing task, right-click it and choose **Move Task to...**. This menu and **Select List** follow sidebar order: **Tasks**, grouped lists (including those in collapsed groups), then ungrouped lists. The move menu omits the task's current list.
 
-To change an existing task's date, open its details and click **Add Due Date** or the current date. Choose **Today**, **Tomorrow**, **Next Week**, **Pick A Date** or **Remove Due Date** as appropriate (due-date presets are grouped as radio actions since 4.21.0). The task context menu also provides common date actions, including **Due Next Week** ([4.17.0](https://github.com/vnotex/vnote/releases/tag/v4.17.0)).
+To change an existing task's date, open its details and click **Add Due Date** or the current date. Choose **Today**, **Tomorrow**, **Next Week**, **Pick A Date** or **Remove Due Date** as appropriate (due-date presets are grouped as radio actions since 4.21.0). The task context menu also provides common date actions, including **Due Next Week** ([4.17.0](https://github.com/vnotex/vnote/releases/tag/v4.17.0)) and **Remove Due Date** when a due date is set ([5.0.0](https://github.com/vnotex/vnote/releases/tag/v5.0.0)).
 
 ## Complete tasks and edit details { #task-details }
 
@@ -60,7 +62,7 @@ Use the circle on a task row to complete or reopen it, the star to change import
 Long task titles wrap to fit the task pane. Right-click a task to reuse it:
 
 - **Duplicate** creates a separate task in the same list with “(copy)” added to the title and a new creation time. The copy keeps the original's completion state, importance, My Day and due dates, notes and checklist steps. Reopen the copy if you want to repeat a completed task.
-- **Copy Task Title** puts just the title on the clipboard. It also works in read mode, but is disabled for a blank title.
+- **Copy Title** (previously **Copy Task Title** before 5.0.0) puts just the title on the clipboard. It also works in read mode, but is disabled for a blank title.
 
 Click a task's body to open **Task details**. In 4.15.2, clicking the already selected task again toggles the details pane. You can also select a task and press `Enter` to open details, or use the pane's close button to return to the task list.
 

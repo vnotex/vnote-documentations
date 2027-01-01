@@ -35,7 +35,7 @@ Show or hide available docks through **View → Windows List**. Use **Settings �
 
 ## Stickers
 
-The Home tab itself is built from **stickers** — small panels you arrange on a grid. A new configuration starts with **Greeting**, **Calendar**, **Activity**, **History** and **TODOs**. Use **Add Sticker** to add more and **Reset Dashboard** to restore the default layout; a sticker's header has a **Remove** button. Upgrading preserves existing layouts: add **TODOs** with **Add Sticker** rather than resetting a board you have customized.
+The Home tab itself is built from **stickers** — small panels you arrange on a grid. A new configuration starts with **Greeting**, **Calendar**, **Activity**, **History**, **TODOs**, and (since [5.0.0](https://github.com/vnotex/vnote/releases/tag/v5.0.0)) **Momo**. Use **Add Sticker** to add more and **Reset Dashboard** to restore the default layout; a sticker's header has a **Remove** button. Upgrading preserves existing layouts: add **TODOs** or **Momo** with **Add Sticker** rather than resetting a board you have customized.
 
 The board is **locked** by default, so a stray drag cannot disturb it. Choose **Unlock Dashboard** to rearrange:
 
@@ -63,15 +63,21 @@ If the configured TODO file is missing, VNote can create it in a writable locati
 
 These controls are available when the dashboard is locked for normal use. See [planning views](../productivity/todo-planner.md#planning-views) for the distinction between My Day and a due date. Sources: [4.15.0](https://github.com/vnotex/vnote/releases/tag/v4.15.0), [4.15.1](https://github.com/vnotex/vnote/releases/tag/v4.15.1), [sticker controls](https://github.com/vnotex/vnote/blob/v4.19.0/src/widgets/dashboard/todosticker.cpp) and [default file notification](https://github.com/vnotex/vnote/blob/v4.19.0/src/controllers/todostickercontroller.cpp).
 
+### Momo sticker { #momo-sticker }
+
+Introduced in [5.0.0](https://github.com/vnotex/vnote/releases/tag/v5.0.0), the **Momo** sticker provides quick memo capture right on Home, backed by a real `.momo` file shared with [Momo](../productivity/momo.md). If no file is configured, VNote automatically locates or creates `My Momos.momo` — preferring the default notebook if it is open, otherwise using the current or first open notebook (or opening the default notebook when none are open) — shows a notification with the full chosen path, and remembers it in session settings. Click the sticker's **Settings** icon to choose another existing `.momo` file.
+
+Type a thought in the editor and press `Ctrl+Enter` to append it as a timestamped memo. Recording from the sticker preserves any live trailing draft open in the full Momo view and recovers cleanly across sync or external file updates.
+
 ## Notifications
 
 The toolbar notification button shows a badge when something needs your attention. It opens the notification centre, a newest-first list where an entry can offer **Details** or its own actions, and **Clear All** empties the list. Important messages also appear as a toast over the window — or as a tray balloon when the main window is hidden. The daily-tip opt-out described above does not disable other notifications.
 
-## Toolbar and menus
+## Toolbar and menus { #toolbar-and-menus }
 
 The top of the window provides quick access to common actions — new note, import, export, [Quick Access](../managing-notes/quick-access-history.md), [Tasks](../productivity/tasks.md), [United Entry](../search/united-entry.md), [Settings](../customization/settings.md), and more. The **New → Quick Note** action lets you jot something down instantly without deciding where it belongs yet — see [Quick Note](../productivity/quick-note.md).
 
-The text-only **View** menu contains window/layout controls and **Windows List**. The text-only **Settings** menu contains **Settings**, **Themes**, **Open Configuration Folder**, and help entries such as **Markdown Guide** and **Shortcuts Help**. Its **Lock All** action is described in [Encrypted Notes](../managing-notes/encrypted-notes.md).
+The text-only **View** menu contains window/layout controls and **Windows List**. The text-only **Settings** menu contains **Settings**, **Themes**, **Open Configuration Folder**, and help entries such as **Markdown Guide**, **Shortcuts Help**, and **2026 Year in Review** (since [5.0.0](https://github.com/vnotex/vnote/releases/tag/v5.0.0), a dynamically generated read-only local Markdown report with Mermaid charts summarizing your activity, notebooks, and tags; it also opens automatically once on upgrade when qualifying 2026 activity or notes exist and the report has not already been shown). Its **Lock All** action is described in [Encrypted Notes](../managing-notes/encrypted-notes.md).
 
 ## Keyboard-first navigation
 

@@ -24,9 +24,9 @@ VNote 4.14.4 中，除 **Native** 外的内置主题使用更小的树形缩进�
 
 要为笔记本导航中的笔记或文件夹着色，请使用其右键菜单中的**标记 → 文字色（Mark → Text）**或**标记 → 背景色（Mark → Background）**。这些菜单替代旧版的标记对话框，各提供 12 种色块。**自动（Auto）**仅清除所选的文字色或背景色覆盖，不重置另一种颜色。这里设置的是笔记本项目颜色，而非思维导图画布中主题的格式。
 
-### LaTeX Light 与 LaTeX Dark（4.22.0 之后的持续构建已移除内置） { #latex-light-and-latex-dark }
+### LaTeX Light 与 LaTeX Dark（5.0.0 起移出内置主题包） { #latex-light-and-latex-dark }
 
-在 VNote 4.22.0 及更早版本中，**LaTeX Light** 和 **LaTeX Dark** 作为内置主题提供纸墨衬线观感。它们不附带任何字体，会回退到系统中已有的字体；可选安装 **Latin Modern**（书写中文时加上 **Noto Serif CJK**）可获得预期效果。在 4.22.0 之后的持续构建（`master`）中，这两个主题已从内置主题包中移除，可通过 [`vnotex/vx-latex-theme`](https://github.com/vnotex/vx-latex-theme) 作为自定义主题安装。
+在 VNote 4.22.0 及更早版本中，**LaTeX Light** 和 **LaTeX Dark** 作为内置主题提供纸墨衬线观感。它们不附带任何字体，会回退到系统中已有的字体；可选安装 **Latin Modern**（书写中文时加上 **Noto Serif CJK**）可获得预期效果。自 [VNote 5.0.0](https://github.com/vnotex/vnote/releases/tag/v5.0.0) 起，这两个主题不再随内置主题包分发，可通过 [`vnotex/vx-latex-theme`](https://github.com/vnotex/vx-latex-theme) 作为自定义主题安装。
 
 ### 添加、更新与删除主题 { #add-a-theme }
 
@@ -36,6 +36,7 @@ VNote 4.14.4 中，除 **Native** 外的内置主题使用更小的树形缩进�
 - **添加（远程）：**选择**远程（Remote）**，选择 **Gitee** 或 **GitHub**，并按 `user/repo` 格式输入仓库（已登记的在线主题见[精选主题](awesome-themes.md)）。VNote 会显示下载进度对话框，覆盖已有自定义主题前会弹出确认。
 - **更新（Update）：**更新所选远程主题仓库（自 4.22.0 起，若已安装提交已是最新则自动跳过下载）。
 - **删除（Delete）：**删除所选自定义主题（内置主题不可删除；删除当前正在使用的主题时会回退至 **Aurora Light**）。对于远程安装的主题，删除操作会移除该仓库登记及该仓库安装的所有本地自定义主题——确认前请仔细核对确认列表。
+- **浏览在线主题（Browse Online Themes）：**自 [5.0.0](https://github.com/vnotex/vnote/releases/tag/v5.0.0) 起，可直接在浏览器中打开对应语言的[精选主题](awesome-themes.md)页面。
 
 如需手动基于现有主题制作自定义主题，可将主题文件夹复制到**用户配置**文件夹下的 `themes` 目录，重命名后按需编辑其中的文件。
 

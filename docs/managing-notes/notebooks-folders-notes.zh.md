@@ -99,7 +99,7 @@ VNote 用一套简单、透明的层级来管理你的写作：**笔记本**、*
 
 ## 笔记
 
-选中笔记本或文件夹，点击**新建笔记**。在**类型**中可选择 **Markdown**（`.md`）、[**AsciiDoc**](../editing/asciidoc.md)（`.adoc`）、[**富文本（Rich Text）**](../editing/rich-text.md)（`.vhtml`）、**思维导图**、**Typst**、**TODO** 或**文本**。AsciiDoc、富文本、Typst 和 TODO 笔记不支持[笔记正文加密](encrypted-notes.md)。VNote 会给出一个尚未被占用的默认名称，并记住你上次为该文件类型使用的[模板](../editing/templates.md)。
+选中笔记本或文件夹，点击**新建笔记**。在**类型**中可选择 **Markdown**（`.md`）、[**AsciiDoc**](../editing/asciidoc.md)（`.adoc`）、[**富文本（Rich Text）**](../editing/rich-text.md)（`.vhtml`）、**思维导图**、**Typst**、**TODO**、[**Momo**](../productivity/momo.md)（`.momo`）或**文本**。AsciiDoc、富文本、Typst、TODO 和 Momo 笔记不支持[笔记正文加密](encrypted-notes.md)。VNote 会给出一个尚未被占用的默认名称，并记住你上次为该文件类型使用的[模板](../editing/templates.md)。
 
 要连续浏览多篇笔记，在笔记本浏览器或文件列表中选中一篇笔记，按 `Shift+Enter` 打开。键盘焦点仍留在原处，可以用方向键选中下一篇。要保留某篇笔记，右键点击其标签页并选择**固定标签页（Pin Tab）**。打开其他笔记时，VNote 不会复用这个标签页，批量关闭时也会保留它。选择**取消固定标签页（Unpin Tab）**即可恢复正常行为。参见 [4.19.0 发布说明](https://github.com/vnotex/vnote/releases/tag/v4.19.0)。
 

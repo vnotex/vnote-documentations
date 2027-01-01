@@ -24,9 +24,9 @@ Since 4.15.0, explorer-tree count badges stay at the visible right edge, web scr
 
 To color a note or folder in notebook navigation, use its context menu **Mark → Text** or **Mark → Background**. These menus replace the old Mark dialog and each offer 12 color swatches. **Auto** clears only the selected text or background override; it does not reset the other color. These are notebook-item colors, not formatting for topics on a mind-map canvas.
 
-### LaTeX Light and LaTeX Dark (removed in continuous builds after 4.22.0) { #latex-light-and-latex-dark }
+### LaTeX Light and LaTeX Dark (removed from built-in bundle in 5.0.0) { #latex-light-and-latex-dark }
 
-In VNote 4.22.0 and earlier, **LaTeX Light** and **LaTeX Dark** were bundled for a serif paper-and-ink look. No fonts are bundled with them: they fall back to system fonts you already have, and optionally installing **Latin Modern** (plus **Noto Serif CJK** for Chinese) gives the intended result. In continuous builds after 4.22.0 (`master`), both themes were removed from the built-in bundle and can be installed as custom themes from [`vnotex/vx-latex-theme`](https://github.com/vnotex/vx-latex-theme).
+In VNote 4.22.0 and earlier, **LaTeX Light** and **LaTeX Dark** were bundled for a serif paper-and-ink look. No fonts are bundled with them: they fall back to system fonts you already have, and optionally installing **Latin Modern** (plus **Noto Serif CJK** for Chinese) gives the intended result. Since [VNote 5.0.0](https://github.com/vnotex/vnote/releases/tag/v5.0.0), both themes are no longer bundled and can be installed as custom themes from [`vnotex/vx-latex-theme`](https://github.com/vnotex/vx-latex-theme).
 
 ### Add, update, and delete themes { #add-a-theme }
 
@@ -36,6 +36,7 @@ Since [4.21.0](https://github.com/vnotex/vnote/releases/tag/v4.21.0), you can in
 - **Add (Remote):** choose **Remote**, select **Gitee** or **GitHub**, and enter a repository in `user/repo` format (see [Awesome Themes](awesome-themes.md) for registered online themes). VNote downloads the theme with a progress dialog and prompts before overwriting existing custom themes.
 - **Update:** updates the selected remote theme repository (skipping downloads when the installed commit is already up to date since 4.22.0).
 - **Delete:** removes a selected custom theme (bundled themes cannot be deleted; deleting the active theme falls back to **Aurora Light**). For a remote theme installation, deleting removes the repository registration and all locally owned themes installed from that repository — review the confirmation list before proceeding.
+- **Browse Online Themes:** since [5.0.0](https://github.com/vnotex/vnote/releases/tag/v5.0.0), opens the localized [Awesome Themes](awesome-themes.md) gallery directly in your browser.
 
 To create your own theme from an existing one manually, copy a theme folder into the `themes` folder under your **user configuration** folder, rename it, and edit the files inside.
 
